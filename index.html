@@ -2,729 +2,461 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timișoara '89 — Joc Narativ 3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Timișoara '89 — Top-Down</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(245, 185, 66, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(224, 122, 95, 0.1) 0%, transparent 40%),
-        #0b0b0f;
-      color: #f1efe9;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 18px;
-    }
-    .game {
-      width: 100%;
-      max-width: 840px;
-      background: rgba(23, 23, 31, 0.97);
-      border: 1px solid #2f2f40;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-    }
-    .hud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      background: #101016;
-      border: 1px solid #262634;
-      padding: 11px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 14px;
-      color: #c9c6be;
-    }
-    .hud span strong { color: #f5b942; }
-
-    /* Scenă 3D */
-    .visual-wrap {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #323246;
-      background: #0d0d13;
-      margin-bottom: 18px;
-    }
-    .three-container {
-      position: relative;
-      width: 100%;
-      height: 270px;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-    }
-    .three-container:active {
-      cursor: grabbing;
-    }
-    .three-container canvas {
-      display: block;
+      padding: 0;
       width: 100%;
       height: 100%;
-    }
-    .speech-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
       overflow: hidden;
+      background: #0b0c10;
+      color: #f4f2ec;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .speech-tag {
-      position: absolute;
-      transform: translate(-50%, -100%);
-      background: rgba(18, 18, 26, 0.92);
-      border: 1px solid rgba(245, 185, 66, 0.85);
-      color: #fff7e6;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      line-height: 1.25;
-      white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+
+    canvas#game-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
     }
-    .speech-tag .char-name {
-      color: #f5b942;
-      font-weight: 700;
-      margin-right: 4px;
-    }
-    .visual-caption {
+
+    /* HUD sus */
+    .top-hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      pointer-events: none;
+    }
+    .hud-pill {
+      pointer-events: auto;
+      display: flex;
       flex-wrap: wrap;
+      gap: 14px;
+      background: rgba(15, 16, 23, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
       padding: 8px 14px;
-      background: #12121a;
-      border-top: 1px solid #252534;
-      font-size: 12px;
-      color: #b7b3c4;
+      font-size: 13px;
+      color: #d6d3cb;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
-    .visual-caption strong {
-      color: #f5b942;
-    }
-    .caption-actions {
+    .hud-pill strong { color: #f5b942; }
+    .hud-actions {
+      pointer-events: auto;
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .mini-btn {
-      background: #21212e;
-      color: #e6e3dc;
-      border: 1px solid #38384c;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
+    .hud-btn {
+      background: rgba(24, 25, 35, 0.9);
+      color: #f4f2ec;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .mini-btn:hover {
+    .hud-btn:hover {
       border-color: #f5b942;
-      color: #fff;
+      color: #ffd670;
     }
 
-    .meta {
-      font-size: 12px;
+    /* Banner jos cu obiectiv / urmă butterfly effect */
+    .bottom-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: min(760px, calc(100vw - 24px));
+      background: rgba(15, 16, 23, 0.88);
+      border: 1px solid rgba(114, 239, 221, 0.28);
+      border-left: 4px solid #72efdd;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #c8f3ec;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bottom-bar .controls-hint {
+      color: #a9a7b8;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .bottom-bar .controls-hint { display: none; }
+      .bottom-bar { bottom: 136px; }
+    }
+
+    /* Buton mare de interacțiune când ești lângă punctul de poveste */
+    .interact-prompt {
+      position: fixed;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: #f5b942;
+      color: #121216;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 185, 66, 0.35);
+      animation: pulseBtn 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.04); }
+    }
+    @media (max-width: 720px) {
+      .interact-prompt { bottom: 184px; }
+    }
+
+    /* Controale tactile pe telefon / tabletă */
+    .touch-controls {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+    }
+    @media (max-width: 820px) and (pointer: coarse) {
+      .touch-controls { display: block; }
+    }
+    .dpad {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: 114px;
+      height: 114px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      pointer-events: auto;
+    }
+    .dpad-btn {
+      background: rgba(20, 21, 30, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: #f4f2ec;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .dpad-btn.active {
+      background: rgba(245, 185, 66, 0.85);
+      color: #111;
+    }
+    .touch-action-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      pointer-events: auto;
+      background: #f5b942;
+      color: #121216;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+
+    /* Modal / Panou de decizie narativă */
+    .dialog-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: rgba(6, 7, 11, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .dialog-backdrop.open {
+      display: flex;
+    }
+    .dialog-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #181923;
+      border: 1px solid #35364a;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+    .dialog-meta {
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: #e07a5f;
-      margin-bottom: 5px;
       font-weight: 700;
+      margin-bottom: 4px;
     }
-    h1 {
-      margin: 0 0 14px;
-      font-size: 25px;
-      line-height: 1.22;
-    }
-    .story p {
-      line-height: 1.68;
+    .dialog-card h2 {
       margin: 0 0 12px;
-      color: #e7e4dd;
-      animation: fadeSlideIn 0.3s ease both;
+      font-size: 22px;
+      line-height: 1.25;
     }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .dialog-story p {
+      margin: 0 0 11px;
+      line-height: 1.62;
+      color: #e7e4dc;
+      font-size: 15px;
     }
-
-    .choices {
+    .dialog-choices {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 9px;
+      margin-top: 16px;
     }
-    button.choice {
+    .dialog-choice {
       text-align: left;
-      background: #242430;
-      color: #f1efe9;
-      border: 1px solid #39394b;
+      background: #242533;
+      color: #f4f2ec;
+      border: 1px solid #3a3b50;
       border-radius: 9px;
-      padding: 13px 16px;
-      font-size: 15px;
-      line-height: 1.45;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      line-height: 1.4;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
-    button.choice:hover {
-      background: #2e2e3d;
+    .dialog-choice:hover {
+      background: #2f3042;
       border-color: #f5b942;
-      transform: translateY(-1px);
     }
-    button.primary-choice {
+    .dialog-choice.primary {
       background: #f5b942;
-      color: #141418;
+      color: #121216;
       border-color: #f5b942;
       font-weight: 700;
     }
-    button.primary-choice:hover {
-      background: #ffc654;
-      border-color: #ffc654;
-    }
-    .butterfly-note {
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-left: 3px solid #72efdd;
-      background: rgba(114, 239, 221, 0.07);
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #bfece5;
-    }
-    .footer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .reset-btn {
-      background: transparent;
-      color: #a8a59e;
-      border: 1px solid #383846;
-      padding: 8px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .reset-btn:hover { color: #fff; border-color: #666; }
   </style>
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
-  <div class="game">
-    <div class="hud">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="top-hud">
+    <div class="hud-pill">
       <span>Perioadă: <strong id="hud-time"></strong></span>
       <span>Bani: <strong id="hud-money"></strong></span>
-      <span>Reputație stradă: <strong id="hud-rep"></strong></span>
+      <span>Reputație: <strong id="hud-rep"></strong></span>
+      <span>Zonă: <strong id="hud-zone"></strong></span>
     </div>
-
-    <div class="visual-wrap">
-      <div class="three-container" id="three-container">
-        <div class="speech-layer" id="speech-layer"></div>
-      </div>
-      <div class="visual-caption">
-        <div>Loc: <strong id="loc-label"></strong> • <span id="action-label"></span></div>
-        <div class="caption-actions">
-          <button class="mini-btn" id="patrol-btn">Mișcă-i în 3D</button>
-          <button class="mini-btn" id="cam-reset-btn">Resetează camera</button>
-        </div>
-      </div>
+    <div class="hud-actions">
+      <button class="hud-btn" id="open-current-btn">Situația curentă</button>
+      <button class="hud-btn" id="restart-btn">Reîncepe</button>
     </div>
+  </div>
 
-    <div id="view-container"></div>
+  <button class="interact-prompt" id="interact-prompt" style="display:none;">
+    Apasă E (sau atinge) pentru situație
+  </button>
 
-    <div class="butterfly-note" id="butterfly-log"></div>
-    <div class="footer-bar">
-      <button class="reset-btn" onclick="startGame()">Reîncepe povestea</button>
+  <div class="bottom-bar">
+    <div id="butterfly-log">Urmă: Nicio decizie luată încă.</div>
+    <div class="controls-hint">WASD / Săgeți = Mergi • E = Interacționezi</div>
+  </div>
+
+  <div class="touch-controls">
+    <div class="dpad">
+      <div></div>
+      <button class="dpad-btn" data-dir="up">▲</button>
+      <div></div>
+      <button class="dpad-btn" data-dir="left">◀</button>
+      <div></div>
+      <button class="dpad-btn" data-dir="right">▶</button>
+      <div></div>
+      <button class="dpad-btn" data-dir="down">▼</button>
+      <div></div>
+    </div>
+    <button class="touch-action-btn" id="touch-interact">ACȚIUNE</button>
+  </div>
+
+  <div class="dialog-backdrop" id="dialog-backdrop">
+    <div class="dialog-card">
+      <div class="dialog-meta" id="dialog-meta"></div>
+      <h2 id="dialog-title"></h2>
+      <div class="dialog-story" id="dialog-story"></div>
+      <div class="dialog-choices" id="dialog-choices"></div>
     </div>
   </div>
 
   <script>
-    let state;
-    let animTime = 0;
+    const canvas = document.getElementById("game-canvas");
+    const ctx = canvas.getContext("2d");
 
-    // --- Configurare Three.js ---
-    const containerEl = document.getElementById("three-container");
-    const speechLayer = document.getElementById("speech-layer");
+    // --- Lumea Top-Down (Campus Cămin + Bulevard / Oraș Timișoara) ---
+    const WORLD_W = 2400;
+    const WORLD_H = 1600;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "default" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(containerEl.clientWidth || 796, containerEl.clientHeight || 270);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    containerEl.insertBefore(renderer.domElement, speechLayer);
+    // Clădiri / obstacole { x, y, w, h, label, color, roof }
+    const buildings = [
+      // Campus / Cămin (stânga-sus)
+      { x: 180, y: 150, w: 420, h: 240, label: "CĂMIN POLITEHNICA", color: "#4d382c", roof: "#6b4e3d" },
+      { x: 180, y: 470, w: 260, h: 190, label: "CANTINĂ / PARTER", color: "#3d332d", roof: "#574940" },
+      { x: 690, y: 170, w: 330, h: 210, label: "FACULTATE", color: "#353c4a", roof: "#4c566a" },
 
-    const scene3D = new THREE.Scene();
-    scene3D.background = new THREE.Color("#10131d");
-    scene3D.fog = new THREE.FogExp2("#10131d", 0.032);
+      // Stradă / Oraș Timișoara (dreapta & jos)
+      { x: 1320, y: 160, w: 420, h: 230, label: "PIAȚĂ / CHIOȘCURI", color: "#3b352d", roof: "#594f43" },
+      { x: 1830, y: 160, w: 360, h: 250, label: "GARĂ / TRENURI", color: "#2d3840", roof: "#43535e" },
+      { x: 1320, y: 980, w: 440, h: 260, label: "BULEVARD / BLOCURI", color: "#33313d", roof: "#4b485c" },
+      { x: 680, y: 980, w: 460, h: 240, label: "CENTRU / CENTRUL VECHI", color: "#3d312e", roof: "#5c4944" }
+    ];
 
-    const camera3D = new THREE.PerspectiveCamera(
-      42,
-      (containerEl.clientWidth || 796) / (containerEl.clientHeight || 270),
-      0.1,
-      80
-    );
+    // Mașini simple care circulă pe bulevard
+    const cars = [
+      { x: 1250, y: 695, vx: 135, vy: 0, w: 56, h: 28, color: "#c99a3a", horiz: true },
+      { x: 1850, y: 745, vx: -150, vy: 0, w: 56, h: 28, color: "#a84438", horiz: true },
+      { x: 1165, y: 260, vx: 0, vy: 120, w: 28, h: 56, color: "#4e799e", horiz: false }
+    ];
 
-    let camYaw = 0;
-    let camPitch = 0.24;
-    let targetYaw = 0;
-    let targetPitch = 0.24;
-    const camDistance = 9.2;
-
-    function updateCameraTransform() {
-      camYaw += (targetYaw - camYaw) * 0.1;
-      camPitch += (targetPitch - camPitch) * 0.1;
-      const clampedPitch = Math.max(0.08, Math.min(0.62, camPitch));
-      const x = Math.sin(camYaw) * Math.cos(clampedPitch) * camDistance;
-      const y = Math.sin(clampedPitch) * camDistance + 1.1;
-      const z = Math.cos(camYaw) * Math.cos(clampedPitch) * camDistance;
-      camera3D.position.set(x, y, z);
-      camera3D.lookAt(0, 1.05, 0);
-    }
-    updateCameraTransform();
-
-    // Drag rotire cameră pe mouse/touch
-    let isDragging = false;
-    let prevPointerX = 0;
-    let prevPointerY = 0;
-
-    containerEl.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      prevPointerX = e.clientX;
-      prevPointerY = e.clientY;
-      containerEl.setPointerCapture(e.pointerId);
-    });
-    containerEl.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevPointerX;
-      const dy = e.clientY - prevPointerY;
-      prevPointerX = e.clientX;
-      prevPointerY = e.clientY;
-      targetYaw -= dx * 0.008;
-      targetPitch += dy * 0.006;
-      targetYaw = Math.max(-0.85, Math.min(0.85, targetYaw));
-    });
-    containerEl.addEventListener("pointerup", (e) => {
-      isDragging = false;
-      if (containerEl.hasPointerCapture(e.pointerId)) {
-        containerEl.releasePointerCapture(e.pointerId);
-      }
-    });
-
-    // Lumini 3D
-    const hemiLight = new THREE.HemisphereLight("#cfe0ff", "#251f1d", 0.9);
-    scene3D.add(hemiLight);
-
-    const keyLight = new THREE.DirectionalLight("#fff1d0", 1.35);
-    keyLight.position.set(4.5, 7.5, 5.5);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    scene3D.add(keyLight);
-
-    const accentLight = new THREE.PointLight("#f5b942", 1.4, 14);
-    accentLight.position.set(-2.5, 2.8, 1.5);
-    scene3D.add(accentLight);
-
-    // Grupuri de decor 3D
-    const roomGroup = new THREE.Group();
-    const streetGroup = new THREE.Group();
-    const decGroup = new THREE.Group();
-    scene3D.add(roomGroup, streetGroup, decGroup);
-
-    // Podea comună
-    const floorMat = new THREE.MeshStandardMaterial({ color: "#1c1c26", roughness: 0.85 });
-    const floorMesh = new THREE.Mesh(new THREE.BoxGeometry(16, 0.3, 8), floorMat);
-    floorMesh.position.set(0, -0.15, 0);
-    floorMesh.receiveShadow = true;
-    scene3D.add(floorMesh);
-
-    // Decor Cameră Cămin
-    const wallBack = new THREE.Mesh(
-      new THREE.BoxGeometry(14, 4.2, 0.25),
-      new THREE.MeshStandardMaterial({ color: "#2c2420", roughness: 0.9 })
-    );
-    wallBack.position.set(0, 1.95, -2.8);
-    wallBack.receiveShadow = true;
-    roomGroup.add(wallBack);
-
-    const windowGlow = new THREE.Mesh(
-      new THREE.BoxGeometry(2.1, 1.4, 0.12),
-      new THREE.MeshStandardMaterial({ color: "#ffd27d", emissive: "#e09f3e", emissiveIntensity: 0.65 })
-    );
-    windowGlow.position.set(-3.2, 2.1, -2.65);
-    roomGroup.add(windowGlow);
-
-    const bedFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(2.5, 0.45, 1.25),
-      new THREE.MeshStandardMaterial({ color: "#4a3728", roughness: 0.8 })
-    );
-    bedFrame.position.set(2.8, 0.22, -1.85);
-    bedFrame.castShadow = true;
-    bedFrame.receiveShadow = true;
-    roomGroup.add(bedFrame);
-
-    const mattress = new THREE.Mesh(
-      new THREE.BoxGeometry(2.35, 0.2, 1.1),
-      new THREE.MeshStandardMaterial({ color: "#6a7b8c", roughness: 0.85 })
-    );
-    mattress.position.set(2.8, 0.52, -1.85);
-    mattress.castShadow = true;
-    roomGroup.add(mattress);
-
-    // Decor Stradă / Oraș / Gară
-    const roadStripeMat = new THREE.MeshStandardMaterial({ color: "#f5b942", roughness: 0.6 });
-    for (let i = -3; i <= 3; i++) {
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.03, 0.14), roadStripeMat);
-      stripe.position.set(i * 2.1, 0.015, 1.2);
-      stripe.receiveShadow = true;
-      streetGroup.add(stripe);
-    }
-    const bldgColors = ["#242b3d", "#2c2838", "#1f2e3b", "#2a262f"];
-    [-4.8, -1.6, 1.6, 4.8].forEach((bx, idx) => {
-      const bh = 2.6 + (idx % 2) * 1.1;
-      const bldg = new THREE.Mesh(
-        new THREE.BoxGeometry(2.5, bh, 1.6),
-        new THREE.MeshStandardMaterial({ color: bldgColors[idx], roughness: 0.8 })
-      );
-      bldg.position.set(bx, bh / 2, -2.5);
-      bldg.castShadow = true;
-      bldg.receiveShadow = true;
-      streetGroup.add(bldg);
-
-      const litWin = new THREE.Mesh(
-        new THREE.BoxGeometry(0.45, 0.5, 0.08),
-        new THREE.MeshStandardMaterial({ color: "#ffe599", emissive: "#f5b942", emissiveIntensity: 0.5 })
-      );
-      litWin.position.set(bx - 0.5, 1.5, -1.68);
-      streetGroup.add(litWin);
-    });
-
-    // Lumini / scântei 3D pentru Decembrie '89
-    const embers = [];
-    const emberGeo = new THREE.OctahedronGeometry(0.08, 0);
-    const emberMat = new THREE.MeshStandardMaterial({
-      color: "#ff9e5e",
-      emissive: "#e65100",
-      emissiveIntensity: 1.2
-    });
-    for (let i = 0; i < 16; i++) {
-      const m = new THREE.Mesh(emberGeo, emberMat);
-      m.position.set(
-        (Math.random() - 0.5) * 10,
-        0.5 + Math.random() * 3.5,
-        (Math.random() - 0.5) * 4
-      );
-      m.userData.phase = Math.random() * Math.PI * 2;
-      m.userData.speed = 0.7 + Math.random() * 1.1;
-      decGroup.add(m);
-      embers.push(m);
-    }
-
-    // --- Construire personaj 3D articulat ---
-    function createStylizedCharacter(shirtHex, nameText) {
-      const root = new THREE.Group();
-
-      const bodyPivot = new THREE.Group();
-      root.add(bodyPivot);
-
-      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.65 });
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.86, 0.4), shirtMat);
-      torso.position.y = 1.18;
-      torso.castShadow = true;
-      bodyPivot.add(torso);
-
-      const skinMat = new THREE.MeshStandardMaterial({ color: "#e6be9a", roughness: 0.7 });
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.5), skinMat);
-      head.position.y = 1.9;
-      head.castShadow = true;
-      bodyPivot.add(head);
-
-      const hairMat = new THREE.MeshStandardMaterial({ color: "#191922", roughness: 0.8 });
-      const hair = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.2, 0.53), hairMat);
-      hair.position.y = 2.13;
-      hair.castShadow = true;
-      bodyPivot.add(hair);
-
-      const pantsMat = new THREE.MeshStandardMaterial({ color: "#282c38", roughness: 0.8 });
-      const legGeo = new THREE.BoxGeometry(0.24, 0.72, 0.26);
-
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.17, 0.74, 0);
-      const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-      leftLeg.position.y = -0.36;
-      leftLeg.castShadow = true;
-      leftLegPivot.add(leftLeg);
-      root.add(leftLegPivot);
-
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.17, 0.74, 0);
-      const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-      rightLeg.position.y = -0.36;
-      rightLeg.castShadow = true;
-      rightLegPivot.add(rightLeg);
-      root.add(rightLegPivot);
-
-      scene3D.add(root);
-
-      const tagEl = document.createElement("div");
-      tagEl.className = "speech-tag";
-      speechLayer.appendChild(tagEl);
-
-      return {
-        name: nameText,
-        root,
-        bodyPivot,
-        leftLegPivot,
-        rightLegPivot,
-        tagEl,
-        targetX: 0,
-        targetZ: 0.3,
-        bubble: "",
-        active: true
-      };
-    }
-
-    const charMinh = createStylizedCharacter("#f5b942", "Minh");
-    const charTuan = createStylizedCharacter("#e07a5f", "Tuan");
-    const charExtra = createStylizedCharacter("#5fa8d3", "Bebe");
-    charExtra.active = false;
-    charExtra.root.visible = false;
-    charExtra.tagEl.style.display = "none";
-
-    // --- Datele și logica narativă ---
-    function createInitialState() {
-      return {
-        time: "Drumul din Vietnam",
-        money: 150,
-        rep: 0,
-        flags: {},
-        lastEffectText: "Nicio urmă lăsată încă. Fiecare decizie poate schimba ce urmează.",
-        currentScene: "drumul_din_vietnam"
-      };
-    }
-
-    const scenes = {
-      drumul_din_vietnam: {
+    // --- Povestea și punctele de interacțiune pe hartă ---
+    const storyNodes = {
+      sosire_vietnam: {
         meta: "Prolog • Din Vietnam până în Timișoara",
-        title: "Pe peronul gării, după drumul lung",
-        location: "Gara / Drumul spre Timișoara",
-        env: "street",
-        actionText: "Minh și Tuan coboară cu bagajele după drumul lung din Vietnam",
-        minhPos: [-1.7, 0.4],
-        tuanPos: [1.6, 0.5],
-        minhBubble: "Actele și studiile.",
-        tuanBubble: "Nu venim degeaba!",
-        extra: null,
+        title: "Drumul lung din Vietnam și peronul gării",
+        time: "Drumul din Vietnam",
+        marker: { x: 1960, y: 460, label: "Gară / Sosire" },
+        npc: { name: "Tuan", x: 1920, y: 445, color: "#e07a5f" },
         story: [
-          "După plecarea din Vietnam și ore întregi pe trenuri și peronuri necunoscute, Minh și Tuan ajung în Timișoara.",
-          "Tuan își strânge geanta și privește în jur cu ochii aprinși: «Am venit până aici, Minh. Nu ne-am chinuit atâta ca să stăm doar în banca din spate.»"
+          "După plecarea din Vietnam și zile întregi pe trenuri, peronuri și granițe, Minh și Tuan ajung în Timișoara.",
+          "Tuan privește orașul cu ochii aprinși: «Am venit până aici, Minh. Nu ne-am chinuit atâta ca să stăm doar în banca din spate.»"
         ],
         choices: [
           {
             primary: true,
-            label: "1. Îi spui lui Tuan că studiile și actele sunt prima prioritate — aveți nevoie de stabilitate.",
+            label: "1. Îi spui lui Tuan că studiile și actele sunt prima prioritate.",
             onSelect: (s) => {
               s.flags.aCerutPrudentaLaSosire = true;
               s.lastEffectText = "Ai pus accentul pe stabilitate încă de la sosire.";
               s.time = "Iulie 1989";
-              return "camin_iulie_89";
+              return "camin_marfa";
             }
           },
           {
-            label: "2. Îi dai dreptate că trebuie să vă descurcați, dar îi ceri să cântărească bine fiecare pas.",
+            label: "2. Îi dai dreptate că trebuie să vă descurcați, dar cu cap (+1 reputație).",
             onSelect: (s) => {
               s.rep += 1;
               s.flags.aAcceptatSpiritulDeDescurcare = true;
-              s.lastEffectText = "Ai arătat că înțelegi graba lui Tuan (+1 reputație).";
+              s.lastEffectText = "Ai înțeles graba lui Tuan păstrând o limită (+1 reputație).";
               s.time = "Iulie 1989";
-              return "camin_iulie_89";
+              return "camin_marfa";
             }
           }
         ]
       },
 
-      camin_iulie_89: {
-        meta: "Actul I • Căminul Politehnicii",
-        title: "Pachetul din camera de cămin",
-        location: "Camera de cămin (Iulie 1989)",
-        env: "room",
-        actionText: "Bebe intră în cameră cu o ofertă riscantă; Tuan se ridică imediat",
-        minhPos: [-2.2, 0.3],
-        tuanPos: [0.3, 0.4],
-        minhBubble: "Ce e în pachet?",
-        tuanBubble: "100 de lei pe jos!",
-        extra: { name: "Bebe", color: "#5fa8d3", pos: [2.7, 0.3], bubble: "Până mâine, băieți?" },
+      camin_marfa: {
+        meta: "Actul I • Campusul Politehnicii • Iulie 1989",
+        title: "Pachetul lui Bebe și datoria de la parter",
+        time: "Iulie 1989",
+        marker: { x: 390, y: 430, label: "Bebe (Cămin)" },
+        npc: { name: "Bebe", x: 425, y: 425, color: "#5fa8d3" },
         story: [
-          "În camera caldă de cămin, Bebe apare cu un pachet învelit în hârtie cerată: un casetofon străin și două pachete de țigări de peste graniță, contra 100 de lei, dar cu o datorie veche la un tip dur din cartier.",
-          "Tuan sare imediat în picioare: «O sută de lei stau pe jos și noi stăm să citim?»"
+          "În campus, Bebe te oprește cu un pachet învelit în hârtie cerată: casetofon străin și țigări de peste graniță, contra 100 de lei, dar cu o datorie veche la un tip dur din cartier.",
+          "Tuan se bagă imediat în față: «O sută de lei stau pe jos și noi stăm pe gânduri?»"
         ],
         choices: [
           {
             primary: true,
-            label: "1. Ia marfa și banii, dar ascunde casetofonul și țigările departe de geam și de ușă.",
+            label: "1. Ia marfa și banii (+100 lei, +1 reputație) — dar ții ochii deschiși.",
             onSelect: (s) => {
               s.money += 100;
               s.rep += 1;
               s.flags.aTinutMarfa = true;
               s.lastEffectText = "Ai ținut marfa (+100 lei). Cineva din cartier a notat asta.";
-              return "dimineata_cu_marfa";
+              s.time = "Octombrie 1989";
+              return "oras_octombrie";
             }
           },
           {
-            label: "2. Refuză categoric. Nu te bagi în datoriile altora din prima săptămână.",
+            label: "2. Refuză categoric. Nu te bagi în datorii din prima vară.",
             onSelect: (s) => {
               s.flags.aRefuzatMarfa = true;
-              s.lastEffectText = "Ai refuzat marfa. Ai evitat un risc imediat, dar Tuan a notat prudența ta.";
-              return "dimineata_linistita";
+              s.lastEffectText = "Ai refuzat marfa; ai evitat un risc imediat, dar Tuan a notat prudența.";
+              s.time = "Octombrie 1989";
+              return "oras_octombrie";
             }
           },
           {
-            label: "3. Mergi cu Bebe să-l vezi pe tipul de la parter înainte să decizi.",
+            label: "3. Mergi la parter să-l cunoști pe Viorel înainte să decizi.",
             onSelect: (s) => {
               s.flags.lACunoscutPeCelDeLaParter = true;
-              s.lastEffectText = "Ai coborât să-l cunoști pe Viorel de la parter.";
-              return "parterul_caminului";
-            }
-          }
-        ]
-      },
-
-      dimineata_cu_marfa: {
-        meta: "Actul I • Dimineața următoare",
-        title: "100 de lei și o privire pe hol",
-        location: "Holul căminului / Spre oraș",
-        env: "room",
-        actionText: "Tuan numără banii; un tip cu ceas greu îi urmărește din spate",
-        minhPos: [-2.0, 0.3],
-        tuanPos: [0.4, 0.3],
-        minhBubble: "Să fim atenți.",
-        tuanBubble: "Merge treaba!",
-        extra: { name: "Ceas Greu", color: "#9b5de5", pos: [2.9, 0.2], bubble: "Interesant..." },
-        story: [
-          "Peste noapte nu bate nimeni. Dimineața, Bebe ia pachetul și îți lasă banii, iar Tuan numără bancnotele încet.",
-          "Pe hol, un tip mai înalt cu un ceas metalic greu vă măsoară din cap până-n picioare fără să spună nimic."
-        ],
-        choices: [
-          {
-            primary: true,
-            label: "Plecați spre oraș în toamna lui '89",
-            onSelect: (s) => {
+              s.lastEffectText = "L-ai cunoscut pe Viorel la parter și ai văzut ce datorii îl apasă.";
               s.time = "Octombrie 1989";
-              return "toamna_89";
+              return "oras_octombrie";
             }
           }
         ]
       },
 
-      dimineata_linistita: {
-        meta: "Actul I • Dimineața următoare",
-        title: "Drumul spre cursuri fără pachet",
-        location: "Aleea căminului (Iulie 1989)",
-        env: "street",
-        actionText: "Merg spre cursuri; Tuan bombăne, dar noaptea a fost liniștită",
-        minhPos: [-1.5, 0.5],
-        tuanPos: [1.4, 0.4],
-        minhBubble: "Mai bine așa.",
-        tuanBubble: "Prea cuminți...",
-        extra: null,
+      oras_octombrie: {
+        meta: "Actul I • Străzile Timișoarei • Octombrie 1989",
+        title: "Zvonuri în oraș și primele schimburi",
+        time: "Octombrie 1989",
+        marker: { x: 1490, y: 430, label: "Piață / Zvonuri" },
+        npc: { name: "Viorel / Zvonuri", x: 1530, y: 420, color: "#9b5de5" },
         story: [
-          "Bebe pleacă ușor dezamăgit, iar Tuan mormăie ceva despre «prudență de bibliotecă». Noaptea trece fără incidente."
-        ],
-        choices: [
-          {
-            primary: true,
-            label: "Plecați spre oraș în toamna lui '89",
-            onSelect: (s) => {
-              s.time = "Octombrie 1989";
-              return "toamna_89";
-            }
-          }
-        ]
-      },
-
-      parterul_caminului: {
-        meta: "Actul I • Parterul căminului",
-        title: "Întâlnirea cu Viorel",
-        location: "Parterul căminului (Iulie 1989)",
-        env: "room",
-        actionText: "Minh și Tuan stau de vorbă cu Viorel lângă curtea din spate",
-        minhPos: [-2.1, 0.4],
-        tuanPos: [0.1, 0.4],
-        minhBubble: "Ce datorie ai?",
-        tuanBubble: "Sună a belele.",
-        extra: { name: "Viorel", color: "#e07a5f", pos: [2.5, 0.3], bubble: "M-au prins la strâmtorare..." },
-        story: [
-          "La parter îl găsiți pe Viorel — transpirat, cu o valiză veche lângă ușă și o cicatrice deasupra sprâncenei. Recunoaște pe șoptite că a rămas dator la un băiat de lângă gară."
-        ],
-        choices: [
-          {
-            primary: true,
-            label: "Urcați înapoi și intrați în toamna lui '89",
-            onSelect: (s) => {
-              s.time = "Octombrie 1989";
-              return "toamna_89";
-            }
-          }
-        ]
-      },
-
-      toamna_89: {
-        meta: "Actul I • Octombrie 1989 • Timișoara",
-        title: "Prin oraș, printre zvonuri și schimburi",
-        location: "Strada / Piața din Timișoara (Octombrie 1989)",
-        env: "street",
-        actionText: "Minh și Tuan merg prin oraș; Tuan caută mărunțișuri și schimburi",
-        minhPos: [-1.8, 0.5],
-        tuanPos: [1.8, 0.3],
-        minhBubble: "Se schimbă aerul.",
-        tuanBubble: "Aici se fac schimburi!",
-        extra: null,
-        story: [
-          "În octombrie, străzile din Timișoara sunt mai reci, iar discuțiile nu mai sunt doar despre cursuri. Tuan adună deja brichete, baterii și piese pentru mici schimburi."
+          "Prin oraș, aerul e mai rece, iar discuțiile nu mai sunt doar despre cursuri. Tuan adună brichete, baterii și piese pentru schimburi mărunte."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aTinutMarfa) out.push("Omul cu ceas greu din vară îți amintește sec că favorurile au dobândă.");
-          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Îl vezi pe Viorel în piață încercând să vândă un ceas rusesc.");
+          if (s.flags.aTinutMarfa) out.push("Omul cu ceas greu din vară îți amintește rece că favorurile au dobândă.");
+          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Îl zărești pe Viorel prin piață încercând să vândă un ceas rusesc.");
           if (s.flags.aRefuzatMarfa) out.push("Tuan tot la tine vine când are nevoie de calcul și socoteală.");
           return out;
         },
         choices: [
           {
             primary: true,
-            label: "Înaintați spre Decembrie 1989 în Timișoara",
+            label: "Înaintează spre Decembrie 1989 în Timișoara",
             onSelect: (s) => {
               s.time = "Decembrie 1989";
-              return "decembrie_89_timisoara";
+              return "decembrie_89";
             }
           }
         ]
       },
 
-      decembrie_89_timisoara: {
+      decembrie_89: {
         meta: "Actul II • Decembrie 1989 • Timișoara",
-        title: "Când orașul se rupe în două",
-        location: "Strada încinsă din Timișoara (Decembrie 1989)",
-        env: "december",
-        actionText: "Tensiune maximă în oraș — Bebe trage de geacă, Tuan e încordat",
-        minhPos: [-2.0, 0.5],
-        tuanPos: [0.4, 0.4],
-        minhBubble: "Nu e de joacă.",
-        tuanBubble: "Se schimbă regulile!",
-        extra: { name: "Bebe", color: "#5fa8d3", pos: [2.6, 0.4], bubble: "Hai să vezi ce e afară!" },
+        title: "Când străzile din Timișoara se rup în două",
+        time: "Decembrie 1989",
+        marker: { x: 920, y: 920, label: "Centru • Decembrie '89" },
+        npc: { name: "Strada '89", x: 960, y: 905, color: "#ff6b4a" },
         story: [
-          "La mijlocul lui decembrie, Timișoara fierbe. Strigăte pe bulevarde, agitație pe scări și o încordare care schimbă totul într-o clipă."
+          "La mijlocul lui decembrie, orașul fierbe. Strigăte pe bulevarde, agitație pe străzi și o încordare care schimbă regulile peste noapte."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aTinutMarfa) out.push("Bebe îți spune că tipul cu ceas greu a întrebat de cei care mișcă lucruri prin cămin.");
+          if (s.flags.aTinutMarfa) out.push("Afli că tipul cu ceas greu a întrebat de cei care mișcă lucruri prin cămin.");
           if (s.flags.lACunoscutPeCelDeLaParter) out.push("Viorel apare palid, strângând o geantă veche, fugind de o datorie veche.");
           if (s.flags.aRefuzatMarfa) out.push("Tuan apreciază că n-ați lăsat urme aiurea prin vară.");
           return out;
@@ -732,21 +464,21 @@
         choices: [
           {
             primary: true,
-            label: "1. Ieși cu Bebe în oraș să vezi ce se întâmplă (+2 reputație).",
+            label: "1. Ieși în mijlocul străzii și ții legătura cu oamenii (+2 reputație).",
             onSelect: (s) => {
               s.rep += 2;
               s.flags.aIesitInDecembrie = true;
-              s.lastEffectText = "Ai ieșit în oraș în Decembrie '89 (+2 reputație), dar te-ai expus.";
+              s.lastEffectText = "Ai ieșit în stradă în Decembrie '89 (+2 reputație), dar te-ai expus.";
               s.time = "Începutul anilor '90";
               return "zorii_90";
             }
           },
           {
-            label: "2. Rămâi și pui deoparte rezervele de bani și mărunțișuri (+120 lei).",
+            label: "2. Păstrezi capul limpede și protejezi rezervele (+120 lei).",
             onSelect: (s) => {
               s.money += 120;
               s.flags.aStatInCaminDecembrie = true;
-              s.lastEffectText = "Ai păstrat rezervele (+120 lei). Tuan arde să iasă în față în afaceri.";
+              s.lastEffectText = "Ai păstrat rezervele (+120 lei). Tuan vrea să recupereze cu tupeu.";
               s.time = "Începutul anilor '90";
               return "zorii_90";
             }
@@ -767,21 +499,16 @@
       zorii_90: {
         meta: "Actul III • Începutul anilor '90",
         title: "Noile drumuri ale anilor '90",
-        location: "Timișoara • Începutul anilor '90",
-        env: "street",
-        actionText: "Minh și Tuan privesc spre o lume nouă, plină de marfă, bani și riscuri",
-        minhPos: [-1.7, 0.4],
-        tuanPos: [1.7, 0.5],
-        minhBubble: "Să nu ne ardem.",
-        tuanBubble: "Acum începe treaba!",
-        extra: null,
+        time: "Începutul anilor '90",
+        marker: { x: 1520, y: 920, label: "Bulevard • Anii '90" },
+        npc: { name: "Tuan ('90)", x: 1560, y: 905, color: "#f5b942" },
         story: [
-          "După decembrie, granițele și piețele se mișcă haotic, iar Tuan visează deja la marfă, drumuri și bani rapizi."
+          "După decembrie, piețele și drumurile se deschid haotic, iar Tuan visează deja la importuri, marfă și bani rapizi."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aIesitInDecembrie) out.push("Prezența ta din decembrie îți deschide uși dure, dar îți face și dușmani.");
-          if (s.flags.aStatInCaminDecembrie) out.push("Prudența v-a ținut departe de gloanțe, dar Tuan vrea să recupereze cu tupeu.");
+          if (s.flags.aIesitInDecembrie) out.push("Prezența din decembrie îți deschide uși dure, dar îți face și dușmani.");
+          if (s.flags.aStatInCaminDecembrie) out.push("Prudența v-a ținut departe de haos, dar Tuan vrea să recupereze cu și mai mult risc.");
           if (s.flags.lAAjutatPeViorelDecembrie) out.push("Viorel știe prea multe și îți datorează mult când apar camăta și afacerile murdare.");
           return out;
         },
@@ -795,222 +522,411 @@
       }
     };
 
-    function applyEnvironment(envType) {
-      roomGroup.visible = envType === "room";
-      streetGroup.visible = envType === "street" || envType === "december";
-      decGroup.visible = envType === "december";
+    let state;
+    const player = {
+      x: 1890,
+      y: 520,
+      radius: 15,
+      speed: 240,
+      facingAngle: 0,
+      walkPhase: 0
+    };
+    const tuanFollower = {
+      x: 1850,
+      y: 545,
+      radius: 14,
+      walkPhase: 0
+    };
+    const cam = { x: 0, y: 0 };
 
-      if (envType === "december") {
-        scene3D.background.set("#1c1116");
-        scene3D.fog.color.set("#1c1116");
-        accentLight.color.set("#ff6b4a");
-        accentLight.intensity = 2.0;
-      } else if (envType === "room") {
-        scene3D.background.set("#141216");
-        scene3D.fog.color.set("#141216");
-        accentLight.color.set("#f5b942");
-        accentLight.intensity = 1.5;
-      } else {
-        scene3D.background.set("#101420");
-        scene3D.fog.color.set("#101420");
-        accentLight.color.set("#90caf9");
-        accentLight.intensity = 1.25;
-      }
+    const keys = { up: false, down: false, left: false, right: false };
+    let dialogOpen = false;
+    let nearMarker = false;
+
+    function createInitialState() {
+      return {
+        time: "Drumul din Vietnam",
+        money: 150,
+        rep: 0,
+        flags: {},
+        lastEffectText: "Urmă: Mergi spre punctul marcat sau apasă «Situația curentă».",
+        currentNode: "sosire_vietnam"
+      };
     }
 
-    function applySceneCast(scene) {
-      applyEnvironment(scene.env);
-      charMinh.targetX = scene.minhPos[0];
-      charMinh.targetZ = scene.minhPos[1];
-      charMinh.bubble = scene.minhBubble || "";
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
 
-      charTuan.targetX = scene.tuanPos[0];
-      charTuan.targetZ = scene.tuanPos[1];
-      charTuan.bubble = scene.tuanBubble || "";
-
-      if (scene.extra) {
-        charExtra.active = true;
-        charExtra.name = scene.extra.name;
-        charExtra.root.traverse((obj) => {
-          if (obj.isMesh && obj.material && obj.material.color && obj.position.y > 0.9 && obj.position.y < 1.6) {
-            obj.material.color.set(scene.extra.color);
-          }
-        });
-        charExtra.targetX = scene.extra.pos[0];
-        charExtra.targetZ = scene.extra.pos[1];
-        charExtra.bubble = scene.extra.bubble || "";
-        charExtra.root.visible = true;
-        charExtra.tagEl.style.display = "block";
-      } else {
-        charExtra.active = false;
-        charExtra.bubble = "";
-        charExtra.root.visible = false;
-        charExtra.tagEl.style.display = "none";
+    // --- Input Tastatură ---
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") keys.up = true;
+      if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") keys.down = true;
+      if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft") keys.left = true;
+      if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") keys.right = true;
+      if ((e.key === "e" || e.key === "E" || e.key === " ") && !dialogOpen) {
+        openCurrentDialog();
       }
+      if (e.key === "Escape" && dialogOpen) {
+        closeDialog();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") keys.up = false;
+      if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") keys.down = false;
+      if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft") keys.left = false;
+      if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") keys.right = false;
+    });
+
+    // --- Input Tactil (Telefon) ---
+    document.querySelectorAll(".dpad-btn[data-dir]").forEach((btn) => {
+      const dir = btn.getAttribute("data-dir");
+      const setDir = (val) => {
+        keys[dir] = val;
+        btn.classList.toggle("active", val);
+      };
+      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); setDir(true); });
+      btn.addEventListener("pointerup", () => setDir(false));
+      btn.addEventListener("pointercancel", () => setDir(false));
+      btn.addEventListener("pointerleave", () => setDir(false));
+    });
+
+    document.getElementById("touch-interact").addEventListener("click", () => {
+      if (!dialogOpen) openCurrentDialog();
+    });
+    document.getElementById("interact-prompt").addEventListener("click", () => {
+      if (!dialogOpen) openCurrentDialog();
+    });
+    document.getElementById("open-current-btn").addEventListener("click", () => {
+      if (!dialogOpen) openCurrentDialog();
+    });
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      startGame();
+    });
+
+    // --- Coliziune simplă cerc vs dreptunghi ---
+    function resolveBuildingCollisions(p) {
+      for (const b of buildings) {
+        const closestX = Math.max(b.x, Math.min(p.x, b.x + b.w));
+        const closestY = Math.max(b.y, Math.min(p.y, b.y + b.h));
+        const dx = p.x - closestX;
+        const dy = p.y - closestY;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < p.radius * p.radius) {
+          const dist = Math.sqrt(distSq) || 0.001;
+          const overlap = p.radius - dist;
+          p.x += (dx / dist) * overlap;
+          p.y += (dy / dist) * overlap;
+        }
+      }
+      p.x = Math.max(60, Math.min(WORLD_W - 60, p.x));
+      p.y = Math.max(60, Math.min(WORLD_H - 60, p.y));
     }
 
-    function nudgeCharacters3D() {
-      const rand = (min, max) => +(min + Math.random() * (max - min)).toFixed(2);
-      charMinh.targetX = rand(-3.3, -0.5);
-      charMinh.targetZ = rand(-0.4, 1.2);
-      charTuan.targetX = rand(0.4, 3.3);
-      charTuan.targetZ = rand(-0.4, 1.2);
-
-      if (charExtra.active) {
-        charExtra.targetX = rand(1.2, 3.8);
-        charExtra.targetZ = rand(-0.5, 0.9);
-      }
-
-      charMinh.bubble = charMinh.bubble === "Mergem." ? "Fii atent." : "Mergem.";
-      charTuan.bubble = charTuan.bubble === "Hai mai repede!" ? "Ce zici?" : "Hai mai repede!";
+    function getZoneName(x, y) {
+      if (x < 1180 && y < 860) return "Campus Cămin";
+      if (x >= 1750 && y < 560) return "Zona Gării";
+      if (y >= 860) return "Bulevard / Centru";
+      return "Orașul Timișoara";
     }
 
-    function updateCharacter3D(ch, dt) {
-      if (!ch.active) return;
-      const dx = ch.targetX - ch.root.position.x;
-      const dz = ch.targetZ - ch.root.position.z;
-      const dist = Math.hypot(dx, dz);
-      const moving = dist > 0.03;
-
-      if (moving) {
-        ch.root.position.x += dx * Math.min(1, dt * 3.2);
-        ch.root.position.z += dz * Math.min(1, dt * 3.2);
-        const angle = Math.atan2(dx, dz);
-        ch.root.rotation.y = angle;
-      } else {
-        ch.root.rotation.y += (0 - ch.root.rotation.y) * 0.08;
-      }
-
-      const walkCycle = moving ? Math.sin(animTime * 11) : 0;
-      ch.leftLegPivot.rotation.x = walkCycle * 0.65;
-      ch.rightLegPivot.rotation.x = -walkCycle * 0.65;
-      ch.bodyPivot.position.y = moving ? Math.abs(Math.cos(animTime * 11)) * 0.06 : Math.sin(animTime * 2.4) * 0.015;
-
-      // Proiectare balon 3D -> 2D
-      const headWorld = new THREE.Vector3(
-        ch.root.position.x,
-        ch.root.position.y + 2.42 + ch.bodyPivot.position.y,
-        ch.root.position.z
-      );
-      headWorld.project(camera3D);
-
-      const width = containerEl.clientWidth || 796;
-      const height = containerEl.clientHeight || 270;
-      const sx = (headWorld.x * 0.5 + 0.5) * width;
-      const sy = (-headWorld.y * 0.5 + 0.5) * height;
-
-      if (headWorld.z < 1 && ch.bubble) {
-        ch.tagEl.style.display = "block";
-        ch.tagEl.style.left = `${Math.max(48, Math.min(width - 48, sx))}px`;
-        ch.tagEl.style.top = `${Math.max(26, sy)}px`;
-        ch.tagEl.innerHTML = `<span class="char-name">${ch.name}:</span>${ch.bubble}`;
-      } else {
-        ch.tagEl.style.display = "none";
-      }
-    }
-
-    function resizeRenderer() {
-      const w = containerEl.clientWidth || 796;
-      const h = containerEl.clientHeight || 270;
-      camera3D.aspect = w / h;
-      camera3D.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-    window.addEventListener("resize", resizeRenderer);
-
-    let lastFrameTime = performance.now();
-    function animate3D(now) {
-      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-      lastFrameTime = now;
-      animTime += dt;
-
-      updateCameraTransform();
-
-      if (decGroup.visible) {
-        embers.forEach((m) => {
-          m.position.y += dt * m.userData.speed * 0.45;
-          m.position.x += Math.sin(animTime * 2 + m.userData.phase) * dt * 0.35;
-          if (m.position.y > 3.8) m.position.y = 0.4;
-        });
-      }
-
-      updateCharacter3D(charMinh, dt);
-      updateCharacter3D(charTuan, dt);
-      updateCharacter3D(charExtra, dt);
-
-      renderer.render(scene3D, camera3D);
-      requestAnimationFrame(animate3D);
-    }
-
-    function render() {
-      const scene = scenes[state.currentScene];
-      applySceneCast(scene);
-
+    function updateHud() {
       document.getElementById("hud-time").textContent = state.time;
       document.getElementById("hud-money").textContent = state.money + " lei";
       document.getElementById("hud-rep").textContent = state.rep;
+      document.getElementById("hud-zone").textContent = getZoneName(player.x, player.y);
+      document.getElementById("butterfly-log").textContent = "Urmă: " + state.lastEffectText;
+    }
 
-      document.getElementById("loc-label").textContent = scene.location;
-      document.getElementById("action-label").textContent = scene.actionText;
-      document.getElementById("butterfly-log").textContent = "Efect / Urmă: " + state.lastEffectText;
+    function openCurrentDialog() {
+      const node = storyNodes[state.currentNode];
+      if (!node) return;
+      dialogOpen = true;
+      keys.up = keys.down = keys.left = keys.right = false;
 
-      const container = document.getElementById("view-container");
-      container.innerHTML = `
-        <div class="meta">${scene.meta}</div>
-        <h1>${scene.title}</h1>
-        <div class="story" id="scene-story"></div>
-        <div class="choices" id="choices"></div>
-      `;
+      document.getElementById("dialog-meta").textContent = node.meta;
+      document.getElementById("dialog-title").textContent = node.title;
 
-      const storyEl = document.getElementById("scene-story");
-      scene.story.forEach((p) => {
+      const storyContainer = document.getElementById("dialog-story");
+      storyContainer.innerHTML = "";
+      node.story.forEach((p) => {
         const el = document.createElement("p");
         el.textContent = p;
-        storyEl.appendChild(el);
+        storyContainer.appendChild(el);
       });
-
-      if (typeof scene.getDynamicParagraphs === "function") {
-        scene.getDynamicParagraphs(state).forEach((p) => {
+      if (typeof node.getDynamicParagraphs === "function") {
+        node.getDynamicParagraphs(state).forEach((p) => {
           const el = document.createElement("p");
           el.textContent = p;
-          storyEl.appendChild(el);
+          storyContainer.appendChild(el);
         });
       }
 
-      const choicesEl = document.getElementById("choices");
-      scene.choices.forEach((choice) => {
+      const choicesEl = document.getElementById("dialog-choices");
+      choicesEl.innerHTML = "";
+      node.choices.forEach((c) => {
         const btn = document.createElement("button");
-        btn.className = "choice" + (choice.primary ? " primary-choice" : "");
-        btn.textContent = choice.label;
+        btn.className = "dialog-choice" + (c.primary ? " primary" : "");
+        btn.textContent = c.label;
         btn.onclick = () => {
-          const next = choice.onSelect(state);
+          const next = c.onSelect(state);
+          closeDialog();
           if (next === "restart") {
             startGame();
             return;
           }
-          state.currentScene = next;
-          render();
+          state.currentNode = next;
+          updateHud();
         };
         choicesEl.appendChild(btn);
       });
+
+      document.getElementById("dialog-backdrop").classList.add("open");
     }
 
-    document.getElementById("patrol-btn").onclick = () => {
-      nudgeCharacters3D();
-    };
-    document.getElementById("cam-reset-btn").onclick = () => {
-      targetYaw = 0;
-      targetPitch = 0.24;
-    };
+    function closeDialog() {
+      dialogOpen = false;
+      document.getElementById("dialog-backdrop").classList.remove("open");
+    }
+
+    // --- Desenare Lume Top-Down (GTA 1 style) ---
+    function drawWorld(dt) {
+      const viewW = window.innerWidth;
+      const viewH = window.innerHeight;
+      const isDec = state.time === "Decembrie 1989";
+
+      ctx.fillStyle = isDec ? "#1d1518" : "#1b241e";
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      ctx.save();
+      ctx.translate(-cam.x, -cam.y);
+
+      // Trotoare / zone de campus și oraș
+      ctx.fillStyle = isDec ? "#292327" : "#2c2f38";
+      ctx.fillRect(120, 90, 960, 640); // curtea campusului
+      ctx.fillRect(1260, 90, 980, 520); // zona pieței și gării
+      ctx.fillRect(620, 910, 1200, 390); // bulevard / centru
+
+      // Drumuri principale (asfalt)
+      ctx.fillStyle = isDec ? "#1a171b" : "#181a21";
+      ctx.fillRect(0, 660, WORLD_W, 150); // bulevard est-vest
+      ctx.fillRect(1120, 0, 140, WORLD_H); // stradă nord-sud
+
+      // Marcaje rutiere
+      ctx.strokeStyle = isDec ? "rgba(255, 130, 90, 0.45)" : "rgba(245, 185, 66, 0.5)";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([22, 18]);
+      ctx.beginPath();
+      ctx.moveTo(0, 735);
+      ctx.lineTo(WORLD_W, 735);
+      ctx.moveTo(1190, 0);
+      ctx.lineTo(1190, WORLD_H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Clădiri cu umbră top-down
+      for (const b of buildings) {
+        ctx.fillStyle = "rgba(0,0,0,0.42)";
+        ctx.fillRect(b.x + 10, b.y + 12, b.w, b.h);
+
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+
+        ctx.fillStyle = b.roof;
+        ctx.fillRect(b.x + 10, b.y + 10, b.w - 20, b.h - 20);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+
+        ctx.fillStyle = "#f2efe6";
+        ctx.font = "700 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 4);
+      }
+
+      // Mașini în mișcare
+      for (const car of cars) {
+        car.x += car.vx * dt;
+        car.y += car.vy * dt;
+        if (car.horiz && car.vx > 0 && car.x > WORLD_W + 80) car.x = -80;
+        if (car.horiz && car.vx < 0 && car.x < -80) car.x = WORLD_W + 80;
+        if (!car.horiz && car.vy > 0 && car.y > WORLD_H + 80) car.y = -80;
+
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillRect(car.x - car.w / 2 + 4, car.y - car.h / 2 + 5, car.w, car.h);
+
+        ctx.fillStyle = car.color;
+        ctx.beginPath();
+        ctx.roundRect(car.x - car.w / 2, car.y - car.h / 2, car.w, car.h, 6);
+        ctx.fill();
+      }
+
+      // Markerul activ al scenei curente
+      const node = storyNodes[state.currentNode];
+      if (node && node.marker) {
+        const pulse = 18 + Math.sin(performance.now() * 0.006) * 5;
+        ctx.strokeStyle = "#f5b942";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(node.marker.x, node.marker.y, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(245, 185, 66, 0.2)";
+        ctx.beginPath();
+        ctx.arc(node.marker.x, node.marker.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff4d2";
+        ctx.font = "700 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("★ " + node.marker.label, node.marker.x, node.marker.y - 26);
+
+        // NPC asociat situației
+        if (node.npc) {
+          drawTopDownPerson(node.npc.x, node.npc.y, node.npc.color, node.npc.name, 0, 0);
+        }
+      }
+
+      // Tuan (colegul care urmărește discret)
+      const dxT = player.x - 42 - tuanFollower.x;
+      const dyT = player.y + 24 - tuanFollower.y;
+      const distT = Math.hypot(dxT, dyT);
+      let tuanMoving = false;
+      if (distT > 18) {
+        tuanFollower.x += (dxT / distT) * Math.min(distT, player.speed * 0.85 * dt);
+        tuanFollower.y += (dyT / distT) * Math.min(distT, player.speed * 0.85 * dt);
+        tuanFollower.walkPhase += dt * 11;
+        tuanMoving = true;
+      }
+      drawTopDownPerson(
+        tuanFollower.x,
+        tuanFollower.y,
+        "#e07a5f",
+        "Tuan",
+        Math.atan2(dyT, dxT),
+        tuanMoving ? Math.sin(tuanFollower.walkPhase) * 4 : 0
+      );
+
+      // Minh (personajul principal)
+      const moveX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      const moveY = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+      let minhStep = 0;
+      if (!dialogOpen && (moveX !== 0 || moveY !== 0)) {
+        const len = Math.hypot(moveX, moveY);
+        const nx = moveX / len;
+        const ny = moveY / len;
+        player.x += nx * player.speed * dt;
+        player.y += ny * player.speed * dt;
+        player.facingAngle = Math.atan2(ny, nx);
+        player.walkPhase += dt * 12;
+        minhStep = Math.sin(player.walkPhase) * 4;
+        resolveBuildingCollisions(player);
+      }
+
+      drawTopDownPerson(
+        player.x,
+        player.y,
+        "#f5b942",
+        "Minh (Tu)",
+        player.facingAngle,
+        minhStep
+      );
+
+      ctx.restore();
+
+      // Cameră centrată pe Minh
+      const targetCamX = player.x - viewW / 2;
+      const targetCamY = player.y - viewH / 2;
+      cam.x += (targetCamX - cam.x) * 0.12;
+      cam.y += (targetCamY - cam.y) * 0.12;
+      cam.x = Math.max(0, Math.min(Math.max(0, WORLD_W - viewW), cam.x));
+      cam.y = Math.max(0, Math.min(Math.max(0, WORLD_H - viewH), cam.y));
+
+      // Verifică apropierea de markerul situației
+      if (node && node.marker) {
+        const dMarker = Math.hypot(player.x - node.marker.x, player.y - node.marker.y);
+        nearMarker = dMarker < 75;
+        const promptEl = document.getElementById("interact-prompt");
+        promptEl.style.display = nearMarker && !dialogOpen ? "block" : "none";
+      }
+
+      updateHud();
+    }
+
+    function drawTopDownPerson(x, y, shirtColor, label, angle, stepSwing) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Umbră
+      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.beginPath();
+      ctx.arc(2, 4, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.rotate(angle);
+
+      // Umeri / trunchi top-down
+      ctx.fillStyle = shirtColor;
+      ctx.beginPath();
+      ctx.roundRect(-10, -13, 20, 26, 7);
+      ctx.fill();
+
+      // Mâini / pași ușor animați la mers
+      ctx.fillStyle = "#e6be9a";
+      ctx.beginPath();
+      ctx.arc(4, -12 + stepSwing * 0.6, 4.5, 0, Math.PI * 2);
+      ctx.arc(4, 12 - stepSwing * 0.6, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cap
+      ctx.fillStyle = "#e6be9a";
+      ctx.beginPath();
+      ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Păr
+      ctx.fillStyle = "#17171f";
+      ctx.beginPath();
+      ctx.arc(-2, 0, 8.2, Math.PI * 0.55, Math.PI * 1.45);
+      ctx.fill();
+
+      ctx.restore();
+
+      ctx.fillStyle = "#f4f2ec";
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, 0, 26);
+
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+    function gameLoop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      drawWorld(dt);
+      requestAnimationFrame(gameLoop);
+    }
 
     function startGame() {
       state = createInitialState();
-      render();
+      player.x = 1890;
+      player.y = 520;
+      tuanFollower.x = 1850;
+      tuanFollower.y = 545;
+      updateHud();
     }
 
     startGame();
-    resizeRenderer();
-    requestAnimationFrame(animate3D);
+    requestAnimationFrame(gameLoop);
   </script>
 </body>
 </html>
