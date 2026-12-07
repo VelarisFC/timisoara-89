@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Timișoara '89 — Top-Down</title>
+  <title>Timișoara '89 — Urban Noir</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -12,7 +12,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0b0c10;
+      background: #08090d;
       color: #f4f2ec;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       user-select: none;
@@ -44,14 +44,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      background: rgba(15, 16, 23, 0.88);
+      background: rgba(10, 11, 17, 0.92);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
       padding: 7px 13px;
       font-size: 12.5px;
       color: #d6d3cb;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
     }
     .hud-pill strong { color: #f5b942; }
     .trait-disc strong { color: #72efdd; }
@@ -65,9 +65,9 @@
       flex-wrap: wrap;
     }
     .hud-btn {
-      background: rgba(24, 25, 35, 0.92);
+      background: rgba(18, 20, 29, 0.94);
       color: #f4f2ec;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 8px;
       padding: 7px 11px;
       font-size: 12px;
@@ -87,8 +87,8 @@
       transform: translateX(-50%);
       z-index: 10;
       width: min(820px, calc(100vw - 20px));
-      background: rgba(15, 16, 23, 0.9);
-      border: 1px solid rgba(114, 239, 221, 0.25);
+      background: rgba(10, 11, 17, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-left: 4px solid #f5b942;
       border-radius: 10px;
       padding: 8px 13px;
@@ -98,6 +98,7 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
     }
     .bottom-bar .controls-hint {
       color: #9e9bb0;
@@ -158,7 +159,7 @@
       pointer-events: auto;
     }
     .dpad-btn {
-      background: rgba(20, 21, 30, 0.8);
+      background: rgba(16, 18, 26, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
       color: #f4f2ec;
@@ -170,7 +171,7 @@
       touch-action: none;
     }
     .dpad-btn.active {
-      background: rgba(245, 185, 66, 0.85);
+      background: rgba(245, 185, 66, 0.9);
       color: #111;
     }
     .touch-right-group {
@@ -193,7 +194,7 @@
       touch-action: none;
     }
     .touch-sprint-btn {
-      background: rgba(224, 122, 95, 0.92);
+      background: rgba(224, 122, 95, 0.95);
       color: #fff;
       border: none;
       border-radius: 12px;
@@ -207,14 +208,14 @@
       transform: scale(0.97);
     }
 
-    /* Dialog compact */
+    /* Dialog noir */
     .dialog-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 25;
-      background: rgba(6, 7, 11, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(4, 5, 9, 0.8);
+      backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
       padding: 14px;
@@ -227,17 +228,17 @@
       max-width: 600px;
       max-height: 84vh;
       overflow-y: auto;
-      background: #181923;
-      border: 1px solid #35364a;
+      background: #12141c;
+      border: 1px solid #2b3042;
       border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88);
     }
     .dialog-meta {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #e07a5f;
+      color: #ff6b4a;
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -260,9 +261,9 @@
     }
     .dialog-choice {
       text-align: left;
-      background: #242533;
+      background: #1b1e2a;
       color: #f4f2ec;
-      border: 1px solid #3a3b50;
+      border: 1px solid #303549;
       border-radius: 9px;
       padding: 11px 14px;
       font-size: 14px;
@@ -270,7 +271,7 @@
       cursor: pointer;
     }
     .dialog-choice:hover:not(:disabled) {
-      background: #2f3042;
+      background: #25293a;
       border-color: #f5b942;
     }
     .dialog-choice:disabled {
@@ -358,37 +359,44 @@
 
     const WORLD_W = 2400;
     const WORLD_H = 1600;
+    const TILT_Y = 0.84;
 
+    // Paletă Urban Noir: tonuri reci/umede, fațade întunecate și accente calde/tăioase
     const buildings = [
-      { x: 180, y: 150, w: 420, h: 240, label: "CĂMIN POLITEHNICA", color: "#4d382c", roof: "#6b4e3d" },
-      { x: 180, y: 470, w: 260, h: 190, label: "PARTER / CANTINĂ", color: "#3d332d", roof: "#574940" },
-      { x: 690, y: 170, w: 330, h: 210, label: "FACULTATE", color: "#353c4a", roof: "#4c566a" },
-      { x: 1320, y: 150, w: 420, h: 240, label: "PIAȚA TIMIȘOARA", color: "#3b382a", roof: "#5c553e", isMarket: true },
-      { x: 1830, y: 160, w: 360, h: 250, label: "GARĂ", color: "#2d3840", roof: "#43535e" },
-      { x: 1320, y: 980, w: 440, h: 260, label: "BULEVARD", color: "#33313d", roof: "#4b485c" },
-      { x: 680, y: 980, w: 460, h: 240, label: "CENTRU", color: "#3d312e", roof: "#5c4944" }
+      { x: 180, y: 150, w: 420, h: 240, wallH: 22, label: "CĂMIN POLITEHNICA", color: "#1a1d26", roof: "#252936" },
+      { x: 180, y: 470, w: 260, h: 190, wallH: 20, label: "PARTER / CANTINĂ", color: "#161921", roof: "#202430" },
+      { x: 690, y: 170, w: 330, h: 210, wallH: 22, label: "FACULTATE", color: "#171c26", roof: "#222938" },
+      { x: 1320, y: 150, w: 420, h: 240, wallH: 18, label: "PIAȚA TIMIȘOARA", color: "#1d1b18", roof: "#2b2823", isMarket: true },
+      { x: 1830, y: 160, w: 360, h: 250, wallH: 24, label: "GARĂ", color: "#141b22", roof: "#1e2833" },
+      { x: 1320, y: 980, w: 440, h: 260, wallH: 24, label: "BULEVARD", color: "#16161f", roof: "#20202e" },
+      { x: 680, y: 980, w: 460, h: 240, wallH: 22, label: "CENTRU", color: "#1c1619", roof: "#292025" }
     ];
 
     const marketEntrance = { x: 1530, y: 418, radius: 58 };
 
-    // Mașini cu frână reală când ești pe șosea în fața lor
     const cars = [
-      { x: 1250, y: 695, vx: 165, vy: 0, w: 58, h: 28, color: "#c99a3a", horiz: true, stopped: false },
-      { x: 1850, y: 745, vx: -175, vy: 0, w: 58, h: 28, color: "#a84438", horiz: true, stopped: false },
-      { x: 1165, y: 260, vx: 0, vy: 145, w: 28, h: 58, color: "#4e799e", horiz: false, stopped: false }
+      { x: 1250, y: 695, vx: 165, vy: 0, w: 58, h: 28, color: "#9c7428", horiz: true, stopped: false },
+      { x: 1850, y: 745, vx: -175, vy: 0, w: 58, h: 28, color: "#7d2e26", horiz: true, stopped: false },
+      { x: 1165, y: 260, vx: 0, vy: 145, w: 28, h: 58, color: "#33526e", horiz: false, stopped: false }
     ];
 
-    // NPC-uri anonime care se dau la o parte când fugi / treci aproape (fără etichete)
+    const sprintShouts = [
+      "Ușor, mă!",
+      "Bă, te grăbești?",
+      "Sări din drum!",
+      "Ce fugi așa?",
+      "Ai grijă!"
+    ];
+
     const streetNpcs = [
-      { x: 520, y: 440, homeX: 520, homeY: 440, color: "#78909c", dodgeX: 0, dodgeY: 0 },
-      { x: 840, y: 450, homeX: 840, homeY: 450, color: "#8d6e63", dodgeX: 0, dodgeY: 0 },
-      { x: 1430, y: 455, homeX: 1430, homeY: 455, color: "#9ccc65", dodgeX: 0, dodgeY: 0 },
-      { x: 1660, y: 465, homeX: 1660, homeY: 465, color: "#ba68c8", dodgeX: 0, dodgeY: 0 },
-      { x: 1030, y: 880, homeX: 1030, homeY: 880, color: "#4dd0e1", dodgeX: 0, dodgeY: 0 },
-      { x: 1420, y: 885, homeX: 1420, homeY: 885, color: "#ffb74d", dodgeX: 0, dodgeY: 0 }
+      { x: 520, y: 440, homeX: 520, homeY: 440, color: "#546573", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 },
+      { x: 840, y: 450, homeX: 840, homeY: 450, color: "#5e4a42", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 },
+      { x: 1430, y: 455, homeX: 1430, homeY: 455, color: "#688246", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 },
+      { x: 1660, y: 465, homeX: 1660, homeY: 465, color: "#784887", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 },
+      { x: 1030, y: 880, homeX: 1030, homeY: 880, color: "#348394", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 },
+      { x: 1420, y: 885, homeX: 1420, homeY: 885, color: "#a67632", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0, shoutCooldown: 0 }
     ];
 
-    // 3 caracteristici care se bat cap în cap: discretion, risk, loyalty
     function applyTraitShift(s, dDisc, dRisk, dLoyal, note) {
       s.traits.discretion = Math.max(0, Math.min(10, s.traits.discretion + dDisc));
       s.traits.risk = Math.max(0, Math.min(10, s.traits.risk + dRisk));
@@ -734,7 +742,6 @@
       return (y >= 660 && y <= 810) || (x >= 1120 && x <= 1260);
     }
 
-    // Verifică dacă mașina are jucătorul în față pe banda ei ca să oprească și să nu-l calce
     function shouldCarStopForPlayer(car) {
       if (!player.onRoad) return false;
       if (car.horiz) {
@@ -886,34 +893,44 @@
       const viewH = window.innerHeight;
       const isDec = state.time === "Decembrie 1989";
 
-      ctx.fillStyle = isDec ? "#1d1518" : "#1b241e";
+      // Fundal Noir adânc (mai roșiatic-tensionat în Decembrie '89)
+      ctx.fillStyle = isDec ? "#140b0e" : "#0b0e14";
       ctx.fillRect(0, 0, viewW, viewH);
 
       ctx.save();
       ctx.translate(-cam.x, -cam.y);
+      ctx.scale(1, TILT_Y);
 
-      // Zone și trotuare
-      ctx.fillStyle = isDec ? "#292327" : "#2c2f38";
+      // Zone / trotuare în tonuri noir
+      ctx.fillStyle = isDec ? "#1a1317" : "#151922";
       ctx.fillRect(120, 90, 960, 640);
       ctx.fillRect(1260, 90, 980, 520);
       ctx.fillRect(620, 910, 1200, 390);
 
-      // Piața cu tarabe
-      ctx.fillStyle = "#363122";
+      // Piața cu tarabe în contrast noir
+      ctx.fillStyle = "#1c1915";
       ctx.fillRect(1310, 140, 440, 275);
-      const stallColors = ["#c85a32", "#3b7a57", "#b58900", "#5c6bc0"];
+      const stallColors = ["#8f3b20", "#25523b", "#7d5d08", "#384485"];
       for (let i = 0; i < 4; i++) {
         ctx.fillStyle = stallColors[i];
         ctx.fillRect(1345 + i * 98, 345, 74, 24);
       }
 
-      // Drumuri
-      ctx.fillStyle = isDec ? "#1a171b" : "#181a21";
+      // Drumuri întunecate cu luciu discret
+      ctx.fillStyle = isDec ? "#110d10" : "#0d0f14";
       ctx.fillRect(0, 660, WORLD_W, 150);
       ctx.fillRect(1120, 0, 140, WORLD_H);
 
-      ctx.strokeStyle = isDec ? "rgba(255, 130, 90, 0.45)" : "rgba(245, 185, 66, 0.5)";
-      ctx.lineWidth = 3;
+      // Pete slabe de luciu pe asfalt (stil urban noir)
+      ctx.fillStyle = "rgba(180, 200, 235, 0.035)";
+      ctx.beginPath();
+      ctx.ellipse(900, 725, 190, 38, 0, 0, Math.PI * 2);
+      ctx.ellipse(1580, 750, 220, 42, 0, 0, Math.PI * 2);
+      ctx.ellipse(1190, 520, 42, 160, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isDec ? "rgba(255, 107, 74, 0.42)" : "rgba(245, 185, 66, 0.36)";
+      ctx.lineWidth = 2.5;
       ctx.setLineDash([22, 18]);
       ctx.beginPath();
       ctx.moveTo(0, 735);
@@ -923,45 +940,43 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Clădiri
       for (const b of buildings) {
-        ctx.fillStyle = "rgba(0,0,0,0.42)";
-        ctx.fillRect(b.x + 10, b.y + 12, b.w, b.h);
+        const wh = b.wallH || 20;
+        ctx.fillStyle = "rgba(0,0,0,0.62)";
+        ctx.fillRect(b.x + 10, b.y + wh + 10, b.w, b.h);
 
         ctx.fillStyle = b.color;
-        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.fillRect(b.x, b.y + b.h - wh, b.w, wh);
 
         ctx.fillStyle = b.roof;
-        ctx.fillRect(b.x + 10, b.y + 10, b.w - 20, b.h - 20);
+        ctx.fillRect(b.x, b.y, b.w, b.h - wh);
 
-        ctx.strokeStyle = b.isMarket ? "rgba(245, 185, 66, 0.45)" : "rgba(255,255,255,0.12)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = b.isMarket ? "rgba(245, 185, 66, 0.35)" : "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1.5;
         ctx.strokeRect(b.x, b.y, b.w, b.h);
 
-        ctx.fillStyle = "#f2efe6";
+        ctx.fillStyle = "#cfc9bc";
         ctx.font = "700 13px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 4);
+        ctx.fillText(b.label, b.x + b.w / 2, b.y + (b.h - wh) / 2 + 4);
       }
 
-      // Intrarea în Piață
       ctx.strokeStyle = "#72efdd";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.arc(marketEntrance.x, marketEntrance.y, 17, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = "#bfece5";
+      ctx.fillStyle = "#9ce5da";
       ctx.font = "700 11px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("Piață [F]", marketEntrance.x, marketEntrance.y - 23);
 
       player.onRoad = isPointOnRoad(player.x, player.y);
 
-      // Mașini: se opresc complet când ești pe șosea în fața lor
       for (const car of cars) {
         car.stopped = shouldCarStopForPlayer(car);
         const distToPlayer = Math.hypot(car.x - player.x, car.y - player.y);
-        const showHeadlights = car.stopped || player.onRoad || distToPlayer < 250;
+        const showHeadlights = car.stopped || player.onRoad || distToPlayer < 260;
 
         if (!car.stopped) {
           car.x += car.vx * dt;
@@ -972,45 +987,52 @@
         }
 
         if (showHeadlights) {
-          const pulse = car.stopped ? 0.62 : 0.36;
+          const intensity = car.stopped ? 0.72 : 0.44;
           ctx.save();
           ctx.translate(car.x, car.y);
           if (!car.horiz) ctx.rotate(Math.PI / 2);
           if (car.vx < 0) ctx.scale(-1, 1);
 
-          const beamGrad = ctx.createLinearGradient(car.w / 2, 0, car.w / 2 + 150, 0);
-          beamGrad.addColorStop(0, `rgba(255, 244, 175, ${pulse})`);
-          beamGrad.addColorStop(1, "rgba(255, 244, 175, 0)");
+          const beamGrad = ctx.createLinearGradient(car.w / 2, 0, car.w / 2 + 175, 0);
+          beamGrad.addColorStop(0, `rgba(255, 240, 165, ${intensity})`);
+          beamGrad.addColorStop(1, "rgba(255, 240, 165, 0)");
           ctx.fillStyle = beamGrad;
 
           ctx.beginPath();
           ctx.moveTo(car.w / 2, -9);
-          ctx.lineTo(car.w / 2 + 150, -34);
-          ctx.lineTo(car.w / 2 + 150, 34);
+          ctx.lineTo(car.w / 2 + 175, -40);
+          ctx.lineTo(car.w / 2 + 175, 40);
           ctx.lineTo(car.w / 2, 9);
           ctx.closePath();
           ctx.fill();
           ctx.restore();
         }
 
-        ctx.fillStyle = "rgba(0,0,0,0.45)";
-        ctx.fillRect(car.x - car.w / 2 + 4, car.y - car.h / 2 + 5, car.w, car.h);
+        ctx.fillStyle = "rgba(0,0,0,0.62)";
+        ctx.fillRect(car.x - car.w / 2 + 5, car.y - car.h / 2 + 7, car.w, car.h);
 
         ctx.fillStyle = car.color;
         ctx.beginPath();
-        ctx.roundRect(car.x - car.w / 2, car.y - car.h / 2, car.w, car.h, 6);
+        ctx.roundRect(car.x - car.w / 2, car.y - car.h / 2 - 3, car.w, car.h, 6);
         ctx.fill();
 
-        ctx.fillStyle = showHeadlights ? "#fff799" : "#d8d2a8";
+        ctx.fillStyle = showHeadlights ? "#fff8a6" : "#b5af8b";
         if (car.horiz) {
           const fx = car.vx >= 0 ? car.x + car.w / 2 - 3 : car.x - car.w / 2 + 1;
-          ctx.fillRect(fx, car.y - 9, 3, 5);
-          ctx.fillRect(fx, car.y + 4, 3, 5);
+          ctx.fillRect(fx, car.y - 12, 3, 5);
+          ctx.fillRect(fx, car.y + 1, 3, 5);
         }
       }
 
-      // NPC-uri anonime care se dau la o parte fără etichete
       for (const npc of streetNpcs) {
+        if (npc.shoutTimer > 0) {
+          npc.shoutTimer -= dt;
+          if (npc.shoutTimer <= 0) npc.shout = "";
+        }
+        if (npc.shoutCooldown > 0) {
+          npc.shoutCooldown -= dt;
+        }
+
         const dx = npc.x - player.x;
         const dy = npc.y - player.y;
         const dist = Math.hypot(dx, dy);
@@ -1020,6 +1042,12 @@
           const push = player.isSprinting ? 260 : 120;
           npc.dodgeX += (dx / dist) * push * dt;
           npc.dodgeY += (dy / dist) * push * dt;
+
+          if (player.isSprinting && npc.shoutCooldown <= 0 && dist < 105) {
+            npc.shout = sprintShouts[Math.floor(Math.random() * sprintShouts.length)];
+            npc.shoutTimer = 1.45;
+            npc.shoutCooldown = 3.2;
+          }
         } else {
           npc.dodgeX += (0 - npc.dodgeX) * Math.min(1, dt * 2.2);
           npc.dodgeY += (0 - npc.dodgeY) * Math.min(1, dt * 2.2);
@@ -1032,10 +1060,9 @@
 
         const angle = Math.atan2(npc.dodgeY || 0.01, npc.dodgeX || 1);
         const swing = Math.hypot(npc.dodgeX, npc.dodgeY) > 4 ? Math.sin(performance.now() * 0.015) * 3 : 0;
-        drawPerson(npc.x, npc.y, npc.color, "", angle, swing);
+        drawPerson(npc.x, npc.y, npc.color, "", angle, swing, npc.shout);
       }
 
-      // Markerul activ
       const node = storyNodes[state.currentNode];
       if (node && node.marker) {
         const pulse = 18 + Math.sin(performance.now() * 0.006) * 5;
@@ -1045,7 +1072,7 @@
         ctx.arc(node.marker.x, node.marker.y, pulse, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(245, 185, 66, 0.2)";
+        ctx.fillStyle = "rgba(245, 185, 66, 0.22)";
         ctx.beginPath();
         ctx.arc(node.marker.x, node.marker.y, 10, 0, Math.PI * 2);
         ctx.fill();
@@ -1056,7 +1083,6 @@
         ctx.fillText("★ " + node.marker.label, node.marker.x, node.marker.y - 26);
       }
 
-      // Tuan (ritmul lui crește odată cu Riscul)
       const riskBoost = 0.85 + state.traits.risk * 0.035;
       const dxT = player.x - 42 - tuanFollower.x;
       const dyT = player.y + 24 - tuanFollower.y;
@@ -1075,10 +1101,10 @@
         "#e07a5f",
         "Tuan",
         Math.atan2(dyT, dxT),
-        tuanMoving ? Math.sin(tuanFollower.walkPhase) * 4 : 0
+        tuanMoving ? Math.sin(tuanFollower.walkPhase) * 4 : 0,
+        ""
       );
 
-      // Minh (personajul principal)
       const moveX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
       const moveY = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
       const hasInput = !dialogOpen && (moveX !== 0 || moveY !== 0);
@@ -1104,17 +1130,28 @@
         "#f5b942",
         "Minh",
         player.facingAngle,
-        minhStep
+        minhStep,
+        ""
       );
 
       ctx.restore();
 
+      // Vignetă noir subtilă pe marginile ecranului pentru contrast dramatic
+      const vig = ctx.createRadialGradient(
+        viewW / 2, viewH / 2, Math.min(viewW, viewH) * 0.28,
+        viewW / 2, viewH / 2, Math.max(viewW, viewH) * 0.72
+      );
+      vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+      vig.addColorStop(1, "rgba(2, 3, 6, 0.58)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, viewW, viewH);
+
       const targetCamX = player.x - viewW / 2;
-      const targetCamY = player.y - viewH / 2;
+      const targetCamY = player.y * TILT_Y - viewH / 2;
       cam.x += (targetCamX - cam.x) * 0.12;
       cam.y += (targetCamY - cam.y) * 0.12;
       cam.x = Math.max(0, Math.min(Math.max(0, WORLD_W - viewW), cam.x));
-      cam.y = Math.max(0, Math.min(Math.max(0, WORLD_H - viewH), cam.y));
+      cam.y = Math.max(0, Math.min(Math.max(0, WORLD_H * TILT_Y - viewH), cam.y));
 
       const promptEl = document.getElementById("interact-prompt");
       activePromptType = null;
@@ -1140,16 +1177,17 @@
       updateHud();
     }
 
-    function drawPerson(x, y, shirtColor, label, angle, stepSwing) {
+    function drawPerson(x, y, shirtColor, label, angle, stepSwing, shoutText) {
       ctx.save();
       ctx.translate(x, y);
 
-      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.fillStyle = "rgba(0,0,0,0.58)";
       ctx.beginPath();
-      ctx.arc(2, 4, 15, 0, Math.PI * 2);
+      ctx.arc(2, 5, 15, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.save();
+      ctx.translate(0, -3);
       ctx.rotate(angle);
 
       ctx.fillStyle = shirtColor;
@@ -1157,18 +1195,18 @@
       ctx.roundRect(-10, -13, 20, 26, 7);
       ctx.fill();
 
-      ctx.fillStyle = "#e6be9a";
+      ctx.fillStyle = "#dfa982";
       ctx.beginPath();
       ctx.arc(4, -12 + stepSwing * 0.6, 4.5, 0, Math.PI * 2);
       ctx.arc(4, 12 - stepSwing * 0.6, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#e6be9a";
+      ctx.fillStyle = "#dfa982";
       ctx.beginPath();
       ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#17171f";
+      ctx.fillStyle = "#111218";
       ctx.beginPath();
       ctx.arc(-2, 0, 8.2, Math.PI * 0.55, Math.PI * 1.45);
       ctx.fill();
@@ -1180,6 +1218,22 @@
         ctx.font = "600 11px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(label, 0, 26);
+      }
+
+      if (shoutText) {
+        ctx.font = "700 10.5px system-ui, sans-serif";
+        const w = Math.max(46, ctx.measureText(shoutText).width + 14);
+        ctx.fillStyle = "rgba(12, 14, 20, 0.94)";
+        ctx.strokeStyle = "#ff6b4a";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -42, w, 19, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff3ec";
+        ctx.textAlign = "center";
+        ctx.fillText(shoutText, 0, -29);
       }
 
       ctx.restore();
