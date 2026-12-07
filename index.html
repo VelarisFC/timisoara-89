@@ -244,7 +244,90 @@
         },
         choices: [
           {
-            label: "Începe din nou și testează o altă alegere",
+            label: "Intră în decembrie 1989",
+            onSelect: (s) => {
+              s.time = "Decembrie 1989";
+              return "decembrie_89_timisoara";
+            }
+          }
+        ]
+      },
+
+      decembrie_89_timisoara: {
+        meta: "Actul II • Decembrie 1989 • Timișoara",
+        title: "Străzile care se rup în două",
+        story: [
+          "La mijlocul lui decembrie, Timișoara fierbe. Zvonurile din toamnă se transformă peste noapte în strigăte pe bulevarde, sirene îndepărtate, grupuri adunate în grabă și o încordare care se simte până în ultima cameră de cămin.",
+          "În cameră, lumina becurilor pâlpâie, iar Tuan stă lângă geamul închis, cu ochii mari: «Nu mai e ca în vară, Minh. Acum dacă ieși afară, nu știi ce reguli mai există până mâine.»",
+          "Bebe apare la ușă cu geaca trasă pe grabă, respirând greu, în timp ce pe scări se aude o agitație neobișnuită."
+        ],
+        getDynamicParagraphs: (s) => {
+          const lines = [];
+          if (s.flags.aTinutMarfa) {
+            lines.push("Bebe îți aruncă o privire scurtă: «Tipul cu ceasul greu din vară a întrebat de cei care mișcă lucruri prin cămin. Acum toți sunt cu ochii pe străzi, dar unii își țin socotelile.»");
+          }
+          if (s.flags.lACunoscutPeCelDeLaParter) {
+            lines.push("Îl vezi pe Viorel la capătul holului, palid, strângând o geantă veche la piept — pare că fuge de o datorie care l-a ajuns exact în mijlocul haosului.");
+          }
+          if (s.flags.aRefuzatMarfa) {
+            lines.push("Tuan se întoarce spre tine cu o urmă de respect: «Bine că n-am lăsat urme aiurea prin vară. Acum e mai important să știm pe cine ne putem baza.»");
+          }
+          return lines;
+        },
+        choices: [
+          {
+            label: "1. Ieși cu Bebe să vezi ce se întâmplă în oraș și să ții legătura cu oamenii din stradă.",
+            onSelect: (s) => {
+              s.rep += 2;
+              s.flags.aIesitInDecembrie = true;
+              s.lastEffectText = "Ai ieșit în mijlocul evenimentelor din Decembrie '89. Ai câștigat greutate pe stradă (+2 reputație), dar te-ai expus.";
+              return "zorii_90";
+            }
+          },
+          {
+            label: "2. Rămâi în cămin, baricadezi ușa și pui deoparte rezervele de bani și mărunțișuri.",
+            onSelect: (s) => {
+              s.money += 120;
+              s.flags.aStatInCaminDecembrie = true;
+              s.lastEffectText = "Ai păstrat capul limpede și ai protejat ce aveați (+120 lei din schimburi prudente). Tuan arde de nerăbdare să iasă în față.";
+              return "zorii_90";
+            }
+          },
+          {
+            label: "3. Îl tragi pe Viorel deoparte și îl ajuți să se ascundă sau să scape de cei care îl caută.",
+            onSelect: (s) => {
+              s.rep += 1;
+              s.flags.lAAjutatPeViorelDecembrie = true;
+              s.lastEffectText = "L-ai scos pe Viorel la liman în haosul din decembrie. Ai acum o datorie de recunoștință — sau o pârghie periculoasă.";
+              return "zorii_90";
+            }
+          }
+        ]
+      },
+
+      zorii_90: {
+        meta: "Actul III • Începutul anilor '90",
+        title: "Când vechea lume dispare",
+        story: [
+          "Zilele tensionate din decembrie lasă în urmă un oraș schimbat. Cursurile nu mai par centrul universului, granițele și piețele încep să se miște haotic, iar Tuan vorbește deja nu de mărunțișuri de cămin, ci de drumuri, marfă și bani care se fac repede.",
+          "În buzunar și în minte ai însă urmele fiecărui pas făcut de când ai pus piciorul în Timișoara."
+        ],
+        getDynamicParagraphs: (s) => {
+          const lines = [];
+          if (s.flags.aIesitInDecembrie) {
+            lines.push("Faptul că ai fost în stradă în decembrie îți deschide uși cu oameni care nu mai au răbdare de birocrație — dar îți aduce și dușmani care țin minte fețe.");
+          }
+          if (s.flags.aStatInCaminDecembrie) {
+            lines.push("Prudența din decembrie v-a ținut departe de gloanțe și confuzie, însă Tuan simte că a pierdut un start și vrea să recupereze cu și mai mult tupeu în afaceri.");
+          }
+          if (s.flags.lAAjutatPeViorelDecembrie) {
+            lines.push("Viorel știe că îi datorezi o parte din pielea lui; când afacerile vor aluneca spre camătă și combinații murdare, va fi exact omul care știe prea multe.");
+          }
+          return lines;
+        },
+        choices: [
+          {
+            label: "Reîncepe povestea și testează alte alegeri",
             onSelect: () => "camin_iulie_89"
           }
         ]
