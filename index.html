@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timișoara '89 — Prototip</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #121216;
+      color: #f1efe9;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .game {
+      width: 100%;
+      max-width: 760px;
+      background: #1c1c24;
+      border: 1px solid #2e2e3a;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      background: #14141a;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #c9c6be;
+    }
+    .hud span strong { color: #f5b942; }
+    .meta {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e07a5f;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .story p {
+      line-height: 1.65;
+      margin: 0 0 14px;
+      color: #e6e3dc;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    button.choice {
+      text-align: left;
+      background: #262632;
+      color: #f1efe9;
+      border: 1px solid #3c3c4e;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    button.choice:hover {
+      background: #303040;
+      border-color: #f5b942;
+      transform: translateY(-1px);
+    }
+    .butterfly-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 3px solid #72efdd;
+      background: rgba(114, 239, 221, 0.07);
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #bfece5;
+    }
+    .reset-btn {
+      margin-top: 18px;
+      background: transparent;
+      color: #a8a59e;
+      border: 1px solid #383846;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .reset-btn:hover { color: #fff; border-color: #666; }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <div class="hud">
+      <span>Perioadă: <strong id="hud-time"></strong></span>
+      <span>Bani: <strong id="hud-money"></strong></span>
+      <span>Reputație stradă: <strong id="hud-rep"></strong></span>
+    </div>
+    <div class="meta" id="scene-meta"></div>
+    <h1 id="scene-title"></h1>
+    <div class="story" id="scene-story"></div>
+    <div class="choices" id="choices"></div>
+    <div class="butterfly-note" id="butterfly-log"></div>
+    <button class="reset-btn" onclick="startGame()">Reîncepe povestea</button>
+  </div>
+
+  <script>
+    let state;
+
+    function createInitialState() {
+      return {
+        time: "Iulie 1989",
+        money: 150,
+        rep: 0,
+        flags: {},
+        lastEffectText: "Nicio urmă lăsată încă. Fiecare decizie poate schimba ce urmează."
+      };
+    }
+
+    const scenes = {
+      camin_iulie_89: {
+        meta: "Actul I • Căminul Politehnicii",
+        title: "Prima săptămână în Timișoara",
+        story: [
+          "Aerul din cameră stă pe loc, greu și cald, amestecat cu miros de detergent ieftin, tutun uscat și lemn vechi. Afară trece un autobuz vechi care gâfâie pe alee, apoi se lasă liniștea serii de iulie.",
+          "Minh stă lângă geamul întredeschis cu o agendă tehnică, iar Tuan stă întins pe patul de lângă ușă, cu ochii pe un pachet învelit în hârtie cerată.",
+          "Intră Bebe, student român din oraș, cu mâinile murdare de vaselină: «Băieți, un tip de la parter are un casetofon străin și două pachete de țigări de peste graniță. Vrea să le lase la cineva până mâine și dă 100 de lei. Dar are o datorie mai veche la un băiat dur din cartier.»",
+          "Tuan sare imediat în picioare: «O sută de lei stau pe jos și noi stăm să citim?»"
+        ],
+        choices: [
+          {
+            label: "1. Ia marfa și banii, dar ascunde casetofonul și țigările departe de geam și de ușă.",
+            onSelect: (s) => {
+              s.money += 100;
+              s.rep += 1;
+              s.flags.aTinutMarfa = true;
+              s.lastEffectText = "Ai acceptat marfa de la Bebe (+100 lei). Cineva din cartier ar putea afla mai târziu.";
+              return "dimineata_cu_marfa";
+            }
+          },
+          {
+            label: "2. Refuză categoric. Nu te bagi în datoriile altora din prima săptămână.",
+            onSelect: (s) => {
+              s.flags.aRefuzatMarfa = true;
+              s.lastEffectText = "Ai refuzat să ții marfa. Ai stat departe de un risc imediat, dar Tuan a notat prudența ta.";
+              return "dimineata_linistita";
+            }
+          },
+          {
+            label: "3. Mergi cu Bebe să-l vezi pe tipul de la parter înainte să decizi.",
+            onSelect: (s) => {
+              s.flags.lACunoscutPeCelDeLaParter = true;
+              s.lastEffectText = "Ai coborât să-l cunoști pe omul de la parter. Ai văzut o față pe care n-o vei uita ușor.";
+              return "parterul_caminului";
+            }
+          }
+        ]
+      },
+
+      dimineata_cu_marfa: {
+        meta: "Actul I • A doua zi dimineață",
+        title: "100 de lei și o privire pe furiș",
+        story: [
+          "Peste noapte nu bate nimeni la ușă. Dimineața, Bebe vine să ia casetofonul și țigările, îți întinde bancnotele și fuge spre cursuri.",
+          "Tuan numără banii încet, zâmbind: «Vezi? Lumea se mișcă repede dacă nu stai cu mâinile în sân.»",
+          "Pe hol, când ieși spre cantină, un tip mai înalt, cu cămașă descheiată la gât și un ceas metalic greu, te măsoară din cap până-n picioare fără să spună un cuvânt."
+        ],
+        choices: [
+          {
+            label: "Continuă spre toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
+          }
+        ]
+      },
+
+      dimineata_linistita: {
+        meta: "Actul I • A doua zi dimineață",
+        title: "Caiete, cursuri și o seară liniștită",
+        story: [
+          "Bebe pleacă ușor dezamăgit, iar Tuan mormăie ceva despre «prudență de bibliotecă». Noaptea trece fără incidente.",
+          "A doua zi, la cantină, afli de la alți studenți că tipul de la parter a dispărut în grabă după ce a lăsat marfa la altcineva de pe alt palier."
+        ],
+        choices: [
+          {
+            label: "Continuă spre toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
+          }
+        ]
+      },
+
+      parterul_caminului: {
+        meta: "Actul I • Subsolul și parterul",
+        title: "Omul cu ochelari și o datorie veche",
+        story: [
+          "La parter, într-o cameră cu ferestre spre curtea din spate, îl găsești pe Viorel — un tânăr transpirat, cu o valiză veche lângă ușă și o cicatrice mică deasupra sprâncenei.",
+          "Îți spune pe șoptite că a luat țigările și casetofonul de la un «băiat» de pe lângă gară, dar n-a mai avut cu ce să plătească diferența.",
+          "Când urci înapoi, știi deja cine e Viorel — și ce fel de oameni se învârt în jurul lui."
+        ],
+        choices: [
+          {
+            label: "Continuă spre toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
+          }
+        ]
+      },
+
+      toamna_89: {
+        meta: "Actul I • Toamna lui 1989",
+        title: "Zvonuri pe coridoare",
+        story: [
+          "În octombrie, aerul din Timișoara e mai rece, iar discuțiile din cămin nu mai sunt doar despre note și burse. Se vorbește pe șoptite despre ce se întâmplă în alte țări și despre cât de greu se mai găsesc multe lucruri.",
+          "Tuan a început deja să adune mărunțișuri: brichete, baterii, piese de radio, mici schimburi cu oameni din oraș."
+        ],
+        getDynamicParagraphs: (s) => {
+          const lines = [];
+          if (s.flags.aTinutMarfa) {
+            lines.push("Într-o zi, la un magazin de piese din oraș, omul cu ceas metalic greu de pe holul căminului îți amintește sec: «Țin minte că ai ajutat pe cineva în vară. Să nu uiți că favorurile au dobândă.»");
+          }
+          if (s.flags.lACunoscutPeCelDeLaParter) {
+            lines.push("Îl zărești pe Viorel în piață, încercând să vândă un ceas rusesc. Când te vede, își pleacă privirea — dar știe că ai văzut prea multe în vara lui '89.");
+          }
+          if (s.flags.aRefuzatMarfa) {
+            lines.push("Tuan pare mai distant când vorbește despre «combinațiile» lui, dar când are nevoie de cineva să-i calculeze o piesă sau să-i țină socoteala, tot la tine vine.");
+          }
+          return lines;
+        },
+        choices: [
+          {
+            label: "Începe din nou și testează o altă alegere",
+            onSelect: () => "camin_iulie_89"
+          }
+        ]
+      }
+    };
+
+    function render() {
+      const scene = scenes[state.currentScene];
+      document.getElementById("hud-time").textContent = state.time;
+      document.getElementById("hud-money").textContent = state.money + " lei";
+      document.getElementById("hud-rep").textContent = state.rep;
+
+      document.getElementById("scene-meta").textContent = scene.meta;
+      document.getElementById("scene-title").textContent = scene.title;
+
+      const storyEl = document.getElementById("scene-story");
+      storyEl.innerHTML = "";
+      scene.story.forEach((p) => {
+        const el = document.createElement("p");
+        el.textContent = p;
+        storyEl.appendChild(el);
+      });
+
+      if (typeof scene.getDynamicParagraphs === "function") {
+        scene.getDynamicParagraphs(state).forEach((p) => {
+          const el = document.createElement("p");
+          el.textContent = p;
+          storyEl.appendChild(el);
+        });
+      }
+
+      document.getElementById("butterfly-log").textContent = "Efect / Urmă: " + state.lastEffectText;
+
+      const choicesEl = document.getElementById("choices");
+      choicesEl.innerHTML = "";
+      scene.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = choice.label;
+        btn.onclick = () => {
+          const nextId = choice.onSelect(state);
+          if (nextId === "camin_iulie_89") {
+            startGame();
+            return;
+          }
+          state.currentScene = nextId;
+          render();
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function startGame() {
+      state = createInitialState();
+      state.currentScene = "camin_iulie_89";
+      render();
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
