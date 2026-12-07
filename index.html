@@ -410,6 +410,13 @@
       s.lastPulse = note;
     }
 
+    function resolveEndingKey(s) {
+      const { discretion, risk, loyalty } = s.traits;
+      if (risk >= discretion && risk >= loyalty) return "final_risc";
+      if (discretion >= risk && discretion >= loyalty) return "final_discret";
+      return "final_loialitate";
+    }
+
     const storyNodes = {
       sosire_vietnam: {
         meta: "Prolog • Din Vietnam",
@@ -590,6 +597,117 @@
           }
           if (s.flags.iesitDec) out.push("Numele tău din decembrie deschide uși dure și atrage rivali.");
           if (s.flags.ajutatDec) out.push("Cel salvat în decembrie știe tot ce se mișcă prin oraș.");
+          return out;
+        },
+        choices: [
+          {
+            primary: true,
+            label: "Mergi spre răscrucea de la graniță",
+            onSelect: (s) => {
+              applyTraitShift(s, 0, 0, 0, "Ultima decizie a anilor '90 te așteaptă la markerul de pe bulevard.");
+              return "raskruce_90";
+            }
+          }
+        ]
+      },
+
+      raskruce_90: {
+        meta: "Anii '90 • Ultima trecere",
+        title: "Răscrucea de la graniță",
+        time: "Începutul anilor '90",
+        marker: { x: 1580, y: 920, label: "Răscruce '90" },
+        story: [
+          "Un transport întârziat și doi oameni care așteaptă răspuns: unul vrea marfa treacă indiferent de preț, altul cere să nu-ți lași omul la greu."
+        ],
+        getDynamicParagraphs: (s) => {
+          const out = [];
+          if (s.flags.marfa) out.push("Pachetul din cămin a fost doar începutul — acum miza e mult mai mare.");
+          if (s.flags.faraMarfa) out.push("Faptul că ai refuzat din start te ajută să păstrezi distanța față de graba oarbă.");
+          if (s.flags.ajutatDec) out.push("Omul scos din necaz în decembrie îți întinde o mână exact când aerul devine greu.");
+          return out;
+        },
+        choices: [
+          {
+            primary: true,
+            label: "Închide drumul curat și ferit (+2 Discreție, -1 Risc).",
+            onSelect: (s) => {
+              applyTraitShift(s, 2, -1, 0, "Ai ales calea ferită la răscruce.");
+              return resolveEndingKey(s);
+            }
+          },
+          {
+            label: "Bagă până la capăt în transport (+2 Risc, -1 Discreție).",
+            onSelect: (s) => {
+              s.money += 150;
+              applyTraitShift(s, -1, 2, 0, "Ai forțat transportul până la capăt (+150 lei).");
+              return resolveEndingKey(s);
+            }
+          },
+          {
+            label: "Ține partea omului tău (+2 Loialitate, +1 Risc).",
+            onSelect: (s) => {
+              applyTraitShift(s, 0, 1, 2, "Ai ținut partea cercului tău la răscruce.");
+              return resolveEndingKey(s);
+            }
+          }
+        ]
+      },
+
+      final_discret: {
+        meta: "Final • Din umbră, pe picioarele tale",
+        title: "Sub radarul orașului",
+        time: "Anii '90 — Deznodământ",
+        marker: { x: 1580, y: 920, label: "Final" },
+        story: [
+          "Ai trecut prin schimbările anilor fără să devii ținta tuturor. Nu ai făcut zgomot inutil, iar ușa de rezervă a rămas mereu deschisă."
+        ],
+        getDynamicParagraphs: (s) => {
+          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
+          if (s.flags.rezerveDec) out.push("Rezervele păstrate din decembrie ți-au dat liniște când alții s-au expus.");
+          return out;
+        },
+        choices: [
+          {
+            primary: true,
+            label: "Reîncepe povestea",
+            onSelect: () => "restart"
+          }
+        ]
+      },
+
+      final_risc: {
+        meta: "Final • Pe muchie de cuțit",
+        title: "Prețul vitezei",
+        time: "Anii '90 — Deznodământ",
+        marker: { x: 1580, y: 920, label: "Final" },
+        story: [
+          "Ai jucat tare și repede. Numele tău se știe prin oraș, câștigurile au venit din mers, dar fiecare pas grăbit lasă urme pe care nu le mai poți șterge ușor."
+        ],
+        getDynamicParagraphs: (s) => {
+          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
+          if (s.flags.iesitDec) out.push("Strada din Decembrie ’89 ți-a dat un loc în față, dar și priviri care nu uită.");
+          return out;
+        },
+        choices: [
+          {
+            primary: true,
+            label: "Reîncepe povestea",
+            onSelect: () => "restart"
+          }
+        ]
+      },
+
+      final_loialitate: {
+        meta: "Final • Cerc închis",
+        title: "Cuvântul ținut",
+        time: "Anii '90 — Deznodământ",
+        marker: { x: 1580, y: 920, label: "Final" },
+        story: [
+          "Nu ai lăsat oamenii tăi de izbeliște când vremurile s-au frânt. Ai plătit uneori mai mult decât era comod, dar când se strânge lațul știi cine stă lângă tine."
+        ],
+        getDynamicParagraphs: (s) => {
+          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
+          if (s.flags.ajutatDec) out.push("Omul salvat în decembrie rămâne una dintre cele mai sigure legături ale tale.");
           return out;
         },
         choices: [
@@ -906,13 +1024,11 @@
       ctx.translate(-cam.x, -cam.y);
       ctx.scale(1, TILT_Y);
 
-      // Trotoare cu bordură și carouri discrete
       ctx.fillStyle = isDec ? "#262026" : "#222936";
       ctx.fillRect(110, 80, 980, 660);
       ctx.fillRect(1260, 80, 990, 540);
       ctx.fillRect(610, 900, 1220, 410);
 
-      // Piața cu pavaj cald, copertine vărgate și lăzi cu marfă
       ctx.fillStyle = "#2b251c";
       ctx.fillRect(1310, 140, 440, 275);
       ctx.strokeStyle = "rgba(245, 185, 66, 0.25)";
@@ -928,7 +1044,6 @@
       for (let i = 0; i < 4; i++) {
         const sx = 1340 + i * 100;
         const sy = 315;
-        // Marfă / lăzi pe tarabă
         ctx.fillStyle = "#594128";
         ctx.fillRect(sx + 6, sy + 16, 68, 22);
         ctx.fillStyle = i % 2 === 0 ? "#d97724" : "#c94a38";
@@ -938,7 +1053,6 @@
         ctx.fillStyle = "#4f9d69";
         ctx.fillRect(sx + 54, sy + 20, 14, 12);
 
-        // Copertină vărgată
         const [c1, c2] = canopies[i];
         for (let s = 0; s < 5; s++) {
           ctx.fillStyle = s % 2 === 0 ? c1 : c2;
@@ -946,25 +1060,21 @@
         }
       }
 
-      // Drumuri
       ctx.fillStyle = isDec ? "#141014" : "#11141c";
       ctx.fillRect(0, 660, WORLD_W, 150);
       ctx.fillRect(1120, 0, 140, WORLD_H);
 
-      // Borduri drum
       ctx.fillStyle = "#3a4152";
       ctx.fillRect(0, 656, 1120, 4);
       ctx.fillRect(1260, 656, WORLD_W - 1260, 4);
       ctx.fillRect(0, 810, WORLD_W, 4);
 
-      // Treceri de pietoni
       ctx.fillStyle = "rgba(235, 232, 220, 0.24)";
       for (let k = 0; k < 6; k++) {
         ctx.fillRect(1082, 672 + k * 22, 34, 11);
         ctx.fillRect(1264, 672 + k * 22, 34, 11);
       }
 
-      // Axe rutiere întrerupte
       ctx.strokeStyle = isDec ? "rgba(255, 115, 80, 0.52)" : "rgba(245, 185, 66, 0.55)";
       ctx.lineWidth = 3;
       ctx.setLineDash([22, 18]);
@@ -976,7 +1086,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Copaci cu coroană și umbră
       for (const tr of trees) {
         ctx.fillStyle = "rgba(0,0,0,0.38)";
         ctx.beginPath();
@@ -994,17 +1103,14 @@
         ctx.fill();
       }
 
-      // Clădiri detaliate cu ferestre luminate și acoperiș conturat
       for (const b of buildings) {
         const wh = b.wallH || 24;
         ctx.fillStyle = "rgba(0,0,0,0.52)";
         ctx.fillRect(b.x + 9, b.y + wh + 9, b.w, b.h);
 
-        // Fațadă frontală
         ctx.fillStyle = b.wallCol;
         ctx.fillRect(b.x, b.y + b.h - wh, b.w, wh);
 
-        // Acoperiș + margine interioară
         ctx.fillStyle = b.roofCol;
         ctx.fillRect(b.x, b.y, b.w, b.h - wh);
 
@@ -1012,7 +1118,6 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
 
-        // Rând de ferestre pe acoperiș / fațadă superioară
         const cols = Math.floor((b.w - 60) / 48);
         const startX = b.x + (b.w - cols * 48) / 2 + 12;
         const winY = b.y + 24;
@@ -1025,14 +1130,12 @@
           ctx.strokeRect(startX + c * 48, winY, 22, 14);
         }
 
-        // Plăcuță denumire
         ctx.fillStyle = "#f4f1ea";
         ctx.font = "700 13px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(b.label, b.x + b.w / 2, b.y + (b.h - wh) / 2 + 18);
       }
 
-      // Lămpi stradale
       for (const lp of streetLamps) {
         const glow = ctx.createRadialGradient(lp.x, lp.y, 2, lp.x, lp.y, 44);
         glow.addColorStop(0, "rgba(255, 224, 140, 0.25)");
@@ -1048,7 +1151,6 @@
         ctx.fill();
       }
 
-      // Intrarea în Piață
       ctx.strokeStyle = "#72efdd";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -1061,7 +1163,6 @@
 
       player.onRoad = isPointOnRoad(player.x, player.y);
 
-      // Mașini detaliate care opresc când ești pe șosea în fața lor
       for (const car of cars) {
         car.stopped = shouldCarStopForPlayer(car);
         const distToPlayer = Math.hypot(car.x - player.x, car.y - player.y);
@@ -1097,13 +1198,11 @@
           ctx.restore();
         }
 
-        // Umbră mașină
         ctx.fillStyle = "rgba(0,0,0,0.52)";
         ctx.beginPath();
         ctx.roundRect(car.x - car.w / 2 + 4, car.y - car.h / 2 + 6, car.w, car.h, 7);
         ctx.fill();
 
-        // Caroserie + plafon + geamuri
         ctx.fillStyle = car.color;
         ctx.beginPath();
         ctx.roundRect(car.x - car.w / 2, car.y - car.h / 2 - 3, car.w, car.h, 7);
@@ -1114,7 +1213,6 @@
         ctx.roundRect(car.x - car.w * 0.24, car.y - car.h * 0.34 - 3, car.w * 0.48, car.h * 0.68, 4);
         ctx.fill();
 
-        // Faruri și stopuri
         if (car.horiz) {
           const frontRight = car.vx >= 0;
           const fx = frontRight ? car.x + car.w / 2 - 3 : car.x - car.w / 2 + 1;
@@ -1129,7 +1227,6 @@
         }
       }
 
-      // NPC-uri anonime
       for (const npc of streetNpcs) {
         if (npc.shoutTimer > 0) {
           npc.shoutTimer -= dt;
@@ -1169,7 +1266,6 @@
         drawPerson(npc.x, npc.y, npc.color, "", angle, swing, npc.shout);
       }
 
-      // Marker activ
       const node = storyNodes[state.currentNode];
       if (node && node.marker) {
         const pulse = 18 + Math.sin(performance.now() * 0.006) * 5;
@@ -1190,7 +1286,6 @@
         ctx.fillText("★ " + node.marker.label, node.marker.x, node.marker.y - 26);
       }
 
-      // Tuan
       const riskBoost = 0.85 + state.traits.risk * 0.035;
       const dxT = player.x - 42 - tuanFollower.x;
       const dyT = player.y + 24 - tuanFollower.y;
@@ -1213,7 +1308,6 @@
         ""
       );
 
-      // Minh
       const moveX = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
       const moveY = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
       const hasInput = !dialogOpen && (moveX !== 0 || moveY !== 0);
@@ -1280,7 +1374,6 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Umbră
       ctx.fillStyle = "rgba(0,0,0,0.48)";
       ctx.beginPath();
       ctx.arc(2, 6, 15, 0, Math.PI * 2);
@@ -1290,7 +1383,6 @@
       ctx.translate(0, -4);
       ctx.rotate(angle);
 
-      // Jachetă / trunchi cu contur
       ctx.fillStyle = shirtColor;
       ctx.strokeStyle = "rgba(0,0,0,0.55)";
       ctx.lineWidth = 1.6;
@@ -1299,7 +1391,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Brațe în mișcare
       ctx.fillStyle = shirtColor;
       ctx.beginPath();
       ctx.arc(3, -13 + stepSwing * 0.65, 4.5, 0, Math.PI * 2);
@@ -1307,14 +1398,12 @@
       ctx.fill();
       ctx.stroke();
 
-      // Cap
       ctx.fillStyle = "#e8b48c";
       ctx.beginPath();
       ctx.arc(0, 0, 8.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Păr închis
       ctx.fillStyle = "#14151c";
       ctx.beginPath();
       ctx.arc(-2, 0, 8.5, Math.PI * 0.55, Math.PI * 1.45);
