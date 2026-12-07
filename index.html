@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Timișoara '89</title>
+  <title>Timișoara '89 — Capitolul 1</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -220,8 +220,8 @@
     }
     .dialog-card {
       width: 100%;
-      max-width: 600px;
-      max-height: 84vh;
+      max-width: 630px;
+      max-height: 86vh;
       overflow-y: auto;
       background: #141721;
       border: 1px solid #30364a;
@@ -238,21 +238,34 @@
       margin-bottom: 4px;
     }
     .dialog-card h2 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: 20px;
       line-height: 1.22;
     }
     .dialog-story p {
       margin: 0 0 9px;
-      line-height: 1.52;
+      line-height: 1.54;
       color: #e7e4dc;
       font-size: 14.5px;
+    }
+    .dialog-story p.line-speaker {
+      color: #f6efe0;
+      padding-left: 8px;
+      border-left: 2px solid rgba(245, 185, 66, 0.45);
+    }
+    .dialog-choices-title {
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a6a3b8;
+      font-weight: 700;
     }
     .dialog-choices {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 14px;
     }
     .dialog-choice {
       text-align: left;
@@ -300,14 +313,14 @@
 
   <div class="top-hud">
     <div class="hud-pill">
-      <span>Perioadă: <strong id="hud-time"></strong></span>
+      <span>Etapă: <strong id="hud-time"></strong></span>
       <span>Bani: <strong id="hud-money"></strong></span>
       <span class="trait-disc">Discreție: <strong id="hud-disc"></strong></span>
       <span class="trait-risk">Risc: <strong id="hud-risk"></strong></span>
       <span class="trait-loyal">Loialitate: <strong id="hud-loyal"></strong></span>
     </div>
     <div class="hud-actions">
-      <button class="hud-btn" id="open-current-btn">Situația</button>
+      <button class="hud-btn" id="open-current-btn">Povestea</button>
       <button class="hud-btn" id="open-market-btn">Piață [F]</button>
       <button class="hud-btn" id="restart-btn">Reset</button>
     </div>
@@ -316,8 +329,8 @@
   <button class="interact-prompt" id="interact-prompt" style="display:none;"></button>
 
   <div class="bottom-bar">
-    <div id="pulse-log">Mișcă-te prin oraș sau apasă pe markerul galben.</div>
-    <div class="controls-hint">WASD / Săgeți • Shift = Fugi • E = Situație • F = Piață</div>
+    <div id="pulse-log">Mișcă-te spre markerul galben sau apasă Povestea.</div>
+    <div class="controls-hint">WASD / Săgeți • Shift = Fugi • E = Poveste • F = Piață</div>
   </div>
 
   <div class="touch-controls">
@@ -343,6 +356,7 @@
       <div class="dialog-meta" id="dialog-meta"></div>
       <h2 id="dialog-title"></h2>
       <div class="dialog-story" id="dialog-story"></div>
+      <div class="dialog-choices-title" id="dialog-choices-title">Decizia ta</div>
       <div class="dialog-choices" id="dialog-choices"></div>
       <button class="close-dialog-btn" id="close-dialog-btn" style="display:none;">Închide</button>
     </div>
@@ -359,11 +373,11 @@
     const buildings = [
       { x: 180, y: 150, w: 420, h: 240, wallH: 26, label: "CĂMIN POLITEHNICA", wallCol: "#2b2320", roofCol: "#473933", trimCol: "#66534a", litWindows: [1, 4, 7] },
       { x: 180, y: 470, w: 260, h: 190, wallH: 22, label: "PARTER / CANTINĂ", wallCol: "#262220", roofCol: "#3d3734", trimCol: "#59504b", litWindows: [0, 3] },
-      { x: 690, y: 170, w: 330, h: 210, wallH: 24, label: "FACULTATE", wallCol: "#1f2733", roofCol: "#334054", trimCol: "#4d5e78", litWindows: [2, 5] },
+      { x: 690, y: 170, w: 330, h: 210, wallH: 24, label: "ȘCOALĂ / FACULTATE", wallCol: "#1f2733", roofCol: "#334054", trimCol: "#4d5e78", litWindows: [2, 5] },
       { x: 1320, y: 150, w: 420, h: 240, wallH: 20, label: "PIAȚA TIMIȘOARA", wallCol: "#2e281d", roofCol: "#4a402e", trimCol: "#706044", litWindows: [1, 3, 6], isMarket: true },
       { x: 1830, y: 160, w: 360, h: 250, wallH: 26, label: "GARĂ", wallCol: "#1d2730", roofCol: "#2f404f", trimCol: "#486075", litWindows: [0, 2, 4, 6] },
-      { x: 1320, y: 980, w: 440, h: 260, wallH: 26, label: "BULEVARD", wallCol: "#22202c", roofCol: "#363347", trimCol: "#514c69", litWindows: [1, 5, 8] },
-      { x: 680, y: 980, w: 460, h: 240, wallH: 24, label: "CENTRU", wallCol: "#2b2022", roofCol: "#453336", trimCol: "#63494e", litWindows: [0, 3, 6] }
+      { x: 1320, y: 980, w: 440, h: 260, wallH: 26, label: "BULEVARD / SPRE BUCUREȘTI", wallCol: "#22202c", roofCol: "#363347", trimCol: "#514c69", litWindows: [1, 5, 8] },
+      { x: 680, y: 980, w: 460, h: 240, wallH: 24, label: "CENTRU '89", wallCol: "#2b2022", roofCol: "#453336", trimCol: "#63494e", litWindows: [0, 3, 6] }
     ];
 
     const trees = [
@@ -410,310 +424,201 @@
       s.lastPulse = note;
     }
 
-    function resolveEndingKey(s) {
-      const { discretion, risk, loyalty } = s.traits;
-      if (risk >= discretion && risk >= loyalty) return "final_risc";
-      if (discretion >= risk && discretion >= loyalty) return "final_discret";
-      return "final_loialitate";
-    }
-
+    // Capitolul 1 complet: Sosirea în Timișoara -> Fata & Bubu -> Școală -> Revoluția din '89 (Bubu rănit, nu moare) -> Libertate sălbatică & afaceri ilegale -> Poliția vă caută & plecarea spre București.
     const storyNodes = {
-      sosire_vietnam: {
-        meta: "Prolog • Din Vietnam",
-        title: "Pe peronul din Timișoara",
-        time: "Drumul din Vietnam",
-        marker: { x: 1960, y: 465, label: "Gară" },
+      cap1_sosire_gasca: {
+        meta: "Capitolul 1 • Pasul 1 din 5",
+        title: "Sosirea în Timișoara și noua gașcă",
+        time: "Cap. 1 — Sosire",
+        marker: { x: 1960, y: 465, label: "Gară / Sosire" },
         story: [
-          "Trenul se oprește cu scârțâit. Din Vietnam până aici au trecut zile grele și bagaje cusute la margini.",
-          "Tuan se uită spre ieșire: «Am venit până aici. Nu stăm să privim de pe margine.»"
+          "Voi doi — tu (Minh) și Tuan — coborâți în Timișoara cu bagajele la voi, străini într-un oraș care pare liniștit doar la prima vedere.",
+          "Curând dați peste o fată cu privirea ageră, care cunoaște mersul lumii fără să se lase dusă de nas, și peste Bubu, un băiat local descurcăreț care știe toate colțurile cartierului.",
+          { speaker: "Tuan", text: "Am ajuns. Aici nu stăm la cutie — hai să vedem cine ține ritmul." },
+          { speaker: "Bubu", text: "Voi sunteți băieții noi? Urmați-mă, vă arăt eu ce se mișcă prin oraș." },
+          { speaker: "Fata", text: "Vedeți doar cu cine vă prindeți la vorbă. Nu toți au mâinile curate." }
         ],
         choices: [
           {
             primary: true,
-            label: "Întâi actele și căminul. Fără grabă (+2 Discreție, -1 Risc).",
+            label: "Ții distanța și asculți întâi (+2 Discreție, -1 Risc).",
             onSelect: (s) => {
-              s.time = "Iulie 1989";
-              applyTraitShift(s, 2, -1, 0, "Ai ales prudența la sosire (+2 Discreție, -1 Risc).");
-              return "camin_marfa";
+              s.time = "Cap. 1 — Școală";
+              applyTraitShift(s, 2, -1, 0, "Ai ales prudența când ați cunoscut gașca.");
+              return "cap1_scoala";
             }
           },
           {
-            label: "Ne descurcăm din mers, dar cu cap (+2 Risc, +1 Loialitate, -1 Discreție).",
+            label: "Intri direct în vorbă și arăți că nu te temi (+2 Risc, +1 Loialitate, -1 Discreție).",
             onSelect: (s) => {
               s.rep += 1;
-              s.time = "Iulie 1989";
-              applyTraitShift(s, -1, 2, 1, "Ai ținut pasul cu Tuan (+2 Risc, +1 Loialitate, -1 Discreție).");
-              return "camin_marfa";
+              s.time = "Cap. 1 — Școală";
+              applyTraitShift(s, -1, 2, 1, "Ai intrat tare din prima zi alături de Tuan.");
+              return "cap1_scoala";
+            }
+          },
+          {
+            label: "Te apropii de Bubu și de fată pe terenul lor (+1 Discreție, +2 Loialitate).",
+            onSelect: (s) => {
+              s.time = "Cap. 1 — Școală";
+              applyTraitShift(s, 1, 0, 2, "Ai legat o apropiere strânsă cu Bubu și fata.");
+              return "cap1_scoala";
             }
           }
         ]
       },
 
-      camin_marfa: {
-        meta: "Iulie 1989 • Cămin",
-        title: "Pachetul de 100 de lei",
-        time: "Iulie 1989",
-        marker: { x: 390, y: 430, label: "Cămin" },
+      cap1_scoala: {
+        meta: "Capitolul 1 • Pasul 2 din 5",
+        title: "Zilele de școală și primele încurcături",
+        time: "Cap. 1 — Școală",
+        marker: { x: 855, y: 405, label: "Școală" },
         story: [
-          "Un pachet cu casetofon și țigări străine: 100 de lei până mâine, dar tipul de la parter are datorii vechi.",
-          "Tuan întinde mâna: «Sunt bani gheață.»"
+          "Mergeți la școală. Între ore, pauze pe holuri și drumuri de întoarcere se leagă glumele, dar și primele încurcături: mici schimburi pe ascuns, o vorbă scăpată unde nu trebuie și o tensiune tot mai grea în aer.",
+          { speaker: "Bubu", text: "După ore am o mică înțelegere. Nimic mare, dar iese ceva în buzunar dacă mișcăm repede." },
+          { speaker: "Fata", text: "Ai grijă, Bubu. Azi pare mărunt, mâine se aprinde totul." },
+          { speaker: "Tuan", text: "Hai să vedem ce iese. Ne băgăm." }
         ],
         choices: [
           {
             primary: true,
-            label: "Ia pachetul (+100 lei) și ascunde-l (+2 Risc, -2 Discreție, +1 Loialitate).",
+            label: "Rezolvă încurcătura pe tăcute, fără martori (+2 Discreție, -1 Risc).",
+            onSelect: (s) => {
+              s.money += 50;
+              s.time = "Cap. 1 — Revoluția '89";
+              applyTraitShift(s, 2, -1, 0, "Ai scos treaba la capăt fără să atragi atenția la școală.");
+              return "cap1_revolutia_89";
+            }
+          },
+          {
+            label: "Forțezi schimbul pentru câștig mai bun (+2 Risc, -1 Discreție).",
             onSelect: (s) => {
               s.money += 100;
-              s.rep += 1;
-              s.flags.marfa = true;
-              s.time = "Octombrie 1989";
-              applyTraitShift(s, -2, 2, 1, "Ai ținut marfa (+100 lei) — te-ai făcut vizibil în cartier.");
-              return "oras_octombrie";
+              s.flags.schimbDur = true;
+              s.time = "Cap. 1 — Revoluția '89";
+              applyTraitShift(s, -1, 2, 0, "Ai scos bani mai mulți din încurcătura de la școală (+100 lei).");
+              return "cap1_revolutia_89";
             }
           },
           {
-            label: "Refuză curat (+2 Discreție, -1 Risc, -1 Loialitate față de Tuan).",
+            label: "Îl acoperi pe Bubu când treaba se încurcă (+2 Loialitate, +1 Risc).",
             onSelect: (s) => {
-              s.flags.faraMarfa = true;
-              s.time = "Octombrie 1989";
-              applyTraitShift(s, 2, -1, -1, "Ai refuzat pachetul — mai multă Discreție, dar Tuan a strâmbat din nas.");
-              return "oras_octombrie";
-            }
-          },
-          {
-            label: "Vezi cine e la parter (+1 Discreție, +1 Risc, +1 Loialitate).",
-            onSelect: (s) => {
-              s.flags.vazutParter = true;
-              s.time = "Octombrie 1989";
-              applyTraitShift(s, 1, 1, 1, "Ai coborât la parter și ai văzut pe cineva cu datorii vechi.");
-              return "oras_octombrie";
+              s.flags.acoperitBubu = true;
+              s.time = "Cap. 1 — Revoluția '89";
+              applyTraitShift(s, 0, 1, 2, "Ai sărit să-l acoperi pe Bubu la școală.");
+              return "cap1_revolutia_89";
             }
           }
         ]
       },
 
-      oras_octombrie: {
-        meta: "Octombrie 1989 • Timișoara",
-        title: "Străzile se încing",
-        time: "Octombrie 1989",
-        marker: { x: 1490, y: 475, label: "Piață / Octombrie" },
-        story: [
-          "Se vorbește mai încet în oraș. Tuan adună mărunțișuri de schimb."
-        ],
-        getDynamicParagraphs: (s) => {
-          const out = [];
-          if (s.traits.risk >= s.traits.discretion) {
-            out.push("Riscul te împinge înainte — Tuan forțează schimburi mai tari, iar ochii din jur te țin minte.");
-          } else {
-            out.push("Discreția te ține sub radar — intri și ieși fără să atragi priviri inutile.");
-          }
-          if (s.flags.marfa) out.push("Tipul cu ceas greu din vară îți amintește că favorurile au dobândă.");
-          if (s.flags.vazutParter) out.push("Cel de la parter evită privirile prin piață.");
-          return out;
-        },
-        choices: [
-          {
-            primary: true,
-            label: "Spre Decembrie 1989",
-            onSelect: (s) => {
-              s.time = "Decembrie 1989";
-              applyTraitShift(s, 0, 1, 0, "Intră Decembrie '89 — tensiunea crește pe străzi.");
-              return "decembrie_89";
-            }
-          }
-        ]
-      },
-
-      decembrie_89: {
-        meta: "Decembrie 1989 • Timișoara",
-        title: "Când se rup străzile",
-        time: "Decembrie 1989",
+      cap1_revolutia_89: {
+        meta: "Capitolul 1 • Pasul 3 din 5",
+        title: "Revoluția din '89 — Bubu este rănit",
+        time: "Cap. 1 — Revoluția '89",
         marker: { x: 920, y: 920, label: "Centru '89" },
         story: [
-          "Bulevardele fierb. Regulile vechi cad într-o clipă."
+          "Izbucnește Revoluția din '89. Străzile se umplu de strigăte, haos și mișcare, iar nimic din ce era ieri nu mai seamănă cu ce se întâmplă acum.",
+          "În mijlocul vâltorii de pe stradă, Bubu este rănit. Cade lovit, dar nu moare — rămâne în viață, tras la adăpost, cu durere și cu semne care îi marchează clipa.",
+          { speaker: "Fata", text: "Bubu! Nu muri, auzi?! Ține-te de mine!" },
+          { speaker: "Tuan", text: "Trage-l de aici, nu sta în bătaia focului! Trăiește, dar e rău lovit!" },
+          { speaker: "Bubu", text: "Sunt... bine... nu vă opriți din cauza mea..." }
         ],
-        getDynamicParagraphs: (s) => {
-          const out = [];
-          if (s.traits.loyalty >= 5) {
-            out.push("Loialitatea te leagă strâns de ce ai promis — dar și de cei care cer sprijin.");
-          } else {
-            out.push("Loialitatea e pe muchie — fiecare alege să-și apere propria piele.");
-          }
-          if (s.flags.marfa) out.push("Cei din vară știu că ai trecut prin mâinile lor.");
-          return out;
-        },
         choices: [
           {
             primary: true,
-            label: "Ieși în stradă (+2 Risc, +2 Loialitate, -2 Discreție).",
+            label: "Scoți pe Bubu la adăpost și stai lângă el (+2 Loialitate, -1 Discreție).",
             onSelect: (s) => {
-              s.rep += 2;
-              s.flags.iesitDec = true;
-              s.time = "Începutul anilor '90";
-              applyTraitShift(s, -2, 2, 2, "Ai ieșit în stradă în Decembrie '89 — vizibilitate maximă și legături grele.");
-              return "zorii_90";
+              s.flags.salvatBubu = true;
+              s.time = "Cap. 1 — Afaceri ilegale";
+              applyTraitShift(s, -1, 0, 2, "Bubu a supraviețuit rănii și l-ai ținut aproape.");
+              return "cap1_afaceri_ilegale";
             }
           },
           {
-            label: "Păstrezi rezervele (+120 lei, +2 Discreție, -1 Loialitate).",
+            label: "Îl pui la adăpost rapid și îți ții capul limpede (+2 Discreție, +1 Risc).",
             onSelect: (s) => {
-              s.money += 120;
-              s.flags.rezerveDec = true;
-              s.time = "Începutul anilor '90";
-              applyTraitShift(s, 2, -1, -1, "Ai protejat rezervele (+120 lei) — Discreție mare, dar Tuan vrea mai mult.");
-              return "zorii_90";
+              s.flags.salvatBubu = true;
+              s.time = "Cap. 1 — Afaceri ilegale";
+              applyTraitShift(s, 2, 1, 0, "Ai pus pe Bubu la adăpost și ai rămas lucid în haos.");
+              return "cap1_afaceri_ilegale";
             }
           },
           {
-            label: "Scoți din necaz un om urmărit (+1 Risc, +2 Loialitate, -1 Discreție).",
+            label: "Te arunci în mijlocul vâltorii fără ezitare (+2 Risc, -2 Discreție, +1 Loialitate).",
             onSelect: (s) => {
+              s.flags.salvatBubu = true;
               s.rep += 1;
-              s.flags.ajutatDec = true;
-              s.time = "Începutul anilor '90";
-              applyTraitShift(s, -1, 1, 2, "Ai tras pe cineva la liman — datorie de loialitate pentru anii '90.");
-              return "zorii_90";
+              s.time = "Cap. 1 — Afaceri ilegale";
+              applyTraitShift(s, -2, 2, 1, "Ai jucat totul pe o carte în mijlocul Revoluției.");
+              return "cap1_afaceri_ilegale";
             }
           }
         ]
       },
 
-      zorii_90: {
-        meta: "Anii '90 • Noua etapă",
-        title: "Bani rapizi și drumuri grele",
-        time: "Începutul anilor '90",
-        marker: { x: 1520, y: 920, label: "Bulevard '90" },
+      cap1_afaceri_ilegale: {
+        meta: "Capitolul 1 • Pasul 4 din 5",
+        title: "Libertate sălbatică și afaceri ilegale",
+        time: "Cap. 1 — Afaceri ilegale",
+        marker: { x: 1490, y: 475, label: "Piață / Afaceri" },
         story: [
-          "Granițele și piețele se mișcă haotic. Tuan vrea afaceri tari și bani rapizi."
+          "Se lasă o libertate sălbatică. Mulți se gândesc să plece în afara țării, dar tu și celălalt vietnamez (Tuan) vedeți altfel momentul.",
+          "În loc să fugiți peste graniță, decideți să rămâneți și să faceți afaceri ilegale profitând de haosul și goana de moment.",
+          { speaker: "Tuan", text: "Toți vor să iasă din țară acum. Dar uită-te în jur: e libertate sălbatică. Aici se fac banii." },
+          { speaker: "Fata", text: "Bubu își revine încet, dar voi sunteți pe un drum greu. Cu afacerile astea nu treci neobservat la nesfârșit." }
         ],
-        getDynamicParagraphs: (s) => {
-          const out = [];
-          const { discretion, risk, loyalty } = s.traits;
-          if (risk >= discretion && risk >= loyalty) {
-            out.push("Domină RISCUL: Tuan bagă tot mai adânc în marfă și împrumuturi — linia spre necaz e subțire.");
-          } else if (discretion >= risk && discretion >= loyalty) {
-            out.push("Domină DISCREȚIA: lucrezi din umbră și eviți capcanele, dar Tuan simte că pierde viteza.");
-          } else {
-            out.push("Domină LOIALITATEA: cercul tău te ține aproape, dar datoriile de loialitate cer plată.");
-          }
-          if (s.flags.iesitDec) out.push("Numele tău din decembrie deschide uși dure și atrage rivali.");
-          if (s.flags.ajutatDec) out.push("Cel salvat în decembrie știe tot ce se mișcă prin oraș.");
-          return out;
-        },
         choices: [
           {
             primary: true,
-            label: "Mergi spre răscrucea de la graniță",
-            onSelect: (s) => {
-              applyTraitShift(s, 0, 0, 0, "Ultima decizie a anilor '90 te așteaptă la markerul de pe bulevard.");
-              return "raskruce_90";
-            }
-          }
-        ]
-      },
-
-      raskruce_90: {
-        meta: "Anii '90 • Ultima trecere",
-        title: "Răscrucea de la graniță",
-        time: "Începutul anilor '90",
-        marker: { x: 1580, y: 920, label: "Răscruce '90" },
-        story: [
-          "Un transport întârziat și doi oameni care așteaptă răspuns: unul vrea marfa treacă indiferent de preț, altul cere să nu-ți lași omul la greu."
-        ],
-        getDynamicParagraphs: (s) => {
-          const out = [];
-          if (s.flags.marfa) out.push("Pachetul din cămin a fost doar începutul — acum miza e mult mai mare.");
-          if (s.flags.faraMarfa) out.push("Faptul că ai refuzat din start te ajută să păstrezi distanța față de graba oarbă.");
-          if (s.flags.ajutatDec) out.push("Omul scos din necaz în decembrie îți întinde o mână exact când aerul devine greu.");
-          return out;
-        },
-        choices: [
-          {
-            primary: true,
-            label: "Închide drumul curat și ferit (+2 Discreție, -1 Risc).",
-            onSelect: (s) => {
-              applyTraitShift(s, 2, -1, 0, "Ai ales calea ferită la răscruce.");
-              return resolveEndingKey(s);
-            }
-          },
-          {
-            label: "Bagă până la capăt în transport (+2 Risc, -1 Discreție).",
+            label: "Lucrezi din umbră, pe schimburi discrete (+150 lei, +2 Discreție, +1 Risc).",
             onSelect: (s) => {
               s.money += 150;
-              applyTraitShift(s, -1, 2, 0, "Ai forțat transportul până la capăt (+150 lei).");
-              return resolveEndingKey(s);
+              s.flags.afaceriDiscrete = true;
+              s.time = "Cap. 1 — Spre București";
+              applyTraitShift(s, 2, 1, 0, "Ai făcut bani din afaceri ilegale păstrând discreția (+150 lei).");
+              return "cap1_plecare_bucuresti";
             }
           },
           {
-            label: "Ține partea omului tău (+2 Loialitate, +1 Risc).",
+            label: "Intri tare pe marfă și câștig rapid (+250 lei, +2 Risc, -2 Discreție).",
             onSelect: (s) => {
-              applyTraitShift(s, 0, 1, 2, "Ai ținut partea cercului tău la răscruce.");
-              return resolveEndingKey(s);
+              s.money += 250;
+              s.flags.afaceriTari = true;
+              s.time = "Cap. 1 — Spre București";
+              applyTraitShift(s, -2, 2, 0, "Ai tras câștig mare din afaceri ilegale, dar ai atras atenția (+250 lei).");
+              return "cap1_plecare_bucuresti";
+            }
+          },
+          {
+            label: "Împarți câștigul și ții gașca unită (+150 lei, +2 Loialitate, +1 Risc).",
+            onSelect: (s) => {
+              s.money += 150;
+              s.flags.afaceriLoiale = true;
+              s.time = "Cap. 1 — Spre București";
+              applyTraitShift(s, 0, 1, 2, "Ai împărțit din câștig și ai ținut aproape de ai tăi (+150 lei).");
+              return "cap1_plecare_bucuresti";
             }
           }
         ]
       },
 
-      final_discret: {
-        meta: "Final • Din umbră, pe picioarele tale",
-        title: "Sub radarul orașului",
-        time: "Anii '90 — Deznodământ",
-        marker: { x: 1580, y: 920, label: "Final" },
+      cap1_plecare_bucuresti: {
+        meta: "Capitolul 1 • Pasul 5 din 5 (Final Capitolul 1)",
+        title: "Poliția începe să vă caute — spre București",
+        time: "Cap. 1 — Încheiat",
+        marker: { x: 1540, y: 920, label: "Spre București" },
         story: [
-          "Ai trecut prin schimbările anilor fără să devii ținta tuturor. Nu ai făcut zgomot inutil, iar ușa de rezervă a rămas mereu deschisă."
+          "Afacerile ilegale v-au adus bani, dar nu trece mult și poliția începe să vă caute. Numele și mișcările voastre nu mai trec neobservate, iar Timișoara devine prea strâmtă.",
+          "Fără să mai așteptați să fiți prinși aici, tu și Tuan strângeți ce aveți și plecați spre București. Aici se oprește Capitolul 1.",
+          { speaker: "Tuan", text: "Ne caută poliția. Luăm ce avem și plecăm spre București." },
+          { speaker: "Bubu", text: "Țineți-vă bine. Orașul mare e plin de rechini." },
+          { speaker: "Fata", text: "Aici se închide capitolul ăsta. Din București începe altă poveste." }
         ],
-        getDynamicParagraphs: (s) => {
-          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
-          if (s.flags.rezerveDec) out.push("Rezervele păstrate din decembrie ți-au dat liniște când alții s-au expus.");
-          return out;
-        },
         choices: [
           {
             primary: true,
-            label: "Reîncepe povestea",
-            onSelect: () => "restart"
-          }
-        ]
-      },
-
-      final_risc: {
-        meta: "Final • Pe muchie de cuțit",
-        title: "Prețul vitezei",
-        time: "Anii '90 — Deznodământ",
-        marker: { x: 1580, y: 920, label: "Final" },
-        story: [
-          "Ai jucat tare și repede. Numele tău se știe prin oraș, câștigurile au venit din mers, dar fiecare pas grăbit lasă urme pe care nu le mai poți șterge ușor."
-        ],
-        getDynamicParagraphs: (s) => {
-          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
-          if (s.flags.iesitDec) out.push("Strada din Decembrie ’89 ți-a dat un loc în față, dar și priviri care nu uită.");
-          return out;
-        },
-        choices: [
-          {
-            primary: true,
-            label: "Reîncepe povestea",
-            onSelect: () => "restart"
-          }
-        ]
-      },
-
-      final_loialitate: {
-        meta: "Final • Cerc închis",
-        title: "Cuvântul ținut",
-        time: "Anii '90 — Deznodământ",
-        marker: { x: 1580, y: 920, label: "Final" },
-        story: [
-          "Nu ai lăsat oamenii tăi de izbeliște când vremurile s-au frânt. Ai plătit uneori mai mult decât era comod, dar când se strânge lațul știi cine stă lângă tine."
-        ],
-        getDynamicParagraphs: (s) => {
-          const out = [`Bilanț final: ${s.money} lei • Discreție ${s.traits.discretion} • Risc ${s.traits.risk} • Loialitate ${s.traits.loyalty}.`];
-          if (s.flags.ajutatDec) out.push("Omul salvat în decembrie rămâne una dintre cele mai sigure legături ale tale.");
-          return out;
-        },
-        choices: [
-          {
-            primary: true,
-            label: "Reîncepe povestea",
+            label: "Reîncepe Capitolul 1 de la început",
             onSelect: () => "restart"
           }
         ]
@@ -747,7 +652,7 @@
 
     function createInitialState() {
       return {
-        time: "Drumul din Vietnam",
+        time: "Cap. 1 — Sosire",
         money: 150,
         rep: 0,
         traits: {
@@ -757,8 +662,8 @@
         },
         inventory: [],
         flags: {},
-        lastPulse: "Alege cum intri în joc — cele 3 trăsături se bat cap în cap.",
-        currentNode: "sosire_vietnam"
+        lastPulse: "Capitolul 1: Mergi la markerul galben sau apasă Povestea.",
+        currentNode: "cap1_sosire_gasca"
       };
     }
 
@@ -896,24 +801,23 @@
       dialogOpen = true;
       keys.up = keys.down = keys.left = keys.right = false;
       document.getElementById("close-dialog-btn").style.display = "none";
+      document.getElementById("dialog-choices-title").style.display = "block";
 
       document.getElementById("dialog-meta").textContent = node.meta;
       document.getElementById("dialog-title").textContent = node.title;
 
       const storyContainer = document.getElementById("dialog-story");
       storyContainer.innerHTML = "";
-      node.story.forEach((p) => {
+      node.story.forEach((item) => {
         const el = document.createElement("p");
-        el.textContent = p;
+        if (typeof item === "string") {
+          el.textContent = item;
+        } else {
+          el.className = "line-speaker";
+          el.innerHTML = `<strong>${item.speaker}:</strong> „${item.text}”`;
+        }
         storyContainer.appendChild(el);
       });
-      if (typeof node.getDynamicParagraphs === "function") {
-        node.getDynamicParagraphs(state).forEach((p) => {
-          const el = document.createElement("p");
-          el.textContent = p;
-          storyContainer.appendChild(el);
-        });
-      }
 
       const choicesEl = document.getElementById("dialog-choices");
       choicesEl.innerHTML = "";
@@ -941,6 +845,7 @@
       dialogOpen = true;
       keys.up = keys.down = keys.left = keys.right = false;
       document.getElementById("close-dialog-btn").style.display = "inline-block";
+      document.getElementById("dialog-choices-title").style.display = "none";
 
       document.getElementById("dialog-meta").textContent = "Piața Timișoara";
       document.getElementById("dialog-title").textContent = `Tarabe (${state.money} lei)`;
@@ -1015,7 +920,7 @@
     function drawWorld(dt) {
       const viewW = window.innerWidth;
       const viewH = window.innerHeight;
-      const isDec = state.time === "Decembrie 1989";
+      const isDec = state.time.includes("Revoluția") || state.time.includes("Afaceri") || state.time.includes("București");
 
       ctx.fillStyle = isDec ? "#150c10" : "#0e121a";
       ctx.fillRect(0, 0, viewW, viewH);
