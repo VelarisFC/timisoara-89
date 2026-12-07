@@ -28,36 +28,40 @@
     /* HUD sus */
     .top-hud {
       position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       z-index: 10;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
     }
     .hud-pill {
       pointer-events: auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       background: rgba(15, 16, 23, 0.88);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       color: #d6d3cb;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
     .hud-pill strong { color: #f5b942; }
+    .trait-disc strong { color: #72efdd; }
+    .trait-risk strong { color: #ff6b4a; }
+    .trait-loyal strong { color: #c792ea; }
+
     .hud-actions {
       pointer-events: auto;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .hud-btn {
@@ -65,8 +69,8 @@
       color: #f4f2ec;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12.5px;
+      padding: 7px 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -75,40 +79,39 @@
       color: #ffd670;
     }
 
-    /* Banner jos cu obiectiv / urmă butterfly effect */
+    /* Banner jos scurt */
     .bottom-bar {
       position: fixed;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      width: min(800px, calc(100vw - 24px));
+      width: min(820px, calc(100vw - 20px));
       background: rgba(15, 16, 23, 0.9);
-      border: 1px solid rgba(114, 239, 221, 0.28);
-      border-left: 4px solid #72efdd;
+      border: 1px solid rgba(114, 239, 221, 0.25);
+      border-left: 4px solid #f5b942;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: #c8f3ec;
+      padding: 8px 13px;
+      font-size: 12px;
+      color: #dfd9cc;
       pointer-events: none;
       display: flex;
       justify-content: space-between;
       gap: 12px;
     }
     .bottom-bar .controls-hint {
-      color: #a9a7b8;
+      color: #9e9bb0;
       white-space: nowrap;
     }
     @media (max-width: 720px) {
       .bottom-bar .controls-hint { display: none; }
-      .bottom-bar { bottom: 136px; }
+      .bottom-bar { bottom: 132px; }
     }
 
-    /* Buton mare de interacțiune când ești lângă un punct sau intrarea în piață */
+    /* Buton mare de interacțiune */
     .interact-prompt {
       position: fixed;
-      bottom: 62px;
+      bottom: 56px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 12;
@@ -116,22 +119,22 @@
       color: #121216;
       border: none;
       border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 14px;
+      padding: 10px 20px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 28px rgba(245, 185, 66, 0.35);
-      animation: pulseBtn 1.5s ease-in-out infinite;
+      animation: pulseBtn 1.4s ease-in-out infinite;
     }
     @keyframes pulseBtn {
       0%, 100% { transform: translateX(-50%) scale(1); }
       50% { transform: translateX(-50%) scale(1.04); }
     }
     @media (max-width: 720px) {
-      .interact-prompt { bottom: 184px; }
+      .interact-prompt { bottom: 178px; }
     }
 
-    /* Controale tactile pe telefon / tabletă */
+    /* Controale tactile pe telefon */
     .touch-controls {
       display: none;
       position: fixed;
@@ -144,10 +147,10 @@
     }
     .dpad {
       position: fixed;
-      left: 16px;
-      bottom: 16px;
-      width: 114px;
-      height: 114px;
+      left: 14px;
+      bottom: 14px;
+      width: 112px;
+      height: 112px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
@@ -155,7 +158,7 @@
       pointer-events: auto;
     }
     .dpad-btn {
-      background: rgba(20, 21, 30, 0.78);
+      background: rgba(20, 21, 30, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
       color: #f4f2ec;
@@ -172,8 +175,8 @@
     }
     .touch-right-group {
       position: fixed;
-      right: 16px;
-      bottom: 20px;
+      right: 14px;
+      bottom: 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -184,10 +187,9 @@
       color: #121216;
       border: none;
       border-radius: 14px;
-      padding: 13px 18px;
-      font-size: 13.5px;
+      padding: 12px 17px;
+      font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       touch-action: none;
     }
     .touch-sprint-btn {
@@ -195,8 +197,8 @@
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 12.5px;
+      padding: 10px 15px;
+      font-size: 12px;
       font-weight: 700;
       touch-action: none;
     }
@@ -205,34 +207,34 @@
       transform: scale(0.97);
     }
 
-    /* Modal / Panou de decizie narativă sau Piață */
+    /* Dialog compact */
     .dialog-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 25;
-      background: rgba(6, 7, 11, 0.74);
+      background: rgba(6, 7, 11, 0.72);
       backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .dialog-backdrop.open {
       display: flex;
     }
     .dialog-card {
       width: 100%;
-      max-width: 680px;
-      max-height: 86vh;
+      max-width: 600px;
+      max-height: 84vh;
       overflow-y: auto;
       background: #181923;
       border: 1px solid #35364a;
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
     }
     .dialog-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: #e07a5f;
@@ -240,21 +242,21 @@
       margin-bottom: 4px;
     }
     .dialog-card h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      line-height: 1.25;
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.22;
     }
     .dialog-story p {
-      margin: 0 0 11px;
-      line-height: 1.62;
+      margin: 0 0 9px;
+      line-height: 1.52;
       color: #e7e4dc;
-      font-size: 15px;
+      font-size: 14.5px;
     }
     .dialog-choices {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 14px;
     }
     .dialog-choice {
       text-align: left;
@@ -262,9 +264,9 @@
       color: #f4f2ec;
       border: 1px solid #3a3b50;
       border-radius: 9px;
-      padding: 12px 15px;
-      font-size: 14.5px;
-      line-height: 1.4;
+      padding: 11px 14px;
+      font-size: 14px;
+      line-height: 1.35;
       cursor: pointer;
     }
     .dialog-choice:hover:not(:disabled) {
@@ -282,13 +284,13 @@
       font-weight: 700;
     }
     .close-dialog-btn {
-      margin-top: 12px;
+      margin-top: 10px;
       background: transparent;
       color: #b7b3c4;
       border: 1px solid #36374b;
       border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
     .close-dialog-btn:hover {
@@ -304,22 +306,22 @@
     <div class="hud-pill">
       <span>Perioadă: <strong id="hud-time"></strong></span>
       <span>Bani: <strong id="hud-money"></strong></span>
-      <span>Reputație: <strong id="hud-rep"></strong></span>
-      <span>Zonă: <strong id="hud-zone"></strong></span>
-      <span>Rucsac: <strong id="hud-bag"></strong></span>
+      <span class="trait-disc">Discreție: <strong id="hud-disc"></strong></span>
+      <span class="trait-risk">Risc: <strong id="hud-risk"></strong></span>
+      <span class="trait-loyal">Loialitate: <strong id="hud-loyal"></strong></span>
     </div>
     <div class="hud-actions">
-      <button class="hud-btn" id="open-current-btn">Situația curentă</button>
-      <button class="hud-btn" id="open-market-btn">Intră în Piață</button>
-      <button class="hud-btn" id="restart-btn">Reîncepe</button>
+      <button class="hud-btn" id="open-current-btn">Situația</button>
+      <button class="hud-btn" id="open-market-btn">Piață [F]</button>
+      <button class="hud-btn" id="restart-btn">Reset</button>
     </div>
   </div>
 
   <button class="interact-prompt" id="interact-prompt" style="display:none;"></button>
 
   <div class="bottom-bar">
-    <div id="butterfly-log">Urmă: Nicio decizie luată încă.</div>
-    <div class="controls-hint">WASD / Săgeți = Mergi • Shift = Fugi • E = Situație • F = Piață</div>
+    <div id="pulse-log">Mișcă-te prin oraș sau apasă pe markerul galben.</div>
+    <div class="controls-hint">WASD / Săgeți • Shift = Fugi • E = Situație • F = Piață</div>
   </div>
 
   <div class="touch-controls">
@@ -346,7 +348,7 @@
       <h2 id="dialog-title"></h2>
       <div class="dialog-story" id="dialog-story"></div>
       <div class="dialog-choices" id="dialog-choices"></div>
-      <button class="close-dialog-btn" id="close-dialog-btn" style="display:none;">Ieși din piață</button>
+      <button class="close-dialog-btn" id="close-dialog-btn" style="display:none;">Închide</button>
     </div>
   </div>
 
@@ -357,68 +359,69 @@
     const WORLD_W = 2400;
     const WORLD_H = 1600;
 
-    // Clădiri / obstacole
     const buildings = [
       { x: 180, y: 150, w: 420, h: 240, label: "CĂMIN POLITEHNICA", color: "#4d382c", roof: "#6b4e3d" },
-      { x: 180, y: 470, w: 260, h: 190, label: "CANTINĂ / PARTER", color: "#3d332d", roof: "#574940" },
+      { x: 180, y: 470, w: 260, h: 190, label: "PARTER / CANTINĂ", color: "#3d332d", roof: "#574940" },
       { x: 690, y: 170, w: 330, h: 210, label: "FACULTATE", color: "#353c4a", roof: "#4c566a" },
-
-      // Piața (cu intrare clară în josul ei la x: 1530, y: 405)
-      { x: 1320, y: 150, w: 420, h: 240, label: "PIAȚA TIMIȘOARA (INTRĂ)", color: "#3b382a", roof: "#5c553e", isMarket: true },
-      { x: 1830, y: 160, w: 360, h: 250, label: "GARĂ / TRENURI", color: "#2d3840", roof: "#43535e" },
-      { x: 1320, y: 980, w: 440, h: 260, label: "BULEVARD / BLOCURI", color: "#33313d", roof: "#4b485c" },
-      { x: 680, y: 980, w: 460, h: 240, label: "CENTRU / CENTRUL VECHI", color: "#3d312e", roof: "#5c4944" }
+      { x: 1320, y: 150, w: 420, h: 240, label: "PIAȚA TIMIȘOARA", color: "#3b382a", roof: "#5c553e", isMarket: true },
+      { x: 1830, y: 160, w: 360, h: 250, label: "GARĂ", color: "#2d3840", roof: "#43535e" },
+      { x: 1320, y: 980, w: 440, h: 260, label: "BULEVARD", color: "#33313d", roof: "#4b485c" },
+      { x: 680, y: 980, w: 460, h: 240, label: "CENTRU", color: "#3d312e", roof: "#5c4944" }
     ];
 
-    // Poarta / intrarea în Piață
-    const marketEntrance = { x: 1530, y: 418, radius: 56, label: "Intră în Piață" };
+    const marketEntrance = { x: 1530, y: 418, radius: 58 };
 
-    // Mașini care circulă pe bulevard și dau cu farurile când ești pe șosea sau în față
+    // Mașini cu frână reală când ești pe șosea în fața lor
     const cars = [
-      { x: 1250, y: 695, vx: 155, vy: 0, w: 58, h: 28, color: "#c99a3a", horiz: true, flashTimer: 0 },
-      { x: 1850, y: 745, vx: -170, vy: 0, w: 58, h: 28, color: "#a84438", horiz: true, flashTimer: 0 },
-      { x: 1165, y: 260, vx: 0, vy: 140, w: 28, h: 58, color: "#4e799e", horiz: false, flashTimer: 0 }
+      { x: 1250, y: 695, vx: 165, vy: 0, w: 58, h: 28, color: "#c99a3a", horiz: true, stopped: false },
+      { x: 1850, y: 745, vx: -175, vy: 0, w: 58, h: 28, color: "#a84438", horiz: true, stopped: false },
+      { x: 1165, y: 260, vx: 0, vy: 145, w: 28, h: 58, color: "#4e799e", horiz: false, stopped: false }
     ];
 
-    // NPC-uri de stradă / campus / piață care se feresc când fugi / treci aproape
+    // NPC-uri anonime care se dau la o parte când fugi / treci aproape (fără etichete)
     const streetNpcs = [
-      { x: 520, y: 440, homeX: 520, homeY: 440, color: "#78909c", name: "Student", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 },
-      { x: 840, y: 450, homeX: 840, homeY: 450, color: "#8d6e63", name: "Trecător", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 },
-      { x: 1430, y: 455, homeX: 1430, homeY: 455, color: "#9ccc65", name: "Vânzător", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 },
-      { x: 1660, y: 465, homeX: 1660, homeY: 465, color: "#ba68c8", name: "Cumpărător", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 },
-      { x: 1030, y: 880, homeX: 1030, homeY: 880, color: "#4dd0e1", name: "Om din cartier", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 },
-      { x: 1420, y: 885, homeX: 1420, homeY: 885, color: "#ffb74d", name: "Șofer", dodgeX: 0, dodgeY: 0, shout: "", shoutTimer: 0 }
+      { x: 520, y: 440, homeX: 520, homeY: 440, color: "#78909c", dodgeX: 0, dodgeY: 0 },
+      { x: 840, y: 450, homeX: 840, homeY: 450, color: "#8d6e63", dodgeX: 0, dodgeY: 0 },
+      { x: 1430, y: 455, homeX: 1430, homeY: 455, color: "#9ccc65", dodgeX: 0, dodgeY: 0 },
+      { x: 1660, y: 465, homeX: 1660, homeY: 465, color: "#ba68c8", dodgeX: 0, dodgeY: 0 },
+      { x: 1030, y: 880, homeX: 1030, homeY: 880, color: "#4dd0e1", dodgeX: 0, dodgeY: 0 },
+      { x: 1420, y: 885, homeX: 1420, homeY: 885, color: "#ffb74d", dodgeX: 0, dodgeY: 0 }
     ];
 
-    // --- Situații narative (fără NPC duplicat numit Tuan) ---
+    // 3 caracteristici care se bat cap în cap: discretion, risk, loyalty
+    function applyTraitShift(s, dDisc, dRisk, dLoyal, note) {
+      s.traits.discretion = Math.max(0, Math.min(10, s.traits.discretion + dDisc));
+      s.traits.risk = Math.max(0, Math.min(10, s.traits.risk + dRisk));
+      s.traits.loyalty = Math.max(0, Math.min(10, s.traits.loyalty + dLoyal));
+      s.lastPulse = note;
+    }
+
     const storyNodes = {
       sosire_vietnam: {
-        meta: "Prolog • Din Vietnam până în Timișoara",
-        title: "Peronul umed și valiza cusută pe margine",
+        meta: "Prolog • Din Vietnam",
+        title: "Pe peronul din Timișoara",
         time: "Drumul din Vietnam",
-        marker: { x: 1960, y: 465, label: "Gară / Sosire" },
+        marker: { x: 1960, y: 465, label: "Gară" },
         story: [
-          "După plecarea din Vietnam și zile întregi pe trenuri cu geamuri aburite, Minh și Tuan ajung pe peronul gării din Timișoara cu genți grele și acte împăturite în plastic.",
-          "Tuan își scutură mâneca hainei și aruncă un ochi spre ieșirea din gară: «Am stat destul pe bănci și pe peronuri, Minh. Hai să vedem ce se mișcă prin oraș.»"
+          "Trenul se oprește cu scârțâit. Din Vietnam până aici au trecut zile grele și bagaje cusute la margini.",
+          "Tuan se uită spre ieșire: «Am venit până aici. Nu stăm să privim de pe margine.»"
         ],
         choices: [
           {
             primary: true,
-            label: "1. Îi spui scurt: «Întâi buletinul, căminul și actele. Fără improvizații din prima zi.»",
+            label: "Întâi actele și căminul. Fără grabă (+2 Discreție, -1 Risc).",
             onSelect: (s) => {
-              s.flags.aCerutPrudentaLaSosire = true;
-              s.lastEffectText = "Ai pus pe primul loc actele și căminul. Tuan a mormăit, dar te-a urmat.";
               s.time = "Iulie 1989";
+              applyTraitShift(s, 2, -1, 0, "Ai ales prudența la sosire (+2 Discreție, -1 Risc).");
               return "camin_marfa";
             }
           },
           {
-            label: "2. Îi spui: «Ne descurcăm, dar nu ne băgăm capul în laț pentru mărunțișuri» (+1 reputație).",
+            label: "Ne descurcăm din mers, dar cu cap (+2 Risc, +1 Loialitate, -1 Discreție).",
             onSelect: (s) => {
               s.rep += 1;
-              s.flags.aAcceptatSpiritulDeDescurcare = true;
-              s.lastEffectText = "Ai lăsat loc de manevră fără să pierzi controlul (+1 reputație).";
               s.time = "Iulie 1989";
+              applyTraitShift(s, -1, 2, 1, "Ai ținut pasul cu Tuan (+2 Risc, +1 Loialitate, -1 Discreție).");
               return "camin_marfa";
             }
           }
@@ -426,42 +429,42 @@
       },
 
       camin_marfa: {
-        meta: "Actul I • Căminul Politehnicii • Iulie 1989",
-        title: "Pachetul din hârtie cerată",
+        meta: "Iulie 1989 • Cămin",
+        title: "Pachetul de 100 de lei",
         time: "Iulie 1989",
-        marker: { x: 390, y: 430, label: "Cămin / Pachetul" },
+        marker: { x: 390, y: 430, label: "Cămin" },
         story: [
-          "În camera caldă de cămin, Bebe te trage deoparte cu un pachet învelit în hârtie cerată: un casetofon străin și două pachete de țigări de peste graniță. Dă 100 de lei să stea peste noapte, dar omul de la parter are o datorie veche la un tip dur din cartier.",
-          "Tuan se uită la bancnote și întinde mâna spre pachet: «E o sută de lei, Minh. Nici nu trebuie să-l deschidem.»"
+          "Un pachet cu casetofon și țigări străine: 100 de lei până mâine, dar tipul de la parter are datorii vechi.",
+          "Tuan întinde mâna: «Sunt bani gheață.»"
         ],
         choices: [
           {
             primary: true,
-            label: "1. Iei pachetul și banii (+100 lei, +1 reputație) — îl pui sub saltea, departe de ușă.",
+            label: "Ia pachetul (+100 lei) și ascunde-l (+2 Risc, -2 Discreție, +1 Loialitate).",
             onSelect: (s) => {
               s.money += 100;
               s.rep += 1;
-              s.flags.aTinutMarfa = true;
-              s.lastEffectText = "Ai ținut pachetul (+100 lei). Cineva din cartier a aflat că a trecut pe la tine.";
+              s.flags.marfa = true;
               s.time = "Octombrie 1989";
+              applyTraitShift(s, -2, 2, 1, "Ai ținut marfa (+100 lei) — te-ai făcut vizibil în cartier.");
               return "oras_octombrie";
             }
           },
           {
-            label: "2. Îi spui lui Bebe să-l ia înapoi. Nu ții lucruri cu datorii în camera ta.",
+            label: "Refuză curat (+2 Discreție, -1 Risc, -1 Loialitate față de Tuan).",
             onSelect: (s) => {
-              s.flags.aRefuzatMarfa = true;
-              s.lastEffectText = "Ai refuzat marfa; camera a rămas curată, dar Tuan a notat că ai tras frâna.";
+              s.flags.faraMarfa = true;
               s.time = "Octombrie 1989";
+              applyTraitShift(s, 2, -1, -1, "Ai refuzat pachetul — mai multă Discreție, dar Tuan a strâmbat din nas.");
               return "oras_octombrie";
             }
           },
           {
-            label: "3. Cobori la parter să-l vezi pe Viorel înainte să spui «da» sau «nu».",
+            label: "Vezi cine e la parter (+1 Discreție, +1 Risc, +1 Loialitate).",
             onSelect: (s) => {
-              s.flags.lACunoscutPeCelDeLaParter = true;
-              s.lastEffectText = "L-ai văzut pe Viorel la parter — transpirat, cu o valiză veche și o datorie care îl strânge.";
+              s.flags.vazutParter = true;
               s.time = "Octombrie 1989";
+              applyTraitShift(s, 1, 1, 1, "Ai coborât la parter și ai văzut pe cineva cu datorii vechi.");
               return "oras_octombrie";
             }
           }
@@ -469,27 +472,31 @@
       },
 
       oras_octombrie: {
-        meta: "Actul I • Străzile Timișoarei • Octombrie 1989",
-        title: "Aer rece și vorbe spuse mai încet",
+        meta: "Octombrie 1989 • Timișoara",
+        title: "Străzile se încing",
         time: "Octombrie 1989",
-        marker: { x: 1490, y: 475, label: "Piață / Octombrie '89" },
+        marker: { x: 1490, y: 475, label: "Piață / Octombrie" },
         story: [
-          "În octombrie, prin Timișoara se umblă mai repede și se vorbește mai pe ocolite. Tuan a strâns deja baterii, brichete și piese pe care le schimbă prin oraș."
+          "Se vorbește mai încet în oraș. Tuan adună mărunțișuri de schimb."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aTinutMarfa) out.push("La un chioșc, tipul cu ceas greu din vară te oprește scurt: «Nu uita că cine ține marfă azi, răspunde mâine.»");
-          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Îl zărești pe Viorel lângă tarabe încercând să schimbe un ceas rusesc pe bani gheață.");
-          if (s.flags.aRefuzatMarfa) out.push("Tuan tot la tine vine când trebuie numărat mărunțișul sau verificat un preț.");
-          if (s.inventory.length > 0) out.push(`Ce ai luat din piață (${s.inventory.join(", ")}) atrage deja priviri curioase pe stradă.`);
+          if (s.traits.risk >= s.traits.discretion) {
+            out.push("Riscul te împinge înainte — Tuan forțează schimburi mai tari, iar ochii din jur te țin minte.");
+          } else {
+            out.push("Discreția te ține sub radar — intri și ieși fără să atragi priviri inutile.");
+          }
+          if (s.flags.marfa) out.push("Tipul cu ceas greu din vară îți amintește că favorurile au dobândă.");
+          if (s.flags.vazutParter) out.push("Cel de la parter evită privirile prin piață.");
           return out;
         },
         choices: [
           {
             primary: true,
-            label: "Înaintezi spre Decembrie 1989 în Timișoara",
+            label: "Spre Decembrie 1989",
             onSelect: (s) => {
               s.time = "Decembrie 1989";
+              applyTraitShift(s, 0, 1, 0, "Intră Decembrie '89 — tensiunea crește pe străzi.");
               return "decembrie_89";
             }
           }
@@ -497,49 +504,52 @@
       },
 
       decembrie_89: {
-        meta: "Actul II • Decembrie 1989 • Timișoara",
-        title: "Străzile care se rup în două",
+        meta: "Decembrie 1989 • Timișoara",
+        title: "Când se rup străzile",
         time: "Decembrie 1989",
-        marker: { x: 920, y: 920, label: "Centru • Decembrie '89" },
+        marker: { x: 920, y: 920, label: "Centru '89" },
         story: [
-          "La mijlocul lui decembrie, Timișoara nu mai seamănă cu ce era în vară. Pe bulevarde se strigă, mașinile opresc brusc, iar pe scări se aud pași grăbiți."
+          "Bulevardele fierb. Regulile vechi cad într-o clipă."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aTinutMarfa) out.push("Bebe îți spune pe fugă că tipul cu ceas greu a întrebat de cei care au ținut pachetul în vară.");
-          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Viorel apare la colț, palid, strângând o geantă veche — îi arde călcâiul de o datorie veche.");
-          if (s.flags.aRefuzatMarfa) out.push("Tuan se uită la tine sobru: «Bine că n-am lăsat urme aiurea prin vară.»");
+          if (s.traits.loyalty >= 5) {
+            out.push("Loialitatea te leagă strâns de ce ai promis — dar și de cei care cer sprijin.");
+          } else {
+            out.push("Loialitatea e pe muchie — fiecare alege să-și apere propria piele.");
+          }
+          if (s.flags.marfa) out.push("Cei din vară știu că ai trecut prin mâinile lor.");
           return out;
         },
         choices: [
           {
             primary: true,
-            label: "1. Ieși în mijlocul străzii să vezi ce se întâmplă (+2 reputație).",
+            label: "Ieși în stradă (+2 Risc, +2 Loialitate, -2 Discreție).",
             onSelect: (s) => {
               s.rep += 2;
-              s.flags.aIesitInDecembrie = true;
-              s.lastEffectText = "Ai ieșit în stradă în Decembrie '89 (+2 reputație), dar te-ai expus.";
+              s.flags.iesitDec = true;
               s.time = "Începutul anilor '90";
+              applyTraitShift(s, -2, 2, 2, "Ai ieșit în stradă în Decembrie '89 — vizibilitate maximă și legături grele.");
               return "zorii_90";
             }
           },
           {
-            label: "2. Ții rezervele la adăpost și nu intri în înghesuială (+120 lei).",
+            label: "Păstrezi rezervele (+120 lei, +2 Discreție, -1 Loialitate).",
             onSelect: (s) => {
               s.money += 120;
-              s.flags.aStatInCaminDecembrie = true;
-              s.lastEffectText = "Ai păstrat banii și rezervele (+120 lei). Tuan vrea să recupereze cu tupeu.";
+              s.flags.rezerveDec = true;
               s.time = "Începutul anilor '90";
+              applyTraitShift(s, 2, -1, -1, "Ai protejat rezervele (+120 lei) — Discreție mare, dar Tuan vrea mai mult.");
               return "zorii_90";
             }
           },
           {
-            label: "3. Îl tragi pe Viorel deoparte și îl ajuți să scape de cei care îl caută (+1 reputație).",
+            label: "Scoți din necaz un om urmărit (+1 Risc, +2 Loialitate, -1 Discreție).",
             onSelect: (s) => {
               s.rep += 1;
-              s.flags.lAAjutatPeViorelDecembrie = true;
-              s.lastEffectText = "L-ai scos pe Viorel din încurcătură; va avea o datorie față de tine.";
+              s.flags.ajutatDec = true;
               s.time = "Începutul anilor '90";
+              applyTraitShift(s, -1, 1, 2, "Ai tras pe cineva la liman — datorie de loialitate pentru anii '90.");
               return "zorii_90";
             }
           }
@@ -547,24 +557,31 @@
       },
 
       zorii_90: {
-        meta: "Actul III • Începutul anilor '90",
-        title: "Marfă, drumuri și bani fără frână",
+        meta: "Anii '90 • Noua etapă",
+        title: "Bani rapizi și drumuri grele",
         time: "Începutul anilor '90",
-        marker: { x: 1520, y: 920, label: "Bulevard • Anii '90" },
+        marker: { x: 1520, y: 920, label: "Bulevard '90" },
         story: [
-          "După decembrie, granițele și piețele se mișcă haotic. Tuan nu mai vorbește de mărunțișuri de cămin, ci de drumuri lungi, marfă și bani făcuți repede."
+          "Granițele și piețele se mișcă haotic. Tuan vrea afaceri tari și bani rapizi."
         ],
         getDynamicParagraphs: (s) => {
           const out = [];
-          if (s.flags.aIesitInDecembrie) out.push("Ai văzut strada când s-a rupt totul; unii te respectă, alții te țin minte.");
-          if (s.flags.aStatInCaminDecembrie) out.push("Ați evitat haosul direct, dar Tuan bagă tot mai mult tupeu în afaceri.");
-          if (s.flags.lAAjutatPeViorelDecembrie) out.push("Viorel îți datorează mult — și știe prea multe când apar camăta și combinațiile murdare.");
+          const { discretion, risk, loyalty } = s.traits;
+          if (risk >= discretion && risk >= loyalty) {
+            out.push("Domină RISCUL: Tuan bagă tot mai adânc în marfă și împrumuturi — linia spre necaz e subțire.");
+          } else if (discretion >= risk && discretion >= loyalty) {
+            out.push("Domină DISCREȚIA: lucrezi din umbră și eviți capcanele, dar Tuan simte că pierde viteza.");
+          } else {
+            out.push("Domină LOIALITATEA: cercul tău te ține aproape, dar datoriile de loialitate cer plată.");
+          }
+          if (s.flags.iesitDec) out.push("Numele tău din decembrie deschide uși dure și atrage rivali.");
+          if (s.flags.ajutatDec) out.push("Cel salvat în decembrie știe tot ce se mișcă prin oraș.");
           return out;
         },
         choices: [
           {
             primary: true,
-            label: "Reîncepe povestea și testează alte alegeri",
+            label: "Reîncepe povestea",
             onSelect: () => "restart"
           }
         ]
@@ -576,8 +593,8 @@
       x: 1890,
       y: 520,
       radius: 15,
-      walkSpeed: 230,
-      sprintSpeed: 360,
+      walkSpeed: 235,
+      sprintSpeed: 370,
       facingAngle: 0,
       walkPhase: 0,
       isSprinting: false,
@@ -594,16 +611,21 @@
     const cam = { x: 0, y: 0 };
     const keys = { up: false, down: false, left: false, right: false, shift: false };
     let dialogOpen = false;
-    let activePromptType = null; // "story" | "market" | null
+    let activePromptType = null;
 
     function createInitialState() {
       return {
         time: "Drumul din Vietnam",
         money: 150,
         rep: 0,
+        traits: {
+          discretion: 3,
+          risk: 3,
+          loyalty: 3
+        },
         inventory: [],
         flags: {},
-        lastEffectText: "Mergi spre markerul galben sau intră în Piață.",
+        lastPulse: "Alege cum intri în joc — cele 3 trăsături se bat cap în cap.",
         currentNode: "sosire_vietnam"
       };
     }
@@ -617,7 +639,6 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    // --- Input Tastatură ---
     window.addEventListener("keydown", (e) => {
       if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") keys.up = true;
       if (e.key === "s" || e.key === "S" || e.key === "ArrowDown") keys.down = true;
@@ -626,11 +647,8 @@
       if (e.key === "Shift") keys.shift = true;
 
       if (!dialogOpen) {
-        if (e.key === "e" || e.key === "E" || e.key === " ") {
-          openCurrentDialog();
-        } else if (e.key === "f" || e.key === "F") {
-          openMarketDialog();
-        }
+        if (e.key === "e" || e.key === "E" || e.key === " ") openCurrentDialog();
+        else if (e.key === "f" || e.key === "F") openMarketDialog();
       } else if (e.key === "Escape") {
         closeDialog();
       }
@@ -644,7 +662,6 @@
       if (e.key === "Shift") keys.shift = false;
     });
 
-    // --- Input Tactil ---
     document.querySelectorAll(".dpad-btn[data-dir]").forEach((btn) => {
       const dir = btn.getAttribute("data-dir");
       const setDir = (val) => {
@@ -677,13 +694,11 @@
       if (activePromptType === "market") openMarketDialog();
       else openCurrentDialog();
     });
-
     document.getElementById("interact-prompt").addEventListener("click", () => {
       if (dialogOpen) return;
       if (activePromptType === "market") openMarketDialog();
       else openCurrentDialog();
     });
-
     document.getElementById("open-current-btn").addEventListener("click", () => {
       if (!dialogOpen) openCurrentDialog();
     });
@@ -716,26 +731,32 @@
     }
 
     function isPointOnRoad(x, y) {
-      const onHorizRoad = y >= 660 && y <= 810;
-      const onVertRoad = x >= 1120 && x <= 1260;
-      return onHorizRoad || onVertRoad;
+      return (y >= 660 && y <= 810) || (x >= 1120 && x <= 1260);
     }
 
-    function getZoneName(x, y) {
-      if (x >= 1300 && x <= 1760 && y >= 130 && y <= 490) return "Piața Timișoara";
-      if (x < 1120 && y < 860) return "Campus Cămin";
-      if (x >= 1760 && y < 560) return "Zona Gării";
-      if (y >= 810) return "Bulevard / Centru";
-      return "Șosea / Oraș";
+    // Verifică dacă mașina are jucătorul în față pe banda ei ca să oprească și să nu-l calce
+    function shouldCarStopForPlayer(car) {
+      if (!player.onRoad) return false;
+      if (car.horiz) {
+        const sameLane = Math.abs(player.y - car.y) < 34;
+        if (!sameLane) return false;
+        const distAhead = car.vx >= 0 ? player.x - car.x : car.x - player.x;
+        return distAhead > 0 && distAhead < 115;
+      } else {
+        const sameLane = Math.abs(player.x - car.x) < 34;
+        if (!sameLane) return false;
+        const distAhead = car.vy >= 0 ? player.y - car.y : car.y - player.y;
+        return distAhead > 0 && distAhead < 115;
+      }
     }
 
     function updateHud() {
       document.getElementById("hud-time").textContent = state.time;
       document.getElementById("hud-money").textContent = state.money + " lei";
-      document.getElementById("hud-rep").textContent = state.rep;
-      document.getElementById("hud-zone").textContent = getZoneName(player.x, player.y);
-      document.getElementById("hud-bag").textContent = state.inventory.length > 0 ? state.inventory.join(", ") : "gol";
-      document.getElementById("butterfly-log").textContent = "Urmă: " + state.lastEffectText;
+      document.getElementById("hud-disc").textContent = state.traits.discretion;
+      document.getElementById("hud-risk").textContent = state.traits.risk;
+      document.getElementById("hud-loyal").textContent = state.traits.loyalty;
+      document.getElementById("pulse-log").textContent = state.lastPulse;
     }
 
     function openCurrentDialog() {
@@ -790,45 +811,41 @@
       keys.up = keys.down = keys.left = keys.right = false;
       document.getElementById("close-dialog-btn").style.display = "inline-block";
 
-      document.getElementById("dialog-meta").textContent = "Piața din Timișoara • Tarabe și schimburi";
-      document.getElementById("dialog-title").textContent = "Ce iei de pe tarabe?";
+      document.getElementById("dialog-meta").textContent = "Piața Timișoara";
+      document.getElementById("dialog-title").textContent = `Tarabe (${state.money} lei)`;
 
       const storyContainer = document.getElementById("dialog-story");
-      storyContainer.innerHTML = `
-        <p>Printre lăzi cu fructe uscate, piese de radio și haine aduse pe sub mână, vânzătorii te măsoară scurt. Ai la tine <strong>${state.money} lei</strong>.</p>
-      `;
+      storyContainer.innerHTML = `<p>Alegi ce iei pe loc — fiecare alegere îți schimbă echilibrul.</p>`;
 
       const marketItems = [
         {
           id: "casetofon",
-          label: "Casetofon portabil second-hand (65 lei) — bun la schimburi, atrage atenția",
+          label: "Casetofon (65 lei) — +2 Risc, -1 Discreție",
           cost: 65,
           onBuy: (s) => {
             s.money -= 65;
-            s.rep += 1;
             s.inventory.push("Casetofon");
-            s.lastEffectText = "Ai luat un casetofon din piață (-65 lei, +1 reputație).";
+            applyTraitShift(s, -1, 2, 0, "Ai luat un casetofon din piață (+2 Risc, -1 Discreție).");
           }
         },
         {
           id: "tigari",
-          label: "Două pachete de țigări străine (45 lei) — monedă rapidă pe stradă",
+          label: "Țigări străine (45 lei) — +1 Risc, +1 Loialitate",
           cost: 45,
           onBuy: (s) => {
             s.money -= 45;
-            s.rep += 1;
-            s.inventory.push("Țigări străine");
-            s.lastEffectText = "Ai luat țigări străine din piață (-45 lei); ușor de dat mai departe.";
+            s.inventory.push("Țigări");
+            applyTraitShift(s, 0, 1, 1, "Ai luat țigări străine din piață (+1 Risc, +1 Loialitate).");
           }
         },
         {
           id: "lanterna",
-          label: "Lanternă metalică + baterii (30 lei) — utilă pe străzi întunecate",
+          label: "Lanternă (30 lei) — +2 Discreție, -1 Risc",
           cost: 30,
           onBuy: (s) => {
             s.money -= 30;
             s.inventory.push("Lanternă");
-            s.lastEffectText = "Ai luat o lanternă cu baterii (-30 lei) pentru drumurile de seară.";
+            applyTraitShift(s, 2, -1, 0, "Ai luat o lanternă (+2 Discreție, -1 Risc).");
           }
         }
       ];
@@ -836,15 +853,16 @@
       const choicesEl = document.getElementById("dialog-choices");
       choicesEl.innerHTML = "";
       marketItems.forEach((item) => {
-        const alreadyHave = state.inventory.includes(item.id === "casetofon" ? "Casetofon" : item.id === "tigari" ? "Țigări străine" : "Lanternă");
+        const tag = item.id === "casetofon" ? "Casetofon" : item.id === "tigari" ? "Țigări" : "Lanternă";
+        const alreadyHave = state.inventory.includes(tag);
         const cantAfford = state.money < item.cost;
         const btn = document.createElement("button");
         btn.className = "dialog-choice";
         btn.disabled = alreadyHave || cantAfford;
         btn.textContent = alreadyHave
-          ? `${item.label} — [Deja în rucsac]`
+          ? `${item.label} [Luat]`
           : cantAfford
-            ? `${item.label} — [Nu ai destui lei]`
+            ? `${item.label} [Lipsă lei]`
             : item.label;
         btn.onclick = () => {
           item.onBuy(state);
@@ -863,7 +881,6 @@
       document.getElementById("dialog-backdrop").classList.remove("open");
     }
 
-    // --- Desenare Lume Top-Down ---
     function drawWorld(dt) {
       const viewW = window.innerWidth;
       const viewH = window.innerHeight;
@@ -875,13 +892,13 @@
       ctx.save();
       ctx.translate(-cam.x, -cam.y);
 
-      // Trotoare / zone
+      // Zone și trotuare
       ctx.fillStyle = isDec ? "#292327" : "#2c2f38";
       ctx.fillRect(120, 90, 960, 640);
       ctx.fillRect(1260, 90, 980, 520);
       ctx.fillRect(620, 910, 1200, 390);
 
-      // Zona pieței (cu tarabe colorate vizibile)
+      // Piața cu tarabe
       ctx.fillStyle = "#363122";
       ctx.fillRect(1310, 140, 440, 275);
       const stallColors = ["#c85a32", "#3b7a57", "#b58900", "#5c6bc0"];
@@ -890,12 +907,11 @@
         ctx.fillRect(1345 + i * 98, 345, 74, 24);
       }
 
-      // Drumuri principale (asfalt)
+      // Drumuri
       ctx.fillStyle = isDec ? "#1a171b" : "#181a21";
       ctx.fillRect(0, 660, WORLD_W, 150);
       ctx.fillRect(1120, 0, 140, WORLD_H);
 
-      // Marcaje rutiere
       ctx.strokeStyle = isDec ? "rgba(255, 130, 90, 0.45)" : "rgba(245, 185, 66, 0.5)";
       ctx.lineWidth = 3;
       ctx.setLineDash([22, 18]);
@@ -928,42 +944,42 @@
         ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 4);
       }
 
-      // Intrarea marcată în Piață
+      // Intrarea în Piață
       ctx.strokeStyle = "#72efdd";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.arc(marketEntrance.x, marketEntrance.y, 18, 0, Math.PI * 2);
+      ctx.arc(marketEntrance.x, marketEntrance.y, 17, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = "#bfece5";
       ctx.font = "700 11px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("Piață [F]", marketEntrance.x, marketEntrance.y - 24);
+      ctx.fillText("Piață [F]", marketEntrance.x, marketEntrance.y - 23);
 
-      // Verifică dacă Minh e pe șosea
       player.onRoad = isPointOnRoad(player.x, player.y);
 
-      // Mașini cu faruri când ești pe șosea sau în apropiere
+      // Mașini: se opresc complet când ești pe șosea în fața lor
       for (const car of cars) {
+        car.stopped = shouldCarStopForPlayer(car);
         const distToPlayer = Math.hypot(car.x - player.x, car.y - player.y);
-        const shouldFlash = player.onRoad || distToPlayer < 260;
-        const speedFactor = player.onRoad && distToPlayer < 220 ? 0.55 : 1;
+        const showHeadlights = car.stopped || player.onRoad || distToPlayer < 250;
 
-        car.x += car.vx * speedFactor * dt;
-        car.y += car.vy * speedFactor * dt;
-        if (car.horiz && car.vx > 0 && car.x > WORLD_W + 80) car.x = -80;
-        if (car.horiz && car.vx < 0 && car.x < -80) car.x = WORLD_W + 80;
-        if (!car.horiz && car.vy > 0 && car.y > WORLD_H + 80) car.y = -80;
+        if (!car.stopped) {
+          car.x += car.vx * dt;
+          car.y += car.vy * dt;
+          if (car.horiz && car.vx > 0 && car.x > WORLD_W + 80) car.x = -80;
+          if (car.horiz && car.vx < 0 && car.x < -80) car.x = WORLD_W + 80;
+          if (!car.horiz && car.vy > 0 && car.y > WORLD_H + 80) car.y = -80;
+        }
 
-        // Fascicul luminos de faruri
-        if (shouldFlash) {
-          const blink = Math.sin(performance.now() * 0.018) > -0.3;
+        if (showHeadlights) {
+          const pulse = car.stopped ? 0.62 : 0.36;
           ctx.save();
           ctx.translate(car.x, car.y);
           if (!car.horiz) ctx.rotate(Math.PI / 2);
           if (car.vx < 0) ctx.scale(-1, 1);
 
           const beamGrad = ctx.createLinearGradient(car.w / 2, 0, car.w / 2 + 150, 0);
-          beamGrad.addColorStop(0, blink ? "rgba(255, 244, 175, 0.52)" : "rgba(255, 244, 175, 0.25)");
+          beamGrad.addColorStop(0, `rgba(255, 244, 175, ${pulse})`);
           beamGrad.addColorStop(1, "rgba(255, 244, 175, 0)");
           ctx.fillStyle = beamGrad;
 
@@ -977,7 +993,6 @@
           ctx.restore();
         }
 
-        // Umbră și caroserie mașină
         ctx.fillStyle = "rgba(0,0,0,0.45)";
         ctx.fillRect(car.x - car.w / 2 + 4, car.y - car.h / 2 + 5, car.w, car.h);
 
@@ -986,8 +1001,7 @@
         ctx.roundRect(car.x - car.w / 2, car.y - car.h / 2, car.w, car.h, 6);
         ctx.fill();
 
-        // Faruri frontale
-        ctx.fillStyle = shouldFlash ? "#fff799" : "#d8d2a8";
+        ctx.fillStyle = showHeadlights ? "#fff799" : "#d8d2a8";
         if (car.horiz) {
           const fx = car.vx >= 0 ? car.x + car.w / 2 - 3 : car.x - car.w / 2 + 1;
           ctx.fillRect(fx, car.y - 9, 3, 5);
@@ -995,24 +1009,18 @@
         }
       }
 
-      // NPC-uri care se dau la o parte când fugi / treci aproape
+      // NPC-uri anonime care se dau la o parte fără etichete
       for (const npc of streetNpcs) {
         const dx = npc.x - player.x;
         const dy = npc.y - player.y;
         const dist = Math.hypot(dx, dy);
-        const panicRadius = player.isSprinting ? 125 : 72;
+        const radius = player.isSprinting ? 130 : 72;
 
-        if (dist < panicRadius && dist > 0.1) {
-          const pushStrength = player.isSprinting ? 240 : 120;
-          npc.dodgeX += (dx / dist) * pushStrength * dt;
-          npc.dodgeY += (dy / dist) * pushStrength * dt;
-
-          if (player.isSprinting && npc.shoutTimer <= 0) {
-            npc.shout = "Ușor, frate!";
-            npc.shoutTimer = 1.4;
-          }
+        if (dist < radius && dist > 0.1) {
+          const push = player.isSprinting ? 260 : 120;
+          npc.dodgeX += (dx / dist) * push * dt;
+          npc.dodgeY += (dy / dist) * push * dt;
         } else {
-          // Revin încet spre locul lor
           npc.dodgeX += (0 - npc.dodgeX) * Math.min(1, dt * 2.2);
           npc.dodgeY += (0 - npc.dodgeY) * Math.min(1, dt * 2.2);
         }
@@ -1022,17 +1030,12 @@
         npc.x = npc.homeX + npc.dodgeX;
         npc.y = npc.homeY + npc.dodgeY;
 
-        if (npc.shoutTimer > 0) {
-          npc.shoutTimer -= dt;
-          if (npc.shoutTimer <= 0) npc.shout = "";
-        }
-
         const angle = Math.atan2(npc.dodgeY || 0.01, npc.dodgeX || 1);
         const swing = Math.hypot(npc.dodgeX, npc.dodgeY) > 4 ? Math.sin(performance.now() * 0.015) * 3 : 0;
-        drawTopDownPerson(npc.x, npc.y, npc.color, npc.name, angle, swing, npc.shout);
+        drawPerson(npc.x, npc.y, npc.color, "", angle, swing);
       }
 
-      // Markerul activ al scenei curente (fără NPC duplicat numit Tuan)
+      // Markerul activ
       const node = storyNodes[state.currentNode];
       if (node && node.marker) {
         const pulse = 18 + Math.sin(performance.now() * 0.006) * 5;
@@ -1053,26 +1056,26 @@
         ctx.fillText("★ " + node.marker.label, node.marker.x, node.marker.y - 26);
       }
 
-      // Un singur Tuan (colegul care te urmează)
+      // Tuan (ritmul lui crește odată cu Riscul)
+      const riskBoost = 0.85 + state.traits.risk * 0.035;
       const dxT = player.x - 42 - tuanFollower.x;
       const dyT = player.y + 24 - tuanFollower.y;
       const distT = Math.hypot(dxT, dyT);
       let tuanMoving = false;
-      const followSpeed = (player.isSprinting ? player.sprintSpeed : player.walkSpeed) * 0.92;
+      const followSpeed = (player.isSprinting ? player.sprintSpeed : player.walkSpeed) * riskBoost;
       if (distT > 18) {
         tuanFollower.x += (dxT / distT) * Math.min(distT, followSpeed * dt);
         tuanFollower.y += (dyT / distT) * Math.min(distT, followSpeed * dt);
         tuanFollower.walkPhase += dt * (player.isSprinting ? 16 : 11);
         tuanMoving = true;
       }
-      drawTopDownPerson(
+      drawPerson(
         tuanFollower.x,
         tuanFollower.y,
         "#e07a5f",
         "Tuan",
         Math.atan2(dyT, dxT),
-        tuanMoving ? Math.sin(tuanFollower.walkPhase) * 4 : 0,
-        ""
+        tuanMoving ? Math.sin(tuanFollower.walkPhase) * 4 : 0
       );
 
       // Minh (personajul principal)
@@ -1095,19 +1098,17 @@
         resolveBuildingCollisions(player);
       }
 
-      drawTopDownPerson(
+      drawPerson(
         player.x,
         player.y,
         "#f5b942",
-        "Minh (Tu)",
+        "Minh",
         player.facingAngle,
-        minhStep,
-        player.isSprinting ? "Fug!" : ""
+        minhStep
       );
 
       ctx.restore();
 
-      // Cameră centrată pe Minh
       const targetCamX = player.x - viewW / 2;
       const targetCamY = player.y - viewH / 2;
       cam.x += (targetCamX - cam.x) * 0.12;
@@ -1115,7 +1116,6 @@
       cam.x = Math.max(0, Math.min(Math.max(0, WORLD_W - viewW), cam.x));
       cam.y = Math.max(0, Math.min(Math.max(0, WORLD_H - viewH), cam.y));
 
-      // Buton contextual de interacțiune (marker poveste sau intrare în Piață)
       const promptEl = document.getElementById("interact-prompt");
       activePromptType = null;
       if (!dialogOpen) {
@@ -1124,11 +1124,11 @@
 
         if (dMarket < 72) {
           activePromptType = "market";
-          promptEl.textContent = "Apasă F (sau atinge) — Intră în Piață";
+          promptEl.textContent = "Intră în Piață [F]";
           promptEl.style.display = "block";
         } else if (dMarker < 75) {
           activePromptType = "story";
-          promptEl.textContent = "Apasă E (sau atinge) — " + node.marker.label;
+          promptEl.textContent = node.marker.label + " [E]";
           promptEl.style.display = "block";
         } else {
           promptEl.style.display = "none";
@@ -1140,11 +1140,10 @@
       updateHud();
     }
 
-    function drawTopDownPerson(x, y, shirtColor, label, angle, stepSwing, bubbleText) {
+    function drawPerson(x, y, shirtColor, label, angle, stepSwing) {
       ctx.save();
       ctx.translate(x, y);
 
-      // Umbră
       ctx.fillStyle = "rgba(0,0,0,0.4)";
       ctx.beginPath();
       ctx.arc(2, 4, 15, 0, Math.PI * 2);
@@ -1153,26 +1152,22 @@
       ctx.save();
       ctx.rotate(angle);
 
-      // Umeri / trunchi
       ctx.fillStyle = shirtColor;
       ctx.beginPath();
       ctx.roundRect(-10, -13, 20, 26, 7);
       ctx.fill();
 
-      // Mâini / pași
       ctx.fillStyle = "#e6be9a";
       ctx.beginPath();
       ctx.arc(4, -12 + stepSwing * 0.6, 4.5, 0, Math.PI * 2);
       ctx.arc(4, 12 - stepSwing * 0.6, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Cap
       ctx.fillStyle = "#e6be9a";
       ctx.beginPath();
       ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Păr
       ctx.fillStyle = "#17171f";
       ctx.beginPath();
       ctx.arc(-2, 0, 8.2, Math.PI * 0.55, Math.PI * 1.45);
@@ -1180,23 +1175,11 @@
 
       ctx.restore();
 
-      ctx.fillStyle = "#f4f2ec";
-      ctx.font = "600 11px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(label, 0, 26);
-
-      if (bubbleText) {
-        ctx.fillStyle = "rgba(15, 16, 23, 0.9)";
-        ctx.strokeStyle = "#f5b942";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(-34, -38, 68, 18, 5);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = "#fff6dc";
-        ctx.font = "700 10.5px system-ui, sans-serif";
-        ctx.fillText(bubbleText, 0, -26);
+      if (label) {
+        ctx.fillStyle = "#f4f2ec";
+        ctx.font = "600 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(label, 0, 26);
       }
 
       ctx.restore();
