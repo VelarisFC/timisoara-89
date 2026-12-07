@@ -9,22 +9,25 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d1a24 0%, #0e0e12 70%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 185, 66, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(224, 122, 95, 0.1) 0%, transparent 40%),
+        #0b0b0f;
       color: #f1efe9;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 20px;
+      padding: 18px;
     }
     .game {
       width: 100%;
-      max-width: 780px;
-      background: #191922;
-      border: 1px solid #2e2e3d;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      max-width: 820px;
+      background: rgba(23, 23, 31, 0.97);
+      border: 1px solid #2f2f40;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
     .hud {
@@ -32,120 +35,88 @@
       flex-wrap: wrap;
       gap: 12px;
       justify-content: space-between;
-      background: #121218;
-      border: 1px solid #262633;
-      padding: 12px 16px;
+      background: #101016;
+      border: 1px solid #262634;
+      padding: 11px 16px;
       border-radius: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       font-size: 14px;
       color: #c9c6be;
     }
     .hud span strong { color: #f5b942; }
+
+    /* Scenă vizuală animată cu personaje */
+    .visual-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #323246;
+      background: #0d0d13;
+      margin-bottom: 18px;
+    }
+    canvas#world-canvas {
+      display: block;
+      width: 100%;
+      height: 230px;
+    }
+    .visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: #12121a;
+      border-top: 1px solid #252534;
+      font-size: 12px;
+      color: #b7b3c4;
+    }
+    .visual-caption strong {
+      color: #f5b942;
+    }
+    .mini-btn {
+      background: #21212e;
+      color: #e6e3dc;
+      border: 1px solid #38384c;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      border-color: #f5b942;
+      color: #fff;
+    }
+
     .meta {
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: #e07a5f;
-      margin-bottom: 6px;
-      font-weight: 600;
+      margin-bottom: 5px;
+      font-weight: 700;
     }
     h1 {
-      margin: 0 0 16px;
-      font-size: 26px;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      margin: 0 0 14px;
+      font-size: 25px;
+      line-height: 1.22;
     }
     .story p {
-      line-height: 1.7;
-      margin: 0 0 14px;
+      line-height: 1.68;
+      margin: 0 0 12px;
       color: #e7e4dd;
-      animation: fadeSlideIn 0.35s ease both;
+      animation: fadeSlideIn 0.3s ease both;
     }
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Generic & Cutscene styling */
-    .cinema-box {
-      background: linear-gradient(180deg, #111117 0%, #171720 100%);
-      border: 1px solid #2d2d3c;
-      border-radius: 12px;
-      padding: 24px 20px;
-      margin: 8px 0 18px;
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .credits-title {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #f5b942;
-      margin: 4px 0 8px;
-    }
-    .credits-sub {
-      font-size: 14px;
-      color: #b7b3aa;
-      margin-bottom: 20px;
-      border-bottom: 1px solid #2a2a38;
-      padding-bottom: 14px;
-    }
-    .cutscene-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 8px 0 18px;
-    }
-    .cutscene-line {
-      font-size: 16px;
-      line-height: 1.6;
-      color: #f2efe9;
-      padding-left: 12px;
-      border-left: 2px solid #f5b942;
-      animation: fadeSlideIn 0.45s ease both;
-    }
-    .cinema-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    button.primary-btn {
-      background: #f5b942;
-      color: #141418;
-      border: none;
-      border-radius: 8px;
-      padding: 12px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: filter 0.15s, transform 0.08s;
-    }
-    button.primary-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-    button.ghost-btn {
-      background: transparent;
-      color: #c9c6be;
-      border: 1px solid #38384a;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button.ghost-btn:hover {
-      color: #fff;
-      border-color: #676782;
-    }
-
     .choices {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 18px;
     }
     button.choice {
       text-align: left;
@@ -153,7 +124,7 @@
       color: #f1efe9;
       border: 1px solid #39394b;
       border-radius: 9px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       font-size: 15px;
       line-height: 1.45;
       cursor: pointer;
@@ -163,6 +134,16 @@
       background: #2e2e3d;
       border-color: #f5b942;
       transform: translateY(-1px);
+    }
+    button.primary-choice {
+      background: #f5b942;
+      color: #141418;
+      border-color: #f5b942;
+      font-weight: 700;
+    }
+    button.primary-choice:hover {
+      background: #ffc654;
+      border-color: #ffc654;
     }
     .butterfly-note {
       margin-top: 18px;
@@ -178,7 +159,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 18px;
+      margin-top: 16px;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -202,32 +183,38 @@
       <span>Reputație stradă: <strong id="hud-rep"></strong></span>
     </div>
 
+    <div class="visual-wrap">
+      <canvas id="world-canvas" width="776" height="230"></canvas>
+      <div class="visual-caption">
+        <div>Loc: <strong id="loc-label"></strong> • <span id="action-label"></span></div>
+        <button class="mini-btn" id="patrol-btn">Mișcă-i prin scenă</button>
+      </div>
+    </div>
+
     <div id="view-container"></div>
 
     <div class="butterfly-note" id="butterfly-log"></div>
     <div class="footer-bar">
-      <button class="reset-btn" onclick="startGame(true)">Reîncepe povestea</button>
+      <button class="reset-btn" onclick="startGame()">Reîncepe povestea</button>
     </div>
   </div>
 
   <script>
-    let state;
-    let cutsceneTimer = null;
+    const canvas = document.getElementById("world-canvas");
+    const ctx = canvas.getContext("2d");
 
-    function clearCutsceneTimer() {
-      if (cutsceneTimer) {
-        clearInterval(cutsceneTimer);
-        cutsceneTimer = null;
-      }
-    }
+    let state;
+    let animTime = 0;
+
+    // Starea vizuală a personajelor în scenă
+    const cast = {
+      minh: { x: 250, targetX: 250, y: 185, bob: 0, bubble: "Minh: Să vedem..." },
+      tuan: { x: 470, targetX: 470, y: 185, bob: 0, bubble: "Tuan: Hai, nu stăm!" },
+      extra: { active: false, name: "Bebe", color: "#5fa8d3", x: 640, targetX: 640, y: 185, bubble: "" }
+    };
 
     function createInitialState() {
       return {
-        mode: "intro", // "intro" | "cutscene" | "scene"
-        introStep: 0,
-        cutsceneId: null,
-        cutsceneVisibleCount: 0,
-        nextAfterCutscene: null,
         time: "Drumul din Vietnam",
         money: 150,
         rep: 0,
@@ -237,135 +224,44 @@
       };
     }
 
-    const introFrames = [
-      {
-        label: "Generic de deschidere • Plecarea din Vietnam",
-        text: "În Vietnam, plecarea la studii peste mări și țări părea o ușă deschisă spre un viitor mai bun — dar și o despărțire grea de casă, de familie și de tot ce era familiar."
-      },
-      {
-        label: "Generic de deschidere • Drumul lung spre vest",
-        text: "Dosare, vize, ore nesfârșite pe aeroporturi și gări, apoi un tren care îi poartă pe Minh și pe Tuan prin peisaje necunoscute, până la marginea de vest a României: Timișoara."
-      },
-      {
-        label: "Generic de deschidere • Vara lui 1989",
-        text: "Ajung în vara lui 1989, cu bagaje grele, cu dorul de acasă și cu o promisiune nerostită: Tuan vrea să nu mai fie niciodată la mâna nimănui, iar Minh încearcă să țină echilibrul."
-      }
-    ];
-
-    const cutscenes = {
-      spre_toamna_89: {
-        meta: "Cutscene • Tranziție spre Octombrie 1989",
-        title: "Când serile devin mai scurte",
-        getLines: (s) => {
-          const lines = [
-            "Zilele de vară se sting încet peste bulevardele Timișoarei.",
-            "În cămin, mirosul de praf încins lasă loc ploilor reci de octombrie și discuțiilor cu ușa închisă."
-          ];
-          if (s.flags.aTinutMarfa) {
-            lines.push("Banii câștigați din pachetul din iulie au trecut repede, dar privirea celui care știe de marfă a rămas agățată de tine.");
-          } else if (s.flags.lACunoscutPeCelDeLaParter) {
-            lines.push("Chipul lui Viorel de la parter îți revine în minte ori de câte ori treci pe lângă curtea din spate.");
-          } else {
-            lines.push("Ai rămas pe linia ta prudentă, dar Tuan își notează tot mai des fiecare chilipir din oraș.");
-          }
-          lines.push("Ceva în aer se schimbă — iar orașul nu mai pare atât de previzibil.");
-          return lines;
-        }
-      },
-
-      spre_decembrie_89: {
-        meta: "Cutscene • Pragul Decembrie 1989",
-        title: "Înainte să se rupă tăcerea",
-        getLines: (s) => {
-          const lines = [
-            "Decembrie intră peste Timișoara cu frig umed și șoapte care nu mai încap între patru pereți.",
-            "La radio și pe stradă, nimic nu mai sună ca în primele luni ale anului."
-          ];
-          if (s.rep >= 1) {
-            lines.push("Oamenii din jur te recunosc mai ușor — în vremuri tulburi, asta poate fi atât un avantaj, cât și o țintă.");
-          } else {
-            lines.push("Până acum ai evitat lumina reflectoarelor, dar furtuna care se apropie nu întreabă cine vrea să stea deoparte.");
-          }
-          lines.push("Tuan nu mai vorbește în glume. Acum se simte frica amestecată cu lăcomia.");
-          return lines;
-        }
-      },
-
-      spre_anii_90: {
-        meta: "Cutscene • După Decembrie 1989",
-        title: "Noua lege a străzii",
-        getLines: (s) => {
-          const lines = [
-            "Fumul și haosul din decembrie se așază peste un oraș complet schimbat.",
-            "Vechile reguli dispar peste noapte, iar în locul lor apar granițe deschise, marfă, valută și oameni care cer totul pe loc."
-          ];
-          if (s.flags.aIesitInDecembrie) {
-            lines.push("Ai văzut strada când s-a rupt totul; numele tău are greutate, dar și o listă de oameni care nu uită.");
-          }
-          if (s.flags.aStatInCaminDecembrie) {
-            lines.push("Ai păstrat rezervele intacte, însă Tuan privește spre noile afaceri ca spre o cursă pe care nu vrea s-o piardă.");
-          }
-          if (s.flags.lAAjutatPeViorelDecembrie) {
-            lines.push("Viorel îți datorează mult — iar în lumea care începe acum, datoriile se plătesc în moduri neașteptate.");
-          }
-          return lines;
-        }
-      }
-    };
-
-    function openCutscene(cutsceneId, nextSceneId, nextTimeLabel) {
-      clearCutsceneTimer();
-      if (nextTimeLabel) {
-        state.time = nextTimeLabel;
-      }
-      state.mode = "cutscene";
-      state.cutsceneId = cutsceneId;
-      state.nextAfterCutscene = nextSceneId;
-      state.cutsceneVisibleCount = 1;
-      render();
-
-      const totalLines = cutscenes[cutsceneId].getLines(state).length;
-      cutsceneTimer = setInterval(() => {
-        if (state.mode !== "cutscene" || state.cutsceneId !== cutsceneId) {
-          clearCutsceneTimer();
-          return;
-        }
-        if (state.cutsceneVisibleCount < totalLines) {
-          state.cutsceneVisibleCount += 1;
-          renderCutsceneBodyOnly();
-        } else {
-          clearCutsceneTimer();
-        }
-      }, 950);
-    }
-
     const scenes = {
       drumul_din_vietnam: {
         meta: "Prolog • Din Vietnam până în Timișoara",
-        title: "Biletul de plecare și valiza grea",
+        title: "Pe peronul gării, după drumul lung",
+        location: "Gara / Drumul spre Timișoara",
+        actionText: "Minh și Tuan coboară cu bagajele după drumul lung din Vietnam",
+        minhPos: 260,
+        tuanPos: 455,
+        minhBubble: "Actele și studiile.",
+        tuanBubble: "Nu venim degeaba!",
+        extra: null,
         story: [
-          "Înainte de mirosul de cămin și de străzile din Timișoara, a fost plecarea din Vietnam — o zi caldă și umedă, cu rude adunate la poartă, sfaturi date cu voce joasă și o geantă cusută la margini ca să țină.",
-          "Minh și Tuan s-au apropiat pe drumul lung, legați de același amestec de speranță și neliniște: o limbă nouă de învățat, un climat complet diferit și sentimentul că întoarcerea nu e un lucru simplu.",
-          "Pe peronul gării din Timișoara, după zeci de ore de drum și schimburi de trenuri, Tuan a privit în jur cu ochii aprinși: «Am venit până aici, Minh. Nu ne-am chinuit atâta ca să stăm doar în banca din spate.»"
+          "După plecarea din Vietnam și ore întregi pe trenuri și peronuri necunoscute, Minh și Tuan ajung în Timișoara.",
+          "Tuan își strânge geanta și privește în jur cu ochii aprinși: «Am venit până aici, Minh. Nu ne-am chinuit atâta ca să stăm doar în banca din spate.»"
         ],
         choices: [
           {
-            label: "1. Îi amintești lui Tuan că studiile și actele sunt prima prioritate — aveți nevoie de stabilitate.",
+            primary: true,
+            label: "1. Îi spui lui Tuan că studiile și actele sunt prima prioritate — aveți nevoie de stabilitate.",
             onSelect: (s) => {
               s.flags.aCerutPrudentaLaSosire = true;
-              s.lastEffectText = "Ai pus accentul pe stabilitate încă de la sosire. Tuan a ascultat, dar n-a uitat ce își dorește.";
+              s.lastEffectText = "Ai pus accentul pe stabilitate încă de la sosire.";
               s.time = "Iulie 1989";
-              return { type: "scene", sceneId: "camin_iulie_89" };
+              cast.minh.bubble = "Întâi actele.";
+              cast.tuan.bubble = "Bine, dar nu stau pe loc.";
+              return "camin_iulie_89";
             }
           },
           {
-            label: "2. Îi dai dreptate că trebuie să vă descurcați, dar îi spui să cântărească bine fiecare pas.",
+            label: "2. Îi dai dreptate că trebuie să vă descurcați, dar îi ceri să cântărească bine fiecare pas.",
             onSelect: (s) => {
               s.rep += 1;
               s.flags.aAcceptatSpiritulDeDescurcare = true;
-              s.lastEffectText = "Ai arătat că înțelegi graba lui Tuan, păstrând o limită. Ați pornit cu un pas mai apropiați (+1 reputație).";
+              s.lastEffectText = "Ai arătat că înțelegi graba lui Tuan (+1 reputație).";
               s.time = "Iulie 1989";
-              return { type: "scene", sceneId: "camin_iulie_89" };
+              cast.minh.bubble = "Cu cap, Tuan.";
+              cast.tuan.bubble = "Așa mai vii de-acasă!";
+              return "camin_iulie_89";
             }
           }
         ]
@@ -373,200 +269,207 @@
 
       camin_iulie_89: {
         meta: "Actul I • Căminul Politehnicii",
-        title: "Prima săptămână în Timișoara",
+        title: "Pachetul din camera de cămin",
+        location: "Camera de cămin (Iulie 1989)",
+        actionText: "Bebe intră în cameră cu o ofertă riscantă; Tuan se ridică imediat",
+        minhPos: 215,
+        tuanPos: 410,
+        minhBubble: "Ce e în pachet?",
+        tuanBubble: "100 de lei pe jos!",
+        extra: { name: "Bebe", color: "#5fa8d3", x: 615, bubble: "Până mâine, băieți?" },
         story: [
-          "Aerul din cameră stă pe loc, greu și cald, amestecat cu miros de detergent ieftin, tutun uscat și lemn vechi. Afară trece un autobuz vechi care gâfâie pe alee, apoi se lasă liniștea serii de iulie.",
-          "Minh stă lângă geamul întredeschis cu o agendă tehnică, iar Tuan stă întins pe patul de lângă ușă, cu ochii pe un pachet învelit în hârtie cerată.",
-          "Intră Bebe, student român din oraș, cu mâinile murdare de vaselină: «Băieți, un tip de la parter are un casetofon străin și două pachete de țigări de peste graniță. Vrea să le lase la cineva până mâine și dă 100 de lei. Dar are o datorie mai veche la un băiat dur din cartier.»",
+          "În camera caldă de cămin, Bebe apare cu un pachet învelit în hârtie cerată: un casetofon străin și două pachete de țigări de peste graniță, contra 100 de lei, dar cu o datorie veche la un tip dur din cartier.",
           "Tuan sare imediat în picioare: «O sută de lei stau pe jos și noi stăm să citim?»"
         ],
         choices: [
           {
+            primary: true,
             label: "1. Ia marfa și banii, dar ascunde casetofonul și țigările departe de geam și de ușă.",
             onSelect: (s) => {
               s.money += 100;
               s.rep += 1;
               s.flags.aTinutMarfa = true;
-              s.lastEffectText = "Ai acceptat marfa de la Bebe (+100 lei). Cineva din cartier ar putea afla mai târziu.";
-              return { type: "scene", sceneId: "dimineata_cu_marfa" };
+              s.lastEffectText = "Ai ținut marfa (+100 lei). Cineva din cartier a notat asta.";
+              return "dimineata_cu_marfa";
             }
           },
           {
             label: "2. Refuză categoric. Nu te bagi în datoriile altora din prima săptămână.",
             onSelect: (s) => {
               s.flags.aRefuzatMarfa = true;
-              s.lastEffectText = "Ai refuzat să ții marfa. Ai stat departe de un risc imediat, dar Tuan a notat prudența ta.";
-              return { type: "scene", sceneId: "dimineata_linistita" };
+              s.lastEffectText = "Ai refuzat marfa. Ai evitat un risc imediat, dar Tuan a notat prudența ta.";
+              return "dimineata_linistita";
             }
           },
           {
             label: "3. Mergi cu Bebe să-l vezi pe tipul de la parter înainte să decizi.",
             onSelect: (s) => {
               s.flags.lACunoscutPeCelDeLaParter = true;
-              s.lastEffectText = "Ai coborât să-l cunoști pe omul de la parter. Ai văzut o față pe care n-o vei uita ușor.";
-              return { type: "scene", sceneId: "parterul_caminului" };
+              s.lastEffectText = "Ai coborât să-l cunoști pe Viorel de la parter.";
+              return "parterul_caminului";
             }
           }
         ]
       },
 
       dimineata_cu_marfa: {
-        meta: "Actul I • A doua zi dimineață",
-        title: "100 de lei și o privire pe furiș",
+        meta: "Actul I • Dimineața următoare",
+        title: "100 de lei și o privire pe hol",
+        location: "Holul căminului / Spre oraș",
+        actionText: "Tuan numără banii; un tip cu ceas greu îi urmărește din spate",
+        minhPos: 240,
+        tuanPos: 430,
+        minhBubble: "Să fim atenți.",
+        tuanBubble: "Merge treaba!",
+        extra: { name: "Ceas Greu", color: "#9b5de5", x: 650, bubble: "Interesant..." },
         story: [
-          "Peste noapte nu bate nimeni la ușă. Dimineața, Bebe vine să ia casetofonul și țigările, îți întinde bancnotele și fuge spre cursuri.",
-          "Tuan numără banii încet, zâmbind: «Vezi? Lumea se mișcă repede dacă nu stai cu mâinile în sân.»",
-          "Pe hol, când ieși spre cantină, un tip mai înalt, cu cămașă descheiată la gât și un ceas metalic greu, te măsoară din cap până-n picioare fără să spună un cuvânt."
+          "Peste noapte nu bate nimeni. Dimineața, Bebe ia pachetul și îți lasă banii, iar Tuan numără bancnotele încet.",
+          "Pe hol, un tip mai înalt cu un ceas metalic greu vă măsoară din cap până-n picioare fără să spună nimic."
         ],
         choices: [
           {
-            label: "Continuă spre toamna lui '89",
-            onSelect: () => ({
-              type: "cutscene",
-              cutsceneId: "spre_toamna_89",
-              nextSceneId: "toamna_89",
-              nextTimeLabel: "Octombrie 1989"
-            })
+            primary: true,
+            label: "Plecați spre oraș în toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
           }
         ]
       },
 
       dimineata_linistita: {
-        meta: "Actul I • A doua zi dimineață",
-        title: "Caiete, cursuri și o seară liniștită",
+        meta: "Actul I • Dimineața următoare",
+        title: "Drumul spre cursuri fără pachet",
+        location: "Aleea căminului (Iulie 1989)",
+        actionText: "Merg spre cursuri; Tuan bombăne, dar noaptea a fost liniștită",
+        minhPos: 270,
+        tuanPos: 450,
+        minhBubble: "Mai bine așa.",
+        tuanBubble: "Prea cuminți...",
+        extra: null,
         story: [
-          "Bebe pleacă ușor dezamăgit, iar Tuan mormăie ceva despre «prudență de bibliotecă». Noaptea trece fără incidente.",
-          "A doua zi, la cantină, afli de la alți studenți că tipul de la parter a dispărut în grabă după ce a lăsat marfa la altcineva de pe alt palier."
+          "Bebe pleacă ușor dezamăgit, iar Tuan mormăie ceva despre «prudență de bibliotecă». Noaptea trece fără incidente."
         ],
         choices: [
           {
-            label: "Continuă spre toamna lui '89",
-            onSelect: () => ({
-              type: "cutscene",
-              cutsceneId: "spre_toamna_89",
-              nextSceneId: "toamna_89",
-              nextTimeLabel: "Octombrie 1989"
-            })
+            primary: true,
+            label: "Plecați spre oraș în toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
           }
         ]
       },
 
       parterul_caminului: {
-        meta: "Actul I • Subsolul și parterul",
-        title: "Omul cu ochelari și o datorie veche",
+        meta: "Actul I • Parterul căminului",
+        title: "Întâlnirea cu Viorel",
+        location: "Parterul căminului (Iulie 1989)",
+        actionText: "Minh și Tuan stau de vorbă cu Viorel lângă curtea din spate",
+        minhPos: 220,
+        tuanPos: 390,
+        minhBubble: "Ce datorie ai?",
+        tuanBubble: "Sună a belele.",
+        extra: { name: "Viorel", color: "#e07a5f", x: 590, bubble: "M-au prins la strâmtorare..." },
         story: [
-          "La parter, într-o cameră cu ferestre spre curtea din spate, îl găsești pe Viorel — un tânăr transpirat, cu o valiză veche lângă ușă și o cicatrice mică deasupra sprâncenei.",
-          "Îți spune pe șoptite că a luat țigările și casetofonul de la un «băiat» de pe lângă gară, dar n-a mai avut cu ce să plătească diferența.",
-          "Când urci înapoi, știi deja cine e Viorel — și ce fel de oameni se învârt în jurul lui."
+          "La parter îl găsiți pe Viorel — transpirat, cu o valiză veche lângă ușă și o cicatrice deasupra sprâncenei. Recunoaște pe șoptite că a rămas dator la un băiat de lângă gară."
         ],
         choices: [
           {
-            label: "Continuă spre toamna lui '89",
-            onSelect: () => ({
-              type: "cutscene",
-              cutsceneId: "spre_toamna_89",
-              nextSceneId: "toamna_89",
-              nextTimeLabel: "Octombrie 1989"
-            })
+            primary: true,
+            label: "Urcați înapoi și intrați în toamna lui '89",
+            onSelect: (s) => {
+              s.time = "Octombrie 1989";
+              return "toamna_89";
+            }
           }
         ]
       },
 
       toamna_89: {
-        meta: "Actul I • Toamna lui 1989",
-        title: "Zvonuri pe coridoare",
+        meta: "Actul I • Octombrie 1989 • Timișoara",
+        title: "Prin oraș, printre zvonuri și schimburi",
+        location: "Strada / Piața din Timișoara (Octombrie 1989)",
+        actionText: "Minh și Tuan merg prin oraș; Tuan caută mărunțișuri și schimburi",
+        minhPos: 230,
+        tuanPos: 480,
+        minhBubble: "Se schimbă aerul.",
+        tuanBubble: "Aici se fac schimburi!",
+        extra: null,
         story: [
-          "În octombrie, aerul din Timișoara e mai rece, iar discuțiile din cămin nu mai sunt doar despre note și burse. Se vorbește pe șoptite despre ce se întâmplă în alte țări și despre cât de greu se mai găsesc multe lucruri.",
-          "Tuan a început deja să adune mărunțișuri: brichete, baterii, piese de radio, mici schimburi cu oameni din oraș."
+          "În octombrie, străzile din Timișoara sunt mai reci, iar discuțiile nu mai sunt doar despre cursuri. Tuan adună deja brichete, baterii și piese pentru mici schimburi."
         ],
         getDynamicParagraphs: (s) => {
-          const lines = [];
-          if (s.flags.aTinutMarfa) {
-            lines.push("Într-o zi, la un magazin de piese din oraș, omul cu ceas metalic greu de pe holul căminului îți amintește sec: «Țin minte că ai ajutat pe cineva în vară. Să nu uiți că favorurile au dobândă.»");
-          }
-          if (s.flags.lACunoscutPeCelDeLaParter) {
-            lines.push("Îl zărești pe Viorel în piață, încercând să vândă un ceas rusesc. Când te vede, își pleacă privirea — dar știe că ai văzut prea multe în vara lui '89.");
-          }
-          if (s.flags.aRefuzatMarfa) {
-            lines.push("Tuan pare mai distant când vorbește despre «combinațiile» lui, dar când are nevoie de cineva să-i calculeze o piesă sau să-i țină socoteala, tot la tine vine.");
-          }
-          return lines;
+          const out = [];
+          if (s.flags.aTinutMarfa) out.push("Omul cu ceas greu din vară îți amintește sec că favorurile au dobândă.");
+          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Îl vezi pe Viorel în piață încercând să vândă un ceas rusesc.");
+          if (s.flags.aRefuzatMarfa) out.push("Tuan tot la tine vine când are nevoie de calcul și socoteală.");
+          return out;
         },
         choices: [
           {
-            label: "Intră în decembrie 1989",
-            onSelect: () => ({
-              type: "cutscene",
-              cutsceneId: "spre_decembrie_89",
-              nextSceneId: "decembrie_89_timisoara",
-              nextTimeLabel: "Decembrie 1989"
-            })
+            primary: true,
+            label: "Înaintați spre Decembrie 1989 în Timișoara",
+            onSelect: (s) => {
+              s.time = "Decembrie 1989";
+              return "decembrie_89_timisoara";
+            }
           }
         ]
       },
 
       decembrie_89_timisoara: {
         meta: "Actul II • Decembrie 1989 • Timișoara",
-        title: "Străzile care se rup în două",
+        title: "Când orașul se rupe în două",
+        location: "Strada încinsă din Timișoara (Decembrie 1989)",
+        actionText: "Tensiune maximă în oraș — Bebe trage de geacă, Tuan e încordat",
+        minhPos: 240,
+        tuanPos: 425,
+        minhBubble: "Nu e de joacă.",
+        tuanBubble: "Se schimbă regulile!",
+        extra: { name: "Bebe", color: "#5fa8d3", x: 625, bubble: "Hai să vezi ce e afară!" },
         story: [
-          "La mijlocul lui decembrie, Timișoara fierbe. Zvonurile din toamnă se transformă peste noapte în strigăte pe bulevarde, sirene îndepărtate, grupuri adunate în grabă și o încordare care se simte până în ultima cameră de cămin.",
-          "În cameră, lumina becurilor pâlpâie, iar Tuan stă lângă geamul închis, cu ochii mari: «Nu mai e ca în vară, Minh. Acum dacă ieși afară, nu știi ce reguli mai există până mâine.»",
-          "Bebe apare la ușă cu geaca trasă pe grabă, respirând greu, în timp ce pe scări se aude o agitație neobișnuită."
+          "La mijlocul lui decembrie, Timișoara fierbe. Strigăte pe bulevarde, agitație pe scări și o încordare care schimbă totul într-o clipă."
         ],
         getDynamicParagraphs: (s) => {
-          const lines = [];
-          if (s.flags.aTinutMarfa) {
-            lines.push("Bebe îți aruncă o privire scurtă: «Tipul cu ceasul greu din vară a întrebat de cei care mișcă lucruri prin cămin. Acum toți sunt cu ochii pe străzi, dar unii își țin socotelile.»");
-          }
-          if (s.flags.lACunoscutPeCelDeLaParter) {
-            lines.push("Îl vezi pe Viorel la capătul holului, palid, strângând o geantă veche la piept — pare că fuge de o datorie care l-a ajuns exact în mijlocul haosului.");
-          }
-          if (s.flags.aRefuzatMarfa) {
-            lines.push("Tuan se întoarce spre tine cu o urmă de respect: «Bine că n-am lăsat urme aiurea prin vară. Acum e mai important să știm pe cine ne putem baza.»");
-          }
-          return lines;
+          const out = [];
+          if (s.flags.aTinutMarfa) out.push("Bebe îți spune că tipul cu ceas greu a întrebat de cei care mișcă lucruri prin cămin.");
+          if (s.flags.lACunoscutPeCelDeLaParter) out.push("Viorel apare palid, strângând o geantă veche, fugind de o datorie veche.");
+          if (s.flags.aRefuzatMarfa) out.push("Tuan apreciază că n-ați lăsat urme aiurea prin vară.");
+          return out;
         },
         choices: [
           {
-            label: "1. Ieși cu Bebe să vezi ce se întâmplă în oraș și să ții legătura cu oamenii din stradă.",
+            primary: true,
+            label: "1. Ieși cu Bebe în oraș să vezi ce se întâmplă (+2 reputație).",
             onSelect: (s) => {
               s.rep += 2;
               s.flags.aIesitInDecembrie = true;
-              s.lastEffectText = "Ai ieșit în mijlocul evenimentelor din Decembrie '89. Ai câștigat greutate pe stradă (+2 reputație), dar te-ai expus.";
-              return {
-                type: "cutscene",
-                cutsceneId: "spre_anii_90",
-                nextSceneId: "zorii_90",
-                nextTimeLabel: "Începutul anilor '90"
-              };
+              s.lastEffectText = "Ai ieșit în oraș în Decembrie '89 (+2 reputație), dar te-ai expus.";
+              s.time = "Începutul anilor '90";
+              return "zorii_90";
             }
           },
           {
-            label: "2. Rămâi în cămin, baricadezi ușa și pui deoparte rezervele de bani și mărunțișuri.",
+            label: "2. Rămâi și pui deoparte rezervele de bani și mărunțișuri (+120 lei).",
             onSelect: (s) => {
               s.money += 120;
               s.flags.aStatInCaminDecembrie = true;
-              s.lastEffectText = "Ai păstrat capul limpede și ai protejat ce aveați (+120 lei din schimburi prudente). Tuan arde de nerăbdare să iasă în față.";
-              return {
-                type: "cutscene",
-                cutsceneId: "spre_anii_90",
-                nextSceneId: "zorii_90",
-                nextTimeLabel: "Începutul anilor '90"
-              };
+              s.lastEffectText = "Ai păstrat rezervele (+120 lei). Tuan arde să iasă în față în afaceri.";
+              s.time = "Începutul anilor '90";
+              return "zorii_90";
             }
           },
           {
-            label: "3. Îl tragi pe Viorel deoparte și îl ajuți să se ascundă sau să scape de cei care îl caută.",
+            label: "3. Îl ajuți pe Viorel să scape de cei care îl caută (+1 reputație).",
             onSelect: (s) => {
               s.rep += 1;
               s.flags.lAAjutatPeViorelDecembrie = true;
-              s.lastEffectText = "L-ai scos pe Viorel la liman în haosul din decembrie. Ai acum o datorie de recunoștință — sau o pârghie periculoasă.";
-              return {
-                type: "cutscene",
-                cutsceneId: "spre_anii_90",
-                nextSceneId: "zorii_90",
-                nextTimeLabel: "Începutul anilor '90"
-              };
+              s.lastEffectText = "L-ai scos pe Viorel la liman; va avea o datorie de recunoștință.";
+              s.time = "Începutul anilor '90";
+              return "zorii_90";
             }
           }
         ]
@@ -574,124 +477,228 @@
 
       zorii_90: {
         meta: "Actul III • Începutul anilor '90",
-        title: "Când vechea lume dispare",
+        title: "Noile drumuri ale anilor '90",
+        location: "Timișoara • Începutul anilor '90",
+        actionText: "Minh și Tuan privesc spre o lume nouă, plină de marfă, bani și riscuri",
+        minhPos: 255,
+        tuanPos: 475,
+        minhBubble: "Să nu ne ardem.",
+        tuanBubble: "Acum începe treaba!",
+        extra: null,
         story: [
-          "Zilele tensionate din decembrie lasă în urmă un oraș schimbat. Cursurile nu mai par centrul universului, granițele și piețele încep să se miște haotic, iar Tuan vorbește deja nu de mărunțișuri de cămin, ci de drumuri, marfă și bani care se fac repede.",
-          "În buzunar și în minte ai însă urmele fiecărui pas făcut de când ai plecat din Vietnam și ai ajuns în Timișoara."
+          "După decembrie, granițele și piețele se mișcă haotic, iar Tuan visează deja la marfă, drumuri și bani rapizi."
         ],
         getDynamicParagraphs: (s) => {
-          const lines = [];
-          if (s.flags.aIesitInDecembrie) {
-            lines.push("Faptul că ai fost în stradă în decembrie îți deschide uși cu oameni care nu mai au răbdare de birocrație — dar îți aduce și dușmani care țin minte fețe.");
-          }
-          if (s.flags.aStatInCaminDecembrie) {
-            lines.push("Prudența din decembrie v-a ținut departe de gloanțe și confuzie, însă Tuan simte că a pierdut un start și vrea să recupereze cu și mai mult tupeu în afaceri.");
-          }
-          if (s.flags.lAAjutatPeViorelDecembrie) {
-            lines.push("Viorel știe că îi datorezi o parte din pielea lui; când afacerile vor aluneca spre camătă și combinații murdare, va fi exact omul care știe prea multe.");
-          }
-          return lines;
+          const out = [];
+          if (s.flags.aIesitInDecembrie) out.push("Prezența ta din decembrie îți deschide uși dure, dar îți face și dușmani.");
+          if (s.flags.aStatInCaminDecembrie) out.push("Prudența v-a ținut departe de gloanțe, dar Tuan vrea să recupereze cu tupeu.");
+          if (s.flags.lAAjutatPeViorelDecembrie) out.push("Viorel știe prea multe și îți datorează mult când apar camăta și afacerile murdare.");
+          return out;
         },
         choices: [
           {
+            primary: true,
             label: "Reîncepe povestea și testează alte alegeri",
-            onSelect: () => ({ type: "restart" })
+            onSelect: () => "restart"
           }
         ]
       }
     };
 
-    function renderCutsceneBodyOnly() {
-      const cs = cutscenes[state.cutsceneId];
-      const allLines = cs.getLines(state);
-      const container = document.getElementById("view-container");
-      if (!container) return;
+    function applySceneCast(scene) {
+      cast.minh.targetX = scene.minhPos;
+      cast.tuan.targetX = scene.tuanPos;
+      cast.minh.bubble = scene.minhBubble || "";
+      cast.tuan.bubble = scene.tuanBubble || "";
 
-      const visibleLines = allLines.slice(0, state.cutsceneVisibleCount);
-      const isFinished = state.cutsceneVisibleCount >= allLines.length;
-
-      container.innerHTML = `
-        <div class="meta">${cs.meta}</div>
-        <h1>${cs.title}</h1>
-        <div class="cinema-box">
-          <div class="cutscene-lines">
-            ${visibleLines.map((line) => `
-              <div class="cutscene-line">${line}</div>
-            `).join("")}
-          </div>
-          <div class="cinema-controls">
-            ${!isFinished ? `<button class="ghost-btn" id="reveal-all-btn">Arată toate replicile</button>` : ""}
-            <button class="primary-btn" id="continue-cutscene-btn">
-              ${isFinished ? "Continuă scena" : "Sari peste cutscene"}
-            </button>
-          </div>
-        </div>
-      `;
-
-      const revealBtn = document.getElementById("reveal-all-btn");
-      if (revealBtn) {
-        revealBtn.onclick = () => {
-          clearCutsceneTimer();
-          state.cutsceneVisibleCount = allLines.length;
-          renderCutsceneBodyOnly();
-        };
-      }
-
-      const contBtn = document.getElementById("continue-cutscene-btn");
-      if (contBtn) {
-        contBtn.onclick = () => {
-          clearCutsceneTimer();
-          state.mode = "scene";
-          state.currentScene = state.nextAfterCutscene;
-          render();
-        };
+      if (scene.extra) {
+        cast.extra.active = true;
+        cast.extra.name = scene.extra.name;
+        cast.extra.color = scene.extra.color;
+        cast.extra.targetX = scene.extra.x;
+        cast.extra.bubble = scene.extra.bubble || "";
+      } else {
+        cast.extra.active = false;
+        cast.extra.bubble = "";
       }
     }
 
-    function renderIntro() {
-      const frame = introFrames[state.introStep] || introFrames[0];
-      const isLast = state.introStep >= introFrames.length - 1;
-      const container = document.getElementById("view-container");
+    function nudgeCharacters() {
+      const randX = (min, max) => Math.floor(min + Math.random() * (max - min));
+      cast.minh.targetX = randX(110, 290);
+      cast.tuan.targetX = randX(350, 540);
+      if (cast.extra.active) {
+        cast.extra.targetX = randX(570, 700);
+      }
+      cast.minh.bubble = cast.minh.bubble === "Mergem." ? "Fii atent." : "Mergem.";
+      cast.tuan.bubble = cast.tuan.bubble === "Hai mai repede!" ? "Ce zici?" : "Hai mai repede!";
+    }
 
-      container.innerHTML = `
-        <div class="meta">${frame.label}</div>
-        <div class="credits-title">TIMIȘOARA ’89</div>
-        <div class="credits-sub">Din Vietnam spre Timișoara • Dramă • Butterfly Effect • Anii ’90</div>
-        <div class="cinema-box">
-          <div class="cutscene-lines">
-            <div class="cutscene-line">${frame.text}</div>
-          </div>
-          <div class="cinema-controls">
-            ${!isLast ? `<button class="primary-btn" id="next-intro-btn">Următorul cadru</button>` : ""}
-            <button class="${isLast ? "primary-btn" : "ghost-btn"}" id="start-from-intro-btn">
-              ${isLast ? "Începe povestea" : "Sari peste generic"}
-            </button>
-          </div>
-        </div>
-      `;
+    function drawBackground(scene) {
+      const loc = scene.location.toLowerCase();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const nextBtn = document.getElementById("next-intro-btn");
-      if (nextBtn) {
-        nextBtn.onclick = () => {
-          state.introStep += 1;
-          render();
-        };
+      if (loc.includes("decembrie")) {
+        // Cer tensionat de decembrie
+        const g = ctx.createLinearGradient(0, 0, 0, 185);
+        g.addColorStop(0, "#19131c");
+        g.addColorStop(1, "#331e24");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, canvas.width, 185);
+
+        // Lumini / scântei / agitație discretă
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 67 + animTime * 28) % (canvas.width + 40)) - 20;
+          const sy = 25 + ((i * 31) % 120);
+          ctx.fillStyle = i % 3 === 0 ? "rgba(245, 185, 66, 0.35)" : "rgba(255,255,255,0.12)";
+          ctx.fillRect(sx, sy, 3, 3);
+        }
+      } else if (loc.includes("cămin") || loc.includes("parter") || loc.includes("hol")) {
+        // Interior cameră / hol de cămin
+        ctx.fillStyle = "#221d1a";
+        ctx.fillRect(0, 0, canvas.width, 185);
+
+        // Geam de cămin cu lumină caldă
+        ctx.fillStyle = "#131824";
+        ctx.fillRect(95, 35, 110, 75);
+        ctx.strokeStyle = "#5c4a3c";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(95, 35, 110, 75);
+
+        // Pat / mobilier simplu
+        ctx.fillStyle = "#362b26";
+        ctx.fillRect(360, 112, 165, 22);
+        ctx.fillStyle = "#5e6b7a";
+        ctx.fillRect(365, 102, 42, 12);
+      } else {
+        // Stradă / Gară / Oraș
+        const g = ctx.createLinearGradient(0, 0, 0, 185);
+        g.addColorStop(0, "#121724");
+        g.addColorStop(1, "#23293d");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, canvas.width, 185);
+
+        // Clădiri în fundal
+        const buildings = [40, 155, 290, 440, 585];
+        buildings.forEach((bx, idx) => {
+          const bh = 65 + (idx % 3) * 24;
+          ctx.fillStyle = "#181d2b";
+          ctx.fillRect(bx, 185 - bh, 95, bh);
+          ctx.fillStyle = "rgba(245, 185, 66, 0.22)";
+          ctx.fillRect(bx + 18, 185 - bh + 16, 12, 14);
+          ctx.fillRect(bx + 56, 185 - bh + 16, 12, 14);
+        });
       }
 
-      const startBtn = document.getElementById("start-from-intro-btn");
-      if (startBtn) {
-        startBtn.onclick = () => {
-          state.mode = "scene";
-          state.currentScene = "drumul_din_vietnam";
-          render();
-        };
+      // Podea / trotuar
+      ctx.fillStyle = "#17171f";
+      ctx.fillRect(0, 185, canvas.width, 45);
+      ctx.strokeStyle = "#343446";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 185);
+      ctx.lineTo(canvas.width, 185);
+      ctx.stroke();
+    }
+
+    function drawCharacter(char, shirtColor, label) {
+      const dx = char.targetX - char.x;
+      const moving = Math.abs(dx) > 1.2;
+      if (moving) {
+        char.x += dx * 0.06;
+      }
+      const stepOffset = moving ? Math.sin(animTime * 11) * 4 : Math.sin(animTime * 2.4) * 1.2;
+      const y = char.y + stepOffset;
+
+      // Umbră
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(char.x, char.y + 24, 16, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Picioare animate la mers
+      const legSwing = moving ? Math.sin(animTime * 11) * 7 : 0;
+      ctx.strokeStyle = "#2c303d";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(char.x - 5, y + 6);
+      ctx.lineTo(char.x - 5 + legSwing, char.y + 23);
+      ctx.moveTo(char.x + 5, y + 6);
+      ctx.lineTo(char.x + 5 - legSwing, char.y + 23);
+      ctx.stroke();
+
+      // Trunchi
+      ctx.fillStyle = shirtColor;
+      ctx.beginPath();
+      ctx.roundRect(char.x - 11, y - 16, 22, 24, 5);
+      ctx.fill();
+
+      // Cap
+      ctx.fillStyle = "#e6be9a";
+      ctx.beginPath();
+      ctx.arc(char.x, y - 25, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Păr închis
+      ctx.fillStyle = "#1a1a22";
+      ctx.beginPath();
+      ctx.arc(char.x, y - 27, 9, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      // Etichetă nume
+      ctx.fillStyle = "#d8d4c8";
+      ctx.font = "600 11px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, char.x, char.y + 36);
+
+      // Balon scurt de replică / gând
+      if (char.bubble) {
+        ctx.font = "12px system-ui, sans-serif";
+        const padX = 8;
+        const w = Math.max(54, ctx.measureText(char.bubble).width + padX * 2);
+        const bx = Math.min(Math.max(10, char.x - w / 2), canvas.width - w - 10);
+        const by = y - 64;
+
+        ctx.fillStyle = "rgba(20, 20, 29, 0.92)";
+        ctx.strokeStyle = "#f5b942";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, w, 24, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff8e7";
+        ctx.textAlign = "center";
+        ctx.fillText(char.bubble, bx + w / 2, by + 16);
       }
     }
 
-    function renderScene() {
+    function loop() {
+      animTime += 0.016;
       const scene = scenes[state.currentScene];
-      const container = document.getElementById("view-container");
+      drawBackground(scene);
+      drawCharacter(cast.minh, "#f5b942", "Minh");
+      drawCharacter(cast.tuan, "#e07a5f", "Tuan");
+      if (cast.extra.active) {
+        drawCharacter(cast.extra, cast.extra.color, cast.extra.name);
+      }
+      requestAnimationFrame(loop);
+    }
 
+    function render() {
+      const scene = scenes[state.currentScene];
+      applySceneCast(scene);
+
+      document.getElementById("hud-time").textContent = state.time;
+      document.getElementById("hud-money").textContent = state.money + " lei";
+      document.getElementById("hud-rep").textContent = state.rep;
+
+      document.getElementById("loc-label").textContent = scene.location;
+      document.getElementById("action-label").textContent = scene.actionText;
+      document.getElementById("butterfly-log").textContent = "Efect / Urmă: " + state.lastEffectText;
+
+      const container = document.getElementById("view-container");
       container.innerHTML = `
         <div class="meta">${scene.meta}</div>
         <h1>${scene.title}</h1>
@@ -717,55 +724,32 @@
       const choicesEl = document.getElementById("choices");
       scene.choices.forEach((choice) => {
         const btn = document.createElement("button");
-        btn.className = "choice";
+        btn.className = "choice" + (choice.primary ? " primary-choice" : "");
         btn.textContent = choice.label;
         btn.onclick = () => {
-          const action = choice.onSelect(state);
-          if (!action || action.type === "restart") {
-            startGame(false);
+          const next = choice.onSelect(state);
+          if (next === "restart") {
+            startGame();
             return;
           }
-          if (action.type === "cutscene") {
-            openCutscene(action.cutsceneId, action.nextSceneId, action.nextTimeLabel);
-            return;
-          }
-          state.mode = "scene";
-          state.currentScene = action.sceneId;
+          state.currentScene = next;
           render();
         };
         choicesEl.appendChild(btn);
       });
     }
 
-    function render() {
-      document.getElementById("hud-time").textContent = state.time;
-      document.getElementById("hud-money").textContent = state.money + " lei";
-      document.getElementById("hud-rep").textContent = state.rep;
-      document.getElementById("butterfly-log").textContent = "Efect / Urmă: " + state.lastEffectText;
+    document.getElementById("patrol-btn").onclick = () => {
+      nudgeCharacters();
+    };
 
-      if (state.mode === "intro") {
-        renderIntro();
-      } else if (state.mode === "cutscene") {
-        renderCutsceneBodyOnly();
-      } else {
-        renderScene();
-      }
-    }
-
-    function startGame(showIntro = true) {
-      clearCutsceneTimer();
+    function startGame() {
       state = createInitialState();
-      if (showIntro) {
-        state.mode = "intro";
-        state.introStep = 0;
-      } else {
-        state.mode = "scene";
-        state.currentScene = "drumul_din_vietnam";
-      }
       render();
     }
 
-    startGame(true);
+    startGame();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
